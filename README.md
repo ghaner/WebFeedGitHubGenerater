@@ -60,7 +60,8 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 - 该流程会先安装 Playwright + Chromium（供 seedog 的 `fetch:browser` 使用；安装失败只影响该源，其它源照常）。
 - 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；连续停更 ≥3 天会在 Actions 页告警（见第二章）。
 - 周期在 `generate.yml` 的 `cron: "0 16 * * *"`（标准 cron，**UTC**）调整；若想改回 UTC 零点则写 `0 0 * * *`，想改回北京时间零点则写 `0 16 * * *`。
-- 可在 **Actions → Generate RSS Feeds → Run workflow** 手动立即刷新。
+- **百度热搜国际榜单独每 2 小时刷新**：`generate_baidu_2h.yml` 的 `cron: "10 */2 * * *"`（UTC 偶数小时 10 分，即北京时间 08:10、10:10 … 00:10），只跑 `baidu_internation_news` 一个源、不装 Playwright，错开每日任务避免同时推送。手动刷新入口：**Actions → Refresh Baidu international feed (2h) → Run workflow**。
+- 可在 **Actions → Generate RSS Feeds → Run workflow** 手动立即刷新全部源。
 
 ## 四、如何新增一个网址（核心用法）
 编辑 `src/sources.json`，在 `sources` 数组里加一条：
