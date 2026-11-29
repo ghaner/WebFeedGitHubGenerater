@@ -17,7 +17,6 @@ WebFeedGitHubGenerater/
 │   └── sources.json                 # 旧全量模式配置快照，不再作为新增/修改源的入口
 ├── *.xml                           # 生成的 RSS（每源一个 <name>.xml，已由 Pages 托管）
 ├── test/                           # 调试与探测脚本（推导抓取手段用，不参与正式生成）
-├── seedog_rss.bat                  # 本机逐个运行更新脚本并打开所有 *.xml（备用预览）
 ├── publish.bat                     # 本机逐个运行更新脚本 + git 提交 + 推送（备用刷新）
 ├── .gitignore
 └── README.md
@@ -176,7 +175,7 @@ DOM 里一条数据都没有 —— 所以**不要**在这里找 `item_block`，
 
 ## 五、本机使用
 - **单源验证**：`python feeds/<name>/update.py`，只刷新该源，不影响其它源。
-- **预览**：双击 `seedog_rss.bat` → 逐个运行各源更新脚本 → 打开所有 `*.xml`。
+- **预览**：直接运行 `python feeds/<name>/update.py`，再打开生成的 `<name>.xml` 查看（`seedog_rss.bat` 已随源清理一并删除）。
 - **推送刷新**：双击 `publish.bat` → 逐个运行各源更新脚本 → `git commit` → `git push`，Pages 自动更新。
 
 ## 六、kkys14 的 cookie 通道（已停用，原理存档）
