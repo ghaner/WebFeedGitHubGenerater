@@ -32,6 +32,7 @@ WebFeedGitHubGenerater/
 | `cctv_jkzl` | https://tv.cctv.com/lm/jkzl/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzl.xml`（**50 条**，含播出时间 `pubDate`、时长、节目简介、竖版海报） |
 | `kkys14` | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | ✅ 正常，生成 `kkys14.xml`（**24 条**，含竖版海报） |
 | `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | ✅ 正常，生成 `xuangutong.xml`（**100 条**，含栏目、板块、相关个股及涨跌幅、发布时间） |
+| `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json`（已验证） | ✅ 正常，生成 `baidu_internation_news.xml`（**30 条**，含摘要、热度指数、配图；直连无挑战） |
 
 **seedog 怎么通的（2026-11-24 修复）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `sources.json` 给 seedog 单独加了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），workflow 增加一步安装 Playwright。内容、解析规则、订阅地址 **均未改变**。
 

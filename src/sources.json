@@ -136,6 +136,26 @@
       "market_url": "https://api-ddc-wscn.xuangubao.com.cn/market/real?fields=prod_name,px_change_rate&prod_code={codes}",
       "max_stocks": 6,
       "template": "<div style=\"font-family:sans-serif;line-height:1.6;\"><p style=\"margin:0;\"><b><a href=\"{link}\" target=\"_blank\">{title}</a></b></p><p style=\"margin:6px 0 0;color:#888;font-size:13px;\">{meta}</p><p style=\"margin:2px 0 0;color:#444;font-size:13px;\">相关个股：{stocks}</p></div>"
+    },
+    {
+      "name": "baidu_internation_news",
+      "parser": "json",
+      "note": "页面 top.baidu.com/board?tab=internation_news 是 SSR，数据同时内嵌在 s-data 注释里；公开接口 /api/board?tab=internation_news 直连返回 30 条，无挑战、无需 cookie/browser。",
+      "url": "https://top.baidu.com/api/board?tab=internation_news",
+      "base": "https://top.baidu.com",
+      "feed_title": "百度热搜 国际榜",
+      "feed_desc": "百度热搜「国际榜」最新 30 条，含榜单标题、摘要、热度指数与配图（本地生成，走百度公开接口）。",
+      "feed_link": "https://top.baidu.com/board?tab=internation_news",
+      "ttl": 60,
+      "items_path": "data.cards.0.content",
+      "fields": {
+        "link":   {"key": "url"},
+        "title":  {"key": "word", "strip_tags": true},
+        "poster": {"key": "img", "abs": true},
+        "desc":   {"key": "desc", "strip_tags": true},
+        "hot":    {"key": "hotScore"}
+      },
+      "template": "<div style=\"font-family:sans-serif;line-height:1.6;\"><a href=\"{link}\" target=\"_blank\"><img src=\"{poster}\" alt=\"{title}\" style=\"max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;\"></a><p style=\"margin:0 0 6px;\"><b><a href=\"{link}\" target=\"_blank\">{title}</a></b></p><p style=\"margin:0 0 6px;color:#555;\">{desc}</p><p style=\"margin:0;color:#888;\">热度指数：{hot}</p><div style=\"clear:both;\"></div></div>"
     }
   ]
 }
