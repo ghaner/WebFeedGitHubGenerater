@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>移除两个百度热搜 feed · 交付报告 · WebFeedGitHubGenerater</title>
+<style>
+body{font-family:-apple-system,"Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:36px auto;padding:0 20px 60px;color:#222;line-height:1.7;background:#fff}
+h1{font-size:24px;border-bottom:2px solid #185FA5;padding-bottom:10px}
+h2{font-size:18px;margin-top:34px;border-left:4px solid #185FA5;padding-left:10px}
+h3{font-size:15px;margin-top:22px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d5d5d5;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f2f6fa}
+code{background:#f4f4f4;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:13px}
+.ok{color:#0F6E56;font-weight:600}
+.warn{color:#993C1D;font-weight:600}
+.note{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:8px;padding:12px 16px;margin:14px 0}
+.small{font-size:13px;color:#666}
+ol li,ul li{margin:5px 0}
+.tag{display:inline-block;background:#e8f1fa;color:#185FA5;border-radius:4px;padding:1px 7px;font-size:12px;margin-right:6px}
+</style>
+</head>
+<body>
+<h1>移除两个百度热搜 feed · 交付报告</h1>
+<p class="small">项目：WebFeedGitHubGenerater　|　日期：2026-11-29　|　执行时间：北京时间 19:43–19:50　|　提交：<code>ea4f49c</code></p>
+
+<h2>一、结论</h2>
+<p><span class="ok">已完成并生效：</span><code>baidu_realtime</code>（实时榜）与 <code>baidu_internation_news</code>（国际榜）两个源的生成脚本、RSS 文件、定时工作流、配置与文档标注已全部移除，并推送到 <code>origin/main</code>。经远端实测，两个公网订阅地址均已返回 <b>HTTP 404</b>，其余 4 个源仍返回 200、订阅未受影响。</p>
+<div class="note">
+<b>为什么连工作流一起删：</b>两个工作流都执行 <code>python feeds/${FEED_NAME}/update.py</code> 并 <code>git add -- "${FEED_NAME}.xml"</code>。只删脚本而不删工作流，会留下每小时一次的 CI 失败作业（引用不存在的脚本 + 校验不存在的 XML）；只删 XML 而不删工作流，工作流还可能把 feed 重新提交回来。因此「脚本 + XML + 工作流 + 配置 + 文档」是同一个源的最小闭环，缺一不可。
+</div>
+
+<h2>二、用户要求清单对照</h2>
+<table>
+<tr><th>#</th><th>要求</th><th>结果</th></tr>
+<tr><td>1</td><td>删除 <code>baidu_internation_news.xml</code> 的生成脚本和 feed</td><td class="ok">满足：脚本、XML、工作流、sources.json 配置全部移除</td></tr>
+<tr><td>2</td><td>删除 <code>baidu_realtime.xml</code> 的生成脚本和 feed</td><td class="ok">满足：脚本、XML、工作流全部移除</td></tr>
+<tr><td>3</td><td>两个公网订阅 URL 下线</td><td class="ok">满足：Pages 实测均 404（见第六节）</td></tr>
+<tr><td>4</td><td>不影响其它仍在运行的源</td><td class="ok">满足：4 个源脚本/工作流/XML 逐项验证完好（见第五节）</td></tr>
+<tr><td>5</td><td>精准修改，范围不扩大</td><td class="ok">满足：仅改 13 个文件，逐条可追溯到「删除这两个源」</td></tr>
+<tr><td>6</td><td>真实数据验证 + HTML 交付报告 + 手动步骤清单</td><td class="ok">满足：第五、六、七节</td></tr>
+</table>
+
+<h2>三、删除清单（共 13 个文件）</h2>
+<h3>3.1 用户明确要求的「生成脚本 + feed」</h3>
+<table>
+<tr><th>文件</th><th>类型</th><th>说明</th></tr>
+<tr><td><code>feeds/baidu_realtime/update.py</code></td><td>生成脚本</td><td>实时榜单源脚本（含 CONFIG），随目录一起删除</td></tr>
+<tr><td><code>feeds/baidu_internation_news/update.py</code></td><td>生成脚本</td><td>国际榜单源脚本（含 CONFIG），随目录一起删除</td></tr>
+<tr><td><code>baidu_realtime.xml</code></td><td>feed</td><td>根目录 RSS（50 条）</td></tr>
+<tr><td><code>baidu_internation_news.xml</code></td><td>feed</td><td>根目录 RSS（30 条）</td></tr>
+</table>
+<h3>3.2 必要关联项（不删会留下坏 CI 或自相矛盾的文档）</h3>
+<table>
+<tr><th>文件</th><th>改动</th><th>理由</th></tr>
+<tr><td><code>.github/workflows/baidu_realtime.yml</code></td><td>删除</td><td>每小时 40 分的调度，引用已删脚本</td></tr>
+<tr><td><code>.github/workflows/baidu_internation_news.yml</code></td><td>删除</td><td>每小时 10 分的调度，引用已删脚本</td></tr>
+<tr><td><code>src/sources.json</code></td><td>删 1 条配置</td><td>旧全量模式残留的 <code>baidu_internation_news</code> 配置块；保留 CRLF 与其余 7 条不动</td></tr>
+<tr><td><code>README.md</code></td><td>改 12 处</td><td>源表两行标「已移除」、删 cron 表两行、6 个源→4 个源、示例 URL 换成 <code>yszzq.xml</code>、模板说明改历史存档、停更告警阈值描述同步</td></tr>
+<tr><td><code>.github/workflows/{cctv_jkzl,yszzq,yszzq_api,yszzq_jiexi}.yml</code></td><td>各改 1 处注释</td><td>第 4 行「六个源分散」→「四个源分散」，修正因本次删除产生的数量错误</td></tr>
+<tr><td><code>test/remove_baidu_sources_20261129.py</code></td><td>新增</td><td>本次文档同步的一次性脚本：逐条命中校验、全部通过才写盘，作为可复现的执行记录</td></tr>
+</table>
+<p class="small">提交统计：<code>13 files changed, 136 insertions(+), 820 deletions(-)</code>；其中 122 行插入来自新增的执行记录脚本，其余为文档改动。</p>
+
+<h2>四、保留清单（一律未动）</h2>
+<table>
+<tr><th>保留项</th><th>说明</th></tr>
+<tr><td><code>feeds/{yszzq,yszzq_api,yszzq_jiexi,cctv_jkzl}/update.py</code></td><td>4 个活跃源脚本，语法与内容均未改</td></tr>
+<tr><td><code>{yszzq,yszzq_api,yszzq_jiexi,cctv_jkzl}.xml</code></td><td>4 个 feed 文件，未重新生成、未覆盖</td></tr>
+<tr><td>对应 4 个 <code>.yml</code> 的 cron / STALE_DAYS / Playwright 开关</td><td>仅改了第 4 行注释里的源数量，调度行为完全不变</td></tr>
+<tr><td><code>src/generate_feed.py</code>（共享引擎）、<code>publish.bat</code></td><td>后者用 <code>for /d %%D in (feeds\*)</code> 遍历目录，删掉两个目录后自动不再运行，无需修改</td></tr>
+<tr><td><code>report/*.html</code> 历史归档</td><td>保留当时原值，不改写历史报告；本次新增一份交付报告</td></tr>
+<tr><td><code>src/sources.json</code> 里 seedog / kkys14 / xuangutong 三条历史配置</td><td>此前移除那 3 个源时即未清理，本次不扩大清理范围</td></tr>
+</table>
+
+<h2>五、验证结果（真实数据）</h2>
+<table>
+<tr><th>检查项</th><th>结果</th></tr>
+<tr><td><code>feeds/</code> 目录清点</td><td class="ok">只剩 4 个：cctv_jkzl / yszzq / yszzq_api / yszzq_jiexi</td></tr>
+<tr><td><code>.github/workflows/</code> 清点</td><td class="ok">只剩 4 个 yml</td></tr>
+<tr><td>根目录 <code>*.xml</code> 清点</td><td class="ok">只剩 4 个 feed</td></tr>
+<tr><td><code>src/sources.json</code> 合法性</td><td class="ok"><code>json.loads</code> 通过；7 条源名，<code>baidu_internation_news</code> 已不在</td></tr>
+<tr><td>4 个保留源脚本语法</td><td class="ok"><code>compile(..., "exec")</code> 全部通过（不产生 __pycache__）</td></tr>
+<tr><td>4 个工作流与 XML 对应</td><td class="ok"><code>FEED_NAME</code> 与文件名一一对应，ET 解析通过</td></tr>
+<tr><td>4 个 feed 条目数</td><td class="ok">yszzq 24 / yszzq_api 10 / yszzq_jiexi 12 / cctv_jkzl 50</td></tr>
+<tr><td>两个已删源的文件</td><td class="ok">脚本目录、XML、yml 三者均确认不存在</td></tr>
+<tr><td>残留文本引用</td><td class="ok">仅剩 README 的「已移除」标注、<code>report/</code> 历史报告、<code>test/</code> 脚本与项目记忆库；无活动配置残留</td></tr>
+</table>
+
+<h2>六、提交、推送与远端实测</h2>
+<table>
+<tr><th>项目</th><th>值</th></tr>
+<tr><td>本地提交</td><td><code>ea4f49c chore: 移除 baidu_realtime 与 baidu_internation_news 两个 feed 源</code></td></tr>
+<tr><td>推送</td><td class="ok"><code>364b16c..ea4f49c main -&gt; main</code> 成功（清空代理后直连，本机 7890/1080 等端口均未监听）</td></tr>
+<tr><td>GitHub API：远端 main 上的两个 XML</td><td class="ok">均 <b>HTTP 404</b>；<code>yszzq.xml</code> HTTP 200</td></tr>
+<tr><td>Pages 公网地址（推送后约 1 分钟复查）</td><td class="ok"><code>.../baidu_realtime.xml</code> <b>404</b>、<code>.../baidu_internation_news.xml</code> <b>404</b>、<code>.../yszzq.xml</code> 200</td></tr>
+</table>
+<p class="small">首次复查时 Pages 两个地址仍返回 200，属 GitHub Pages 从分支重建的短暂延迟；约 1 分钟后复查已变为 404，无需人工干预。</p>
+
+<h2>七、需要你手动操作的步骤清单</h2>
+<ol>
+<li><b>取消订阅（唯一必须做的）：</b>在 Distill Web Monitor / Feedly / Fluent Reader 等阅读器里移除这两个 URL，否则它们会持续报「抓取失败 / 404」。</li>
+<li><b>确认下线：</b>浏览器打开下面两个地址，应显示 404（本报告生成时已实测）。</li>
+<li><b>（可选）清理本机遗留调试数据：</b><code>test/baidu_realtime_api.json</code> 是未跟踪的旧探测数据，不在 git 里、不影响仓库与订阅；如不需要可直接删除。</li>
+<li><b>（可选）如需恢复：</b>两个源的全部内容都在 git 历史里，执行 <code>git checkout ea4f49c^ -- feeds/baidu_realtime feeds/baidu_internation_news baidu_realtime.xml baidu_internation_news.xml .github/workflows/baidu_realtime.yml .github/workflows/baidu_internation_news.yml</code> 即可找回，再用 <code>test/remove_baidu_sources_20261129.py</code> 的规则反向同步 README。</li>
+</ol>
+
+<h2>八、风险与边界</h2>
+<ul>
+<li><b>Pages 缓存：</b>个别 CDN 节点或阅读器本地缓存可能在短时间内仍返回旧内容，属缓存而非仓库状态；远端 <code>main</code> 上文件已删除（API 404 可证）。</li>
+<li><b>历史报告不改写：</b><code>report/</code> 里 5 份 11-29 的报告仍记录着当时 6 个源的状态，属历史归档；如需对外说明，以本报告的现行状态为准。</li>
+<li><b>活跃源数量已变：</b>仓库现行活跃源为 <b>4 个日更源</b>（UTC 16/17/18/19 点 25 分），不再有每小时更新的源；cron 分散方案本身未改动。</li>
+<li><b>未新增一键脚本：</b>本次为既有仓库的维护操作，沿用根目录 <code>publish.bat</code>；未改动它，也未新增同名启动脚本。</li>
+</ul>
+
+<h2>九、依据与出处</h2>
+<ul>
+<li>删除范围与「删/留」判定依据：本项目 <code>README.md</code>「二、当前已配置的源」、<code>src/sources.json</code> 与 <code>.github/workflows/*.yml</code>（本地文件实测，2026-11-29）。</li>
+<li>「删除前逐源列出删/留清单、workflow 引用已删脚本时按源闭环处理」：本项目 <code>.workbuddy/memory/MEMORY.md</code> 避坑条目（2026-11-29 误删 5 源后的复盘）。</li>
+<li>GitHub Pages 从分支部署与构建延迟：GitHub, Inc. <i>GitHub Docs — About GitHub Pages</i>, docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages.（访问日期 2026-11-29）</li>
+<li>GitHub Actions 定时任务的 UTC 解析与整点排队：GitHub, Inc. <i>GitHub Docs — Events that trigger workflows</i>, docs.github.com/en/actions/using-workflows/events-that-trigger-workflows.（访问日期 2026-11-29）</li>
+</ul>
+
+<p class="small">本报告由 WorkBuddy 自动生成；所有状态数字均来自本次会话中的命令输出与 HTTP 实测，未使用推测值。</p>
+</body>
+</html>
