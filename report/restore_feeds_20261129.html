@@ -40,12 +40,12 @@ li{margin:6px 0}
 
 <h2>二、恢复清单（10 个文件，来自删除前提交 <code>1cf3613</code>）</h2>
 <table>
-<tr><th>源</th><th>更新脚本</th><th>定时工作流</th><th>cron（UTC）</th><th>北京时间</th><th>STALE_DAYS</th></tr>
-<tr><td>baidu_internation_news</td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>.github/workflows/baidu_internation_news.yml</code></td><td><code>10 */2 * * *</code></td><td>每 2 小时 10 分</td><td>1</td></tr>
-<tr><td>cctv_jkzl</td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>.github/workflows/cctv_jkzl.yml</code></td><td><code>25 16 * * *</code></td><td>每天 00:25</td><td>3</td></tr>
-<tr><td>yszzq</td><td><code>feeds/yszzq/update.py</code></td><td><code>.github/workflows/yszzq.yml</code></td><td><code>5 16 * * *</code></td><td>每天 00:05</td><td>3</td></tr>
-<tr><td>yszzq_api</td><td><code>feeds/yszzq_api/update.py</code></td><td><code>.github/workflows/yszzq_api.yml</code></td><td><code>15 16 * * *</code></td><td>每天 00:15</td><td>3</td></tr>
-<tr><td>yszzq_jiexi</td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>.github/workflows/yszzq_jiexi.yml</code></td><td><code>20 16 * * *</code></td><td>每天 00:20</td><td>3</td></tr>
+<tr><th>源</th><th>更新脚本</th><th>定时工作流</th><th>cron（UTC，现行）</th><th>北京时间</th><th>STALE_DAYS</th></tr>
+<tr><td>baidu_internation_news</td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>.github/workflows/baidu_internation_news.yml</code></td><td><code>10 * * * *</code></td><td>每小时 10 分</td><td>1</td></tr>
+<tr><td>cctv_jkzl</td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>.github/workflows/cctv_jkzl.yml</code></td><td><code>25 19 * * *</code></td><td>每天 03:25</td><td>3</td></tr>
+<tr><td>yszzq</td><td><code>feeds/yszzq/update.py</code></td><td><code>.github/workflows/yszzq.yml</code></td><td><code>25 16 * * *</code></td><td>每天 00:25</td><td>3</td></tr>
+<tr><td>yszzq_api</td><td><code>feeds/yszzq_api/update.py</code></td><td><code>.github/workflows/yszzq_api.yml</code></td><td><code>25 17 * * *</code></td><td>每天 01:25</td><td>3</td></tr>
+<tr><td>yszzq_jiexi</td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>.github/workflows/yszzq_jiexi.yml</code></td><td><code>25 18 * * *</code></td><td>每天 02:25</td><td>3</td></tr>
 </table>
 <p class="small">共享引擎 <code>src/generate_feed.py</code> 的 <code>run_one()</code> 一直存在（baidu_realtime 正在用），<code>src/sources.json</code> 旧配置也在，因此无需重写抓取逻辑或解析规则。恢复命令：<code>git checkout 1cf3613 -- &lt;上述 10 个路径&gt;</code>。</p>
 
@@ -73,7 +73,7 @@ li{margin:6px 0}
 <li><b>确认推送结果。</b>本次我会先直连提交推送；若终端报代理失败，请在你本机仓库目录执行 <code>git push origin main</code>（若仍失败，按 README / 记忆里的 URL 级代理写法换端口）。</li>
 <li><b>核对 Actions 工作流。</b>打开仓库 <code>Actions</code> 页，应能看到 6 个 <code>Refresh … feed</code> 工作流（5 个恢复 + 1 个实时榜），且都为启用状态。</li>
 <li><b>（可选）手动触发一次日更源验证。</b><code>Actions → Refresh yszzq feed → Run workflow</code>，确认 CI 侧也能跑通；注意 CI 与本机出口 IP 不同。</li>
-<li><b>观察自动刷新。</b>北京时间次日 00:05~00:25 之后，看这 5 个 XML 的 <code>lastBuildDate</code> 是否更新，或阅读器里是否收到新条目；日更源阈值 3 天、百度国际榜 1 天，超期会在对应 Actions 页出 <code>::warning::</code> 注解。</li>
+<li><b>观察自动刷新。</b>北京时间次日 00:25~03:25 之后，看这 5 个 XML 的 <code>lastBuildDate</code> 是否更新，或阅读器里是否收到新条目；日更源阈值 3 天、百度国际榜 1 天，超期会在对应 Actions 页出 <code>::warning::</code> 注解。</li>
 <li><b>确认订阅地址。</b>5 个 URL 形如 <code>https://ghaner.github.io/WebFeedGitHubGenerater/&lt;name&gt;.xml</code>，与之前完全一致，阅读器无需改动；Pages 重建约 40~90 秒。</li>
 <li><b>处理两个未跟踪文件（未纳入本次提交）。</b><code>.github/workflows/generate.yml</code> 是旧的全量生成器工作流（引用 <code>sources.json</code> 与已删的 seedog / kkys14 逻辑），与一源一脚本模式重复，建议确认后删除；<code>test/baidu_realtime_api.json</code> 是先前遗留的测试文件，可自行决定去留。两者均未 <code>git add</code>，不会混进本次提交。</li>
 <li><b>本机一键刷新（备用）。</b>双击根目录 <code>publish.bat</code>，它会遍历 <code>feeds/*/update.py</code> 逐个生成、仅在 XML 有变化时提交并推送；单源刷新用 <code>python feeds/&lt;name&gt;/update.py</code>。</li>

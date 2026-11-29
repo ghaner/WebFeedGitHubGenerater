@@ -1,10 +1,10 @@
-name: Refresh cctv_jkzl feed (每天 00:25（北京时间）)
+name: Refresh cctv_jkzl feed (每天 03:25（北京时间）)
 
 # 一源一工作流：cron、Playwright 开关、停更阈值都只服务 cctv_jkzl 这一个源。
-# cron 用 UTC；北京时间 = UTC+8。多个源错开分钟，避免同时 push 冲突。
+# cron 用 UTC；北京时间 = UTC+8。六个源分散到不同小时与分钟：避开整点，任两点间隔至少 15 分钟，降低同时 push 冲突。
 on:
   schedule:
-    - cron: "25 16 * * *"
+    - cron: "25 19 * * *"
   workflow_dispatch:
 
 permissions:

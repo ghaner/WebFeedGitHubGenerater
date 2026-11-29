@@ -1,10 +1,10 @@
-name: Refresh baidu_internation_news feed (每 2 小时)
+name: Refresh baidu_internation_news feed (每 1 小时)
 
 # 一源一工作流：cron、Playwright 开关、停更阈值都只服务 baidu_internation_news 这一个源。
-# cron 用 UTC；北京时间 = UTC+8。多个源错开分钟，避免同时 push 冲突。
+# cron 用 UTC；北京时间 = UTC+8。六个源分散到不同小时与分钟：避开整点，任两点间隔至少 15 分钟，降低同时 push 冲突。
 on:
   schedule:
-    - cron: "10 */2 * * *"
+    - cron: "10 * * * *"
   workflow_dispatch:
 
 permissions:

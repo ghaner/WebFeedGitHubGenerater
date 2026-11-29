@@ -3,7 +3,7 @@
 单源更新脚本：yszzq_api
 ==========================================
 一个信息源一个脚本：本文件只含 yszzq_api 这一源的配置，不读 sources.json。
-更新频率：每天北京时间 00:15（workflow: yszzq_api.yml）；频率由该源工作流单独维护，不写在本脚本里。
+更新频率：每天北京时间 01:25（workflow: yszzq_api.yml）；频率由该源工作流单独维护，不写在本脚本里。
 用法：python feeds/yszzq_api/update.py
 输出：<仓库根>/yszzq_api.xml（由 src/generate_feed.py 的 run_one 写入）
 说明：src/generate_feed.py 是共享引擎，只负责抓取/解析/RSS 构建；本脚本是该源唯一入口。

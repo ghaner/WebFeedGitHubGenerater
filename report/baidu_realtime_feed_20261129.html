@@ -58,8 +58,8 @@ small{color:#666}
 <h2>四、定时任务</h2>
 <table>
 <tr><th>项</th><th>值</th><th>为什么</th></tr>
-<tr><td>UTC cron</td><td><code>13 * * * *</code></td><td>每小时一次；取 13 分，避开整点高峰与百度国际榜的 10 分</td></tr>
-<tr><td>北京时间</td><td>每小时 13 分</td><td>UTC+8</td></tr>
+<tr><td>UTC cron</td><td><code>40 * * * *</code></td><td>每小时一次；取 40 分，避开整点高峰，与百度国际榜的 10 分间隔 30 分钟</td></tr>
+<tr><td>北京时间</td><td>每小时 40 分</td><td>UTC+8</td></tr>
 <tr><td><code>STALE_DAYS</code></td><td>1</td><td>超过 24 小时没更新就输出 <code>::warning::</code>，暴露「全绿但停更」</td></tr>
 <tr><td>提交范围</td><td>只 <code>git add baidu_realtime.xml</code></td><td>不把其它源被 CI 重生成的 XML 混进业务提交</td></tr>
 </table>
@@ -117,15 +117,15 @@ Pages 重建约 40～90 秒，期间访问 XML 可能 404，属正常。</p>
 <div class="note">
 <p><b>更正（2026-11-29 下午）：本节原来的「仓库已收敛为单源 / 5 个僵尸工作流已清理」是误判，已撤销。</b>
 用户删除的只是 seedog / kkys14 / xuangutong 三个不用的源；<code>21e467e</code> 连带删掉的 8 个 <code>update.py</code> 中，有 5 个属于仍在订阅的源。
-这 5 个源的脚本与工作流已从 <code>1cf3613</code> 完整恢复，仍按原 cron 更新；<code>baidu_realtime</code> 不受影响。</p>
+这 5 个源的脚本与工作流已从 <code>1cf3613</code> 完整恢复；6 个源的 cron 于 2026-11-29 下午按「分散到不同小时」方案调整，本源改为每小时 40 分。</p>
 </div>
 <table>
-<tr><th>已恢复的工作流</th><th>更新脚本</th><th>cron（UTC）</th></tr>
-<tr><td><code>baidu_internation_news.yml</code></td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>10 */2 * * *</code></td></tr>
-<tr><td><code>cctv_jkzl.yml</code></td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>25 16 * * *</code></td></tr>
-<tr><td><code>yszzq.yml</code></td><td><code>feeds/yszzq/update.py</code></td><td><code>5 16 * * *</code></td></tr>
-<tr><td><code>yszzq_api.yml</code></td><td><code>feeds/yszzq_api/update.py</code></td><td><code>15 16 * * *</code></td></tr>
-<tr><td><code>yszzq_jiexi.yml</code></td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>20 16 * * *</code></td></tr>
+<tr><th>已恢复的工作流</th><th>更新脚本</th><th>cron（UTC，现行）</th></tr>
+<tr><td><code>baidu_internation_news.yml</code></td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>10 * * * *</code></td></tr>
+<tr><td><code>cctv_jkzl.yml</code></td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>25 19 * * *</code></td></tr>
+<tr><td><code>yszzq.yml</code></td><td><code>feeds/yszzq/update.py</code></td><td><code>25 16 * * *</code></td></tr>
+<tr><td><code>yszzq_api.yml</code></td><td><code>feeds/yszzq_api/update.py</code></td><td><code>25 17 * * *</code></td></tr>
+<tr><td><code>yszzq_jiexi.yml</code></td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>25 18 * * *</code></td></tr>
 </table>
 <p><small>根目录 5 个 <code>*.xml</code> 一直保留、未删除，订阅地址不变；恢复后由各自工作流继续刷新。三个已移除源的历史原理仍保留在 README 中作为存档。</small></p>
 <table>

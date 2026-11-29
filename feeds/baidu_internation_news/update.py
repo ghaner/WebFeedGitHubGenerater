@@ -3,7 +3,7 @@
 单源更新脚本：baidu_internation_news
 ==========================================
 一个信息源一个脚本：本文件只含 baidu_internation_news 这一源的配置，不读 sources.json。
-更新频率：每 2 小时（workflow: baidu_internation_news.yml）；频率由该源工作流单独维护，不写在本脚本里。
+更新频率：每 1 小时（workflow: baidu_internation_news.yml）；频率由该源工作流单独维护，不写在本脚本里。
 用法：python feeds/baidu_internation_news/update.py
 输出：<仓库根>/baidu_internation_news.xml（由 src/generate_feed.py 的 run_one 写入）
 说明：src/generate_feed.py 是共享引擎，只负责抓取/解析/RSS 构建；本脚本是该源唯一入口。

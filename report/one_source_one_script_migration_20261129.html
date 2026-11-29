@@ -36,7 +36,7 @@ small{color:#666}
 <tr><td>xuangutong</td><td><code>feeds/xuangutong/update.py</code></td><td><code>xuangutong.yml</code></td><td><code>35 16 * * *</code></td><td>每天 00:35</td><td>3</td></tr>
 <tr><td>baidu_internation_news</td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>baidu_internation_news.yml</code></td><td><code>10 */2 * * *</code></td><td>每 2 小时的 10 分</td><td>1</td></tr>
 </table>
-<p>分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟降低触发限速的概率；百度任务避开 16:10 的整点批次。浏览器仅 <code>seedog</code>（<code>fetch:browser</code> + Xvfb）和 <code>kkys14</code>（cookie 自愈兜底）安装 Playwright。</p>
+<p>分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟降低触发限速的概率；百度任务避开 16:10 的整点批次。浏览器仅 <code>seedog</code>（<code>fetch:browser</code> + Xvfb）和 <code>kkys14</code>（cookie 自愈兜底）安装 Playwright。<b>后续变更（2026-11-29 下午）：</b>本表记录的是 <code>1cf3613</code> 迁移当时的配置，保留原值不改写；现行 cron 已改为 4 个日更源分散到 UTC 16/17/18/19 点的 25 分、百度国际榜每小时 10 分、百度实时榜每小时 40 分，以 README 第二章为准。</p>
 
 <h2>三、具体改动</h2>
 <table>
