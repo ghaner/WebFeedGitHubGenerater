@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>百度热搜实时榜 RSS 交付报告 · 2026-11-29</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#222;line-height:1.65;margin:0 auto;max-width:1060px;padding:32px 28px 60px;background:#fafafa}
+h1{font-size:26px;border-bottom:3px solid #2b6cb0;padding-bottom:10px}
+h2{font-size:19px;margin-top:32px;border-left:4px solid #2b6cb0;padding-left:10px}
+h3{font-size:15px;margin-top:20px;color:#2b6cb0}
+table{border-collapse:collapse;width:100%;background:#fff;margin:14px 0}
+th,td{border:1px solid #d5dbe3;padding:8px 10px;text-align:left;font-size:13px;vertical-align:top}
+th{background:#eaf1f8}
+code{background:#eef1f4;padding:1px 5px;border-radius:3px;font-size:12px}
+.ok{color:#1a7f37;font-weight:bold}.warn{color:#b7791f;font-weight:bold}.bad{color:#c62828;font-weight:bold}
+.note{background:#fff8e6;border-left:4px solid #e0a800;padding:10px 14px;margin:14px 0}
+.step{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:12px 18px;margin:10px 0}
+pre{background:#2d3748;color:#e6edf3;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:12px;line-height:1.5}
+small{color:#666}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px 14px;margin:8px 0;font-size:13px}
+.tag{display:inline-block;background:#e6f0fa;color:#2b6cb0;border-radius:3px;padding:0 6px;font-size:12px;margin-right:6px}
+</style>
+</head>
+<body>
+<h1>百度热搜「实时榜」→ RSS 交付报告</h1>
+<p><small>日期：2026-11-29 · 仓库：WebFeedGitHubGenerater · 源名：<code>baidu_realtime</code> · 频率：每小时 · 内容模板：豆包新闻分析</small></p>
+
+<h2>一、结论</h2>
+<div class="step">
+<p><b>已完成并本地跑通</b>：按「一源一脚本」规范新建 <code>feeds/baidu_realtime/update.py</code> + <code>.github/workflows/baidu_realtime.yml</code>，真实抓取 <b>50 条</b>，生成 <code>baidu_realtime.xml</code>。每条 description 采用「豆包新闻分析」模板：封面图叠标题 → 摘要 → 6 个豆包分析入口。</p>
+<p>订阅地址（Pages 生效后）：<br><code>https://ghaner.github.io/WebFeedGitHubGenerater/baidu_realtime.xml</code></p>
+<p><span class="ok">无需 cookie、无需 Playwright、无挑战页</span>——直连百度公开榜单接口即返回完整数据，抓取耗时约 1 秒。</p>
+</div>
+
+<h2>二、数据源判定（为什么这么抓）</h2>
+<table>
+<tr><th>探测项</th><th>结果</th><th>结论</th></tr>
+<tr><td>页面 <code>top.baidu.com/board?tab=realtime</code></td><td>HTTP 200，约 209 KB HTML</td><td>SSR，但榜单数据以 JSON 形式内嵌，解析 HTML 属于绕远路</td></tr>
+<tr><td>公开接口 <code>/api/board?tab=realtime</code></td><td>HTTP 200，约 78 KB JSON</td><td><span class="ok">首选路线</span>：直接用 <code>parser:"json"</code>，比正则解析 DOM 稳定得多</td></tr>
+<tr><td>反爬 / 挑战</td><td>无 <code>Just a moment...</code>、无 cdndefend、无 850</td><td>保持 <code>fetch:"http"</code> 直连，不引入浏览器成本</td></tr>
+<tr><td>数据完整性</td><td>50 条中 <b>标题、摘要、配图、链接 100% 齐全</b>（无空值）</td><td>字段可直接映射，无需兜底占位</td></tr>
+</table>
+<p><small>返回结构：<code>data.cards[0].content[]</code>，每条含 <code>word</code>（标题）/ <code>desc</code>（摘要）/ <code>img</code>（封面）/ <code>url</code>（搜索页链接）/ <code>hotScore</code>（热度）/ <code>index</code>（排名）。</small></p>
+
+<h2>三、配置明细</h2>
+<table>
+<tr><th>配置项</th><th>值</th><th>说明</th></tr>
+<tr><td><code>name</code></td><td><code>baidu_realtime</code></td><td>决定输出 <code>baidu_realtime.xml</code> 与订阅地址</td></tr>
+<tr><td><code>parser</code></td><td><code>json</code></td><td>共享引擎的通用 JSON 解析器</td></tr>
+<tr><td><code>items_path</code></td><td><code>data.cards.0.content</code></td><td>点号路径定位 50 条榜单数组</td></tr>
+<tr><td><code>fields</code></td><td>title←<code>word</code>，desc←<code>desc</code>，poster←<code>img</code>，link←<code>url</code></td><td>标题/摘要去 HTML 标签，图片补绝对地址</td></tr>
+<tr><td><code>template_name</code></td><td><code>豆包新闻分析</code></td><td>具名模板标注，仅供检索复用</td></tr>
+<tr><td><code>template</code></td><td>逐字取自 <code>assets/template_doubao_news_analysis.txt</code></td><td>按 <code>str.format</code> 语法转义，避免 CSS 花括号被误替换</td></tr>
+<tr><td><code>ttl</code></td><td><code>30</code>（分钟）</td><td>每小时更新的源，让阅读器每 30 分钟查一次</td></tr>
+<tr><td><code>fetch</code></td><td>默认 <code>http</code></td><td>不装 Playwright，工作流里该步骤保持 <code>if: false</code></td></tr>
+</table>
+
+<h2>四、定时任务</h2>
+<table>
+<tr><th>项</th><th>值</th><th>为什么</th></tr>
+<tr><td>UTC cron</td><td><code>13 * * * *</code></td><td>每小时一次；取 13 分，避开整点高峰与百度国际榜的 10 分</td></tr>
+<tr><td>北京时间</td><td>每小时 13 分</td><td>UTC+8</td></tr>
+<tr><td><code>STALE_DAYS</code></td><td>1</td><td>超过 24 小时没更新就输出 <code>::warning::</code>，暴露「全绿但停更」</td></tr>
+<tr><td>提交范围</td><td>只 <code>git add baidu_realtime.xml</code></td><td>不把其它源被 CI 重生成的 XML 混进业务提交</td></tr>
+</table>
+<div class="note">
+<b>关于「每小时」的真实精度</b>：GitHub Actions 的 <code>schedule</code> 在高峰期可能延迟数分钟到十几分钟，且整点前后排队更明显。它保证「大约每小时一次」，不保证秒级准点。若发现某轮被跳过（Actions 对高频 cron 偶有丢触发），下一次会补上，订阅不受影响。
+</div>
+
+<h2>五、本地验证结果</h2>
+<table>
+<tr><th>检查项</th><th>结果</th></tr>
+<tr><td>脚本执行</td><td><span class="ok">成功</span>：<code>处理源：baidu_realtime</code> → 提取到 50 条 → 写入 XML</td></tr>
+<tr><td>XML 良构性</td><td><span class="ok">通过</span>：ElementTree 解析无异常</td></tr>
+<tr><td>条目数</td><td><span class="ok">50 条</span>，与接口 <code>content</code> 数组长度一致</td></tr>
+<tr><td>关键字段空值</td><td><span class="ok">0 条异常</span>：标题、链接、封面、摘要均非空</td></tr>
+<tr><td>模板渲染</td><td><span class="ok">每条 6 个豆包入口</span>，全库残留占位符 <b>0 处</b></td></tr>
+<tr><td>图片地址</td><td>均为 <code>fyb-2.cdn.bcebos.com</code> 绝对地址，非占位图</td></tr>
+<tr><td>频道信息</td><td>title「百度热搜 实时榜」· ttl 30 · lastBuildDate 正常</td></tr>
+</table>
+
+<h3>抓取到的前 5 条（真实数据）</h3>
+<div class="card"><span class="tag">No.1</span><b>袁记云饺赚的不是饺子钱</b> · 热度 7,809,654 · 摘要 94 字</div>
+<div class="card"><span class="tag">No.2</span><b>闲置县城房产该卖吗</b> · 热度 7,712,105 · 摘要 112 字</div>
+<div class="card"><span class="tag">No.3</span><b>“数”看中国经济肌体中的市场活力</b> · 热度 7,617,533 · 摘要 85 字</div>
+<div class="card"><span class="tag">No.4</span><b>一句“你好” 0.000528元</b> · 热度 7,524,072 · 摘要 87 字</div>
+<div class="card"><span class="tag">No.5</span><b>2万多金戒指“福”字没了露出填充物</b> · 热度 7,424,712 · 摘要 121 字</div>
+
+<h3>卡片渲染形态（description 片段）</h3>
+<pre>&lt;div class="img-box"&gt;&lt;img src='https://fyb-2.cdn.bcebos.com/hotboard_image/dcb2d0…' class="thumb"&gt;
+  &lt;span class="img-desc-bottom-block"&gt;袁记云饺赚的不是饺子钱&lt;/span&gt;&lt;/div&gt;
+&lt;style&gt;…封面叠标题样式…&lt;/style&gt;
+&lt;div&gt;11月27日，袁记云饺母公司启动港股招股，拟发1631.23万股…&lt;/div&gt;
+&lt;div&gt;
+  &lt;a href="…url-action?action={%22pluginId%22:%22Send_Message%22,…}"&gt;概况&lt;/a&gt;
+  &lt;a href="…"&gt;5W1H&lt;/a&gt; &lt;a href="…"&gt;时间轴&lt;/a&gt;
+  &lt;a href="…"&gt;信源&lt;/a&gt; &lt;a href="…"&gt;评论&lt;/a&gt; &lt;a href="…"&gt;影响&lt;/a&gt;
+&lt;/div&gt;</pre>
+
+<h2>六、你还需要手动做的事（清单）</h2>
+<div class="step">
+<p><b>1. 确认 GitHub Pages 已开启</b>（若之前已为其它源开过，跳过此步）<br>
+仓库 <b>Settings → Pages</b> → Source 选 <b>Deploy from a branch</b> → Branch <code>main</code> + 目录 <code>/ (root)</code> → 保存。</p>
+
+<p><b>2. 首次推送后手动跑一次工作流</b>（可选但建议）<br>
+推送后 Actions 页面会出现 <b>Refresh baidu_realtime feed (每 1 小时)</b>，点 <b>Run workflow</b> 立刻生成第一版并提交；
+Pages 重建约 40～90 秒，期间访问 XML 可能 404，属正常。</p>
+
+<p><b>3. 订阅</b><br>
+把 <code>https://ghaner.github.io/WebFeedGitHubGenerater/baidu_realtime.xml</code> 填进阅读器 / Distill Web Monitor（Feed → GET）。</p>
+
+<p><b>4. 无需配置任何 Secret</b><br>
+本源不带 cookie、不带 <code>${VAR}</code> 占位符，Actions 里不用加密钥。</p>
+</div>
+
+<h2>七、提醒与风险</h2>
+<div class="note">
+<p><b>⚠️ 仓库里其它 8 个源的脚本目前不存在（非本次改动造成）。</b>最近一次提交 <code>21e467e 删除</code> 删除了
+<code>feeds/seedog</code>、<code>feeds/cctv_jkzl</code>、<code>feeds/kkys14</code>、<code>feeds/xuangutong</code>、
+<code>feeds/yszzq*</code>、<code>feeds/baidu_internation_news</code> 等脚本，以及 3 个 workflow。
+保留下来的 <code>seedog.yml</code> 之外，<code>baidu_internation_news.yml</code>、<code>cctv_jkzl.yml</code>、
+<code>yszzq*.yml</code> 仍在引用已被删除的 <code>feeds/&lt;name&gt;/update.py</code>，下一次定时触发会失败。
+本次未擅自恢复这些文件——如果需要，我可以用 <code>git checkout 21e467e^ -- feeds/&lt;name&gt;/update.py</code> 按原样还原。</p>
+</div>
+<table>
+<tr><th>风险</th><th>影响</th><th>应对</th></tr>
+<tr><td>百度改接口字段或路径</td><td>提取 0 条，脚本跳过本源</td><td>旧 feed 保留，订阅不中断；本地复跑 <code>python feeds/baidu_realtime/update.py</code> 看返回 JSON 校准 <code>items_path</code>/<code>fields</code></td></tr>
+<tr><td>接口临时限流</td><td>单次抓取失败</td><td>下次 cron 自动重试；<code>STALE_DAYS=1</code> 会在 24 小时后告警</td></tr>
+<tr><td>阅读器不执行 &lt;style&gt;</td><td>标题叠加层失效，退化为「图 + 文字」两段</td><td>内容不丢；Feedly / Inoreader / Fluent Reader 均正常渲染</td></tr>
+<tr><td>Actions 定时延迟</td><td>实际间隔 60～75 分钟</td><td>榜单本身变化不剧烈；需要更实时可把 cron 改成 <code>*/30</code>（成本翻倍）</td></tr>
+<tr><td>热搜词条链接是百度搜索页</td><td>非具体新闻原文</td><td>接口本身只给搜索页；需原文可另接新闻源或让豆包在卡片里补</td></tr>
+</table>
+
+<h2>八、维护速查</h2>
+<table>
+<tr><th>想改什么</th><th>改哪里</th></tr>
+<tr><td>更新频率</td><td><code>.github/workflows/baidu_realtime.yml</code> 的 <code>cron</code>（UTC）+ <code>update.py</code> 的 <code>ttl</code></td></tr>
+<tr><td>条目数量</td><td><code>update.py</code> 的 <code>CONFIG</code> 加 <code>"limit": 20</code></td></tr>
+<tr><td>停更阈值</td><td>workflow 的 <code>env.STALE_DAYS</code></td></tr>
+<tr><td>卡片样式</td><td><code>update.py</code> 的 <code>TEMPLATE</code>（注意 <code>{</code> 写成 <code>{{</code>）</td></tr>
+<tr><td>每轮是否刷新</td><td>榜单无变化时 XML 内容不变 → workflow 跳过提交，<code>lastBuildDate</code> 不前进（正常）</td></tr>
+</table>
+
+<p style="margin-top:36px"><small>本报告由 WorkBuddy 生成；所有数字来自 2026-11-29 12:33 对 <code>top.baidu.com/api/board?tab=realtime</code> 的真实请求与本地生成结果。</small></p>
+</body>
+</html>

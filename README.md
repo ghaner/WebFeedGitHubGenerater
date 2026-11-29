@@ -34,6 +34,7 @@ WebFeedGitHubGenerater/
 | `kkys14` | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | ✅ 正常，生成 `kkys14.xml`（**24 条**，含竖版海报） |
 | `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | ✅ 正常，生成 `xuangutong.xml`（**100 条**，含栏目、板块、相关个股及涨跌幅、发布时间） |
 | `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json`（已验证） | ✅ 正常，生成 `baidu_internation_news.xml`（**30 条**，采用「豆包新闻分析」内容模板：摘要、配图 + 6 个分析入口；直连无挑战） |
+| `baidu_realtime` | https://top.baidu.com/board?tab=realtime（接口：`top.baidu.com/api/board?tab=realtime`） | `json`（已验证） | ✅ 正常，生成 `baidu_realtime.xml`（**50 条**，采用「豆包新闻分析」内容模板；直连无挑战） |
 
 每个源对应一个脚本和一个工作流，互不影响；改某个源的频率只改它自己的 workflow：
 
@@ -47,14 +48,15 @@ WebFeedGitHubGenerater/
 | `kkys14` | `feeds/kkys14/update.py` | `.github/workflows/kkys14.yml` | `30 16 * * *` | 每天 00:30 | 3 |
 | `xuangutong` | `feeds/xuangutong/update.py` | `.github/workflows/xuangutong.yml` | `35 16 * * *` | 每天 00:35 | 3 |
 | `baidu_internation_news` | `feeds/baidu_internation_news/update.py` | `.github/workflows/baidu_internation_news.yml` | `10 */2 * * *` | 每 2 小时的 10 分 | 1 |
+| `baidu_realtime` | `feeds/baidu_realtime/update.py` | `.github/workflows/baidu_realtime.yml` | `13 * * * *` | 每小时 13 分 | 1 |
 
-> 分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟避免触发限速；百度 2 小时任务避开 16:10 的整点任务。
+> 分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟避免触发限速；百度 2 小时任务避开 16:10 的整点任务；百度实时榜取每小时 13 分，与 2 小时任务的 10 分错开 3 分钟。
 
-**内容模板「豆包新闻分析」**：新闻事件卡片的具名模板——封面图上方叠标题、下方摘要，再附 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。当前用于 `baidu_internation_news`，`feeds/baidu_internation_news/update.py` 的 `CONFIG` 里以 `template_name` 标注；模板全文、占位符映射与转义注意事项见 skill `WebFeedGitHubGenerater` 的 `references/content_templates.md`。新增新闻/榜单类源可复用，影视/接口类源不适用。
+**内容模板「豆包新闻分析」**：新闻事件卡片的具名模板——封面图上方叠标题、下方摘要，再附 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。当前用于 `baidu_internation_news` 与 `baidu_realtime`，两个源的 `update.py` 都在 `CONFIG` 里以 `template_name` 标注；模板全文、占位符映射与转义注意事项见 skill `WebFeedGitHubGenerater` 的 `references/content_templates.md`。新增新闻/榜单类源可复用，影视/接口类源不适用。
 
 **seedog 怎么通的（2026-11-24 修复）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `feeds/seedog/update.py` 的 `CONFIG` 里单独设了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），`seedog.yml` 自带 Playwright 安装与 Xvfb 启动。内容、解析规则、订阅地址 **均未改变**。
 
-**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（日更源 3 天、百度 2 小时源 1 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
+**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（日更源 3 天、百度 2 小时源与每小时源 1 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
 
 **kkys14 怎么通的**：该站有 cdndefend JS 算力挑战，直连会得到 HTTP 850 挑战页；但**挑战通过的浏览器会发放
 `cdndefend_js_cookie`，该值在有效期内可被 `urllib` 复用**，带上它直连即返回 200 与完整的**服务端渲染 HTML**
@@ -74,8 +76,8 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 > 每个源对应一个文件：`https://ghaner.github.io/WebFeedGitHubGenerater/<name>.xml`（name 见对应 `feeds/<name>/update.py`）。
 
 ### 步骤 2：保持更新（★ GitHub Action 自动完成）
-无需任何手动操作：8 个工作流各自按自己的 cron 跑 `feeds/<name>/update.py` → 抓取 → 只提交该源的 `*.xml`。
-- 日更源在北京时间 00:00～00:35 之间错开分钟执行；百度国际榜每 2 小时（UTC 偶数小时 10 分）执行。具体 cron 见第二章表格。
+无需任何手动操作：9 个工作流各自按自己的 cron 跑 `feeds/<name>/update.py` → 抓取 → 只提交该源的 `*.xml`。
+- 日更源在北京时间 00:00～00:35 之间错开分钟执行；百度国际榜每 2 小时（UTC 偶数小时 10 分）执行，百度实时榜每小时（UTC 每小时 13 分）执行。具体 cron 见第二章表格。
 - 只有 `seedog`（browser）和 `kkys14`（cookie 自愈兜底）的工作流安装 Playwright；seedog 还先启动 Xvfb。安装失败只影响该源。
 - 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；超过本源 `STALE_DAYS` 会在该源 Actions 页告警。
 - 改周期只改对应 `.github/workflows/<name>.yml` 的 `cron`（标准 cron，**UTC**）；改本源停更阈值只改同文件的 `env.STALE_DAYS`。
