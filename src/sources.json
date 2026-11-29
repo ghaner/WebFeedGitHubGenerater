@@ -255,6 +255,7 @@
       "name": "baidu_internation_news",
       "parser": "json",
       "note": "页面 top.baidu.com/board?tab=internation_news 是 SSR，数据同时内嵌在 s-data 注释里；公开接口 /api/board?tab=internation_news 直连返回 30 条，无挑战、无需 cookie/browser。",
+      "template_name": "豆包新闻分析",
       "url": "https://top.baidu.com/api/board?tab=internation_news",
       "base": "https://top.baidu.com",
       "feed_title": "百度热搜 国际榜",
