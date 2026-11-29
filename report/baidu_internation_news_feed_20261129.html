@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百度热搜国际榜 RSS 接入 · 交付报告（2026-11-29）</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1a1f27; --sub:#5b6472;
+    --line:#e3e7ee; --ok:#0f7b46; --okbg:#e8f6ee; --warn:#8a5a00; --warnbg:#fdf3e2;
+    --acc:#1f5fbf; --err:#b3261e; --errbg:#fdecea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 20px 60px;background:var(--bg);color:var(--ink);
+    font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:940px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.2px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;margin:0 0 16px}
+  h2{font-size:17px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--acc)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600;background:#fafbfc}
+  code{background:#f1f3f6;padding:1px 6px;border-radius:4px;font-size:13px;
+    font-family:Consolas,Monaco,monospace}
+  pre{background:#1e2430;color:#e6e9f0;padding:14px 16px;border-radius:8px;overflow:auto;
+    font:13px/1.6 Consolas,Monaco,monospace;margin:10px 0}
+  .tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .tag.ok{background:var(--okbg);color:var(--ok)}
+  .tag.warn{background:var(--warnbg);color:var(--warn)}
+  .tag.err{background:var(--errbg);color:var(--err)}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+  .kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kpi b{display:block;font-size:20px;margin-bottom:2px}
+  .kpi span{color:var(--sub);font-size:12.5px}
+  ol,ul{margin:6px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  .note{border-left:3px solid var(--warn);background:var(--warnbg);padding:10px 14px;
+    border-radius:0 8px 8px 0;color:#5a3d00;font-size:14px;margin-top:12px}
+  .good{border-left:3px solid var(--ok);background:var(--okbg);padding:10px 14px;
+    border-radius:0 8px 8px 0;color:#0b5330;font-size:14px;margin-top:12px}
+  a{color:var(--acc)}
+  .url{word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>百度热搜国际榜 RSS 接入 · 交付报告</h1>
+  <div class="meta">仓库 <code>WebFeedGitHubGenerater</code> ｜ 2026-11-29 ｜ 新增源 <code>baidu_internation_news</code></div>
+
+  <div class="kpi">
+    <div><b>30 条</b><span>真实接口一次返回并写入 feed</span></div>
+    <div><b>0 行</b><span>生成器代码改动（纯配置新增）</span></div>
+    <div><b>HTTP 200</b><span>公开接口直连，无挑战页</span></div>
+    <div><b>8/8</b><span>配置源遍历完成（7 成功、1 限速跳过）</span></div>
+  </div>
+
+  <div class="card">
+    <h2>一、结论</h2>
+    <p>已把 <a href="https://top.baidu.com/board?tab=internation_news" target="_blank">百度热搜「国际榜」</a> 接入现有 RSS 仓库。新增源名 <code>baidu_internation_news</code>，本地已生成 <code>baidu_internation_news.xml</code>（30 条）。</p>
+    <p><b>公网订阅地址（推送后生效）：</b><br>
+      <a class="url" href="https://ghaner.github.io/WebFeedGitHubGenerater/baidu_internation_news.xml" target="_blank">https://ghaner.github.io/WebFeedGitHubGenerater/baidu_internation_news.xml</a></p>
+    <div class="good">抓取路线：公开 JSON 接口直连。没有引入 cookie、Secrets、Playwright，也没有改动 GitHub Actions。</div>
+  </div>
+
+  <div class="card">
+    <h2>二、探查证据与选型</h2>
+    <table>
+      <tr><th>项目</th><th>实测结果</th></tr>
+      <tr><td>用户给的地址</td><td><code>https://top.baidu.com/board?tab=internation_news</code>，服务端渲染，页面内嵌 <code>&lt;!--s-data:{...}--&gt;</code> 数据。</td></tr>
+      <tr><td>更优数据入口</td><td><code class="url">https://top.baidu.com/api/board?tab=internation_news</code>，普通 UA 直连 200，返回 <code>data.cards[0].content</code> 共 30 条。</td></tr>
+      <tr><td>单条字段</td><td><code>word</code>（标题）、<code>desc</code>（摘要）、<code>url</code>（搜索结果跳转）、<code>img</code>（配图）、<code>hotScore</code>（热度指数）、<code>index</code>（排名）。</td></tr>
+      <tr><td>反爬情况</td><td>未见挑战页、未见登录墙；无需 Referer、cookie 或浏览器渲染。</td></tr>
+      <tr><td>最终选择</td><td><code>parser:"json"</code> + <code>items_path:"data.cards.0.content"</code>，走成本最低的直连路线。</td></tr>
+    </table>
+    <div class="note">接口不提供逐条发布时间，因此本源 item 不带 <code>&lt;pubDate&gt;</code>，阅读器会以抓取时间排序；榜单本身的先后顺序已按接口原序保留。</div>
+  </div>
+
+  <div class="card">
+    <h2>三、改动清单</h2>
+    <table>
+      <tr><th>文件</th><th>改动</th><th>影响</th></tr>
+      <tr><td><code>src/sources.json</code></td><td>在 <code>sources</code> 数组末尾新增一条 <code>baidu_internation_news</code> 配置。</td><td>只新增源；其它 7 条配置原样未动。</td></tr>
+      <tr><td><code>README.md</code></td><td>第二章源清单新增一行，写明网址、接口、解析器和条目数。</td><td>文档同步，无功能影响。</td></tr>
+      <tr><td><code>baidu_internation_news.xml</code></td><td>新生成的 feed（30 条），含标题、链接、摘要、热度、配图。</td><td>待推送后由 Pages 提供公网订阅。</td></tr>
+      <tr><td><code>src/generate_feed.py</code></td><td><b>未改动</b>。</td><td>复用现有 <code>json</code> 解析器，零代码变更。</td></tr>
+      <tr><td><code>.github/workflows/generate.yml</code></td><td><b>未改动</b>。</td><td>每日 UTC 16:00（北京时间零点）自动刷新，新源自动纳入。</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>四、验证结果（真实数据）</h2>
+    <p><b>单源验证：</b><code>python test/test_one_source.py baidu_internation_news</code></p>
+    <pre>提取到 30 条
+✅ 已写入 baidu_internation_news.xml（30 条）</pre>
+    <p><b>XML 校验：</b>良构；<code>&lt;title&gt;</code>=百度热搜 国际榜，<code>&lt;link&gt;</code> 指向用户给的榜单页，30 个 <code>&lt;item&gt;</code>，首条「梅朗雄：不会帮美国人对付中国人」，链接为绝对地址，30/30 条含配图与热度指数，无空字段。</p>
+    <p><b>完整生成器验证：</b><code>python src/generate_feed.py</code>，8 个源全部遍历完成：</p>
+    <table>
+      <tr><th>源</th><th>结果</th></tr>
+      <tr><td>seedog</td><td><span class="tag ok">20 条</span> 浏览器抓取正常</td></tr>
+      <tr><td>yszzq</td><td><span class="tag warn">跳过</span> read operation timed out（已知站点限速），旧 feed 保留</td></tr>
+      <tr><td>yszzq_api</td><td><span class="tag ok">10 条</span> 已过滤 5 条失效项</td></tr>
+      <tr><td>yszzq_jiexi</td><td><span class="tag ok">12 条</span> 已过滤 3 条失效项</td></tr>
+      <tr><td>cctv_jkzl</td><td><span class="tag ok">50 条</span></td></tr>
+      <tr><td>kkys14</td><td><span class="tag ok">24 条</span> cookie 直连正常</td></tr>
+      <tr><td>xuangutong</td><td><span class="tag ok">100 条</span> 行情补全 371 只个股</td></tr>
+      <tr><td>baidu_internation_news</td><td><span class="tag ok">30 条</span> 本次新增</td></tr>
+    </table>
+    <div class="note">完整验证会重写所有成功源的 XML <code>lastBuildDate</code>。为避免把 CI 重生成结果混进业务提交，验证后已把其它 6 个 XML 还原到版本库状态，工作区只保留：配置、README、新增 feed。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、你需要手动完成的步骤</h2>
+    <ol>
+      <li><b>确认工作区改动</b>：<code>git status --short</code> 应只看到 <code>M README.md</code>、<code>M src/sources.json</code>、<code>?? baidu_internation_news.xml</code>。</li>
+      <li><b>提交并推送</b>（在本仓库根目录执行）：
+        <pre>git add README.md src/sources.json baidu_internation_news.xml
+git commit -m "feat: add Baidu international hot search RSS source"
+git push origin main</pre>
+      </li>
+      <li><b>等待 Pages 重建</b>：推送后约 40–90 秒，打开
+        <a class="url" href="https://ghaner.github.io/WebFeedGitHubGenerater/baidu_internation_news.xml" target="_blank">https://ghaner.github.io/WebFeedGitHubGenerater/baidu_internation_news.xml</a>
+        确认能看到 XML。</li>
+      <li><b>订阅</b>：把上面的 URL 填入 Distill Web Monitor / Feedly / Fluent Reader 等阅读器。若想立即刷新，可在 Actions 页手动 <b>Run workflow</b>。</li>
+    </ol>
+    <div class="good">本源不需要新增 GitHub Secret，不需要配置 cookie，也不需要给 workflow 增加依赖。</div>
+  </div>
+
+  <div class="card">
+    <h2>六、已知边界</h2>
+    <ul>
+      <li>热度指数是接口原始数字（如 <code>4842234</code>），未换算成「万」；如需展示成「484.22万」，要新增一个专用解析器，属额外改动。</li>
+      <li>百度接口目前返回 30 条；若以后条目数变化，feed 会自动跟随，无需改配置。</li>
+      <li>本源没有逐条 <code>pubDate</code>；关注「最新时间」的阅读器请留意排序方式。</li>
+      <li>本次完整跑批中 <code>yszzq</code> 因站点短时限速超时，属于记忆库已记录的已知现象，不是本次改动导致；其旧 feed 未被覆盖。</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
