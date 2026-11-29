@@ -84,7 +84,7 @@
       <tr><th>文件</th><th>改动</th><th>影响</th></tr>
       <tr><td><code>src/sources.json</code></td><td>在 <code>sources</code> 数组末尾新增一条 <code>baidu_internation_news</code> 配置。</td><td>只新增源；其它 7 条配置原样未动。</td></tr>
       <tr><td><code>README.md</code></td><td>第二章源清单新增一行，写明网址、接口、解析器和条目数。</td><td>文档同步，无功能影响。</td></tr>
-      <tr><td><code>baidu_internation_news.xml</code></td><td>新生成的 feed（30 条），含标题、链接、摘要、配图。</td><td>已由 Pages 提供公网订阅。</td></tr>
+      <tr><td><code>baidu_internation_news.xml</code></td><td>新生成的 feed（30 条），图片上方叠加标题，下附摘要与 6 个豆包分析快捷入口。</td><td>已由 Pages 提供公网订阅。</td></tr>
       <tr><td><code>src/generate_feed.py</code></td><td><b>未改动</b>。</td><td>复用现有 <code>json</code> 解析器，零代码变更。</td></tr>
       <tr><td><code>.github/workflows/generate.yml</code></td><td><b>未改动</b>。</td><td>每日 UTC 16:00（北京时间零点）自动刷新，新源自动纳入。</td></tr>
     </table>
@@ -132,6 +132,7 @@ git push origin main</pre>
     <h2>六、已知边界</h2>
     <ul>
       <li>已按要求移除热度指数：接口仍返回 <code>hotScore</code>，但 feed 不再输出，避免无效数字干扰阅读。</li>
+      <li>条目卡片已按用户模板改造：图片上方叠加标题、下附摘要与 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。原文链接仍保留在 RSS <code>&lt;link&gt;</code> 字段，但不再显示在卡片中。</li>
       <li>百度接口目前返回 30 条；若以后条目数变化，feed 会自动跟随，无需改配置。</li>
       <li>本源没有逐条 <code>pubDate</code>；关注「最新时间」的阅读器请留意排序方式。</li>
       <li>本次完整跑批中 <code>yszzq</code> 因站点短时限速超时，属于记忆库已记录的已知现象，不是本次改动导致；其旧 feed 未被覆盖。</li>
