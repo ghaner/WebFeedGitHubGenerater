@@ -31,6 +31,7 @@ WebFeedGitHubGenerater/
 | `yszzq_jiexi` | https://www.yszzq.com/ziyuan/jiexi/21_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_jiexi.xml`（**11 条/页，已过滤「失效」接口**，含解析地址 / 收费 / 格式，标题旁标「赞助」） |
 | `cctv_jkzl` | https://tv.cctv.com/lm/jkzl/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzl.xml`（**50 条**，含播出时间 `pubDate`、时长、节目简介、竖版海报） |
 | `cctv_bjjt` | https://tv.cctv.com/lm/bjjt/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_bjjt.xml`（**50 条**，复用《健康之路》模板：播出时间 `pubDate`、时长、节目简介、竖版海报） |
+| `cctv_jkzg` | https://tv.cctv.com/lm/jkzg/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzg.xml`（**50 条**，每周一更新；同模板。★ 注意 `jkzg` = 《健康中国》，与 `jkzl` = 《健康之路》仅差一个字母，勿混） |
 | `kkys14` | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
 | `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
 | `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
@@ -45,18 +46,19 @@ WebFeedGitHubGenerater/
 | `yszzq_jiexi` | `feeds/yszzq_jiexi/update.py` | `.github/workflows/yszzq_jiexi.yml` | `25 18 * * *` | 每天 02:25 | 3 |
 | `cctv_jkzl` | `feeds/cctv_jkzl/update.py` | `.github/workflows/cctv_jkzl.yml` | `25 19 * * *` | 每天 03:25 | 3 |
 | `cctv_bjjt` | `feeds/cctv_bjjt/update.py` | `.github/workflows/cctv_bjjt.yml` | `25 20 * * *` | 每天 04:25 | 3 |
+| `cctv_jkzg` | `feeds/cctv_jkzg/update.py` | `.github/workflows/cctv_jkzg.yml` | `25 1 * * 1` | **每周一 09:25** | 10 |
 
-> 触发时刻分散到不同小时：5 个日更源分别落在 UTC 16/17/18/19/20 点的 25 分（北京 00:25 / 01:25 / 02:25 / 03:25 / 04:25）。任一小时最多 1 个触发点，两两间隔至少 15 分钟，且都避开 :00 整点——GitHub Actions 整点前后排队最严重，官方建议把定时任务安排在该小时的其他时间。yszzq 三源分到三个不同小时、间隔 1 小时，比原先同小时内挤 5～10 分钟更不容易触发站点限速。
+> 触发时刻分散到不同小时：5 个日更源分别落在 UTC 16/17/18/19/20 点的 25 分（北京 00:25 / 01:25 / 02:25 / 03:25 / 04:25）；另有 1 个周更源 `cctv_jkzg` 落在 UTC 周一 01:25（北京周一 09:25）。任一小时最多 1 个触发点，两两间隔至少 15 分钟，且都避开 :00 整点——GitHub Actions 整点前后排队最严重，官方建议把定时任务安排在该小时的其他时间。yszzq 三源分到三个不同小时、间隔 1 小时，比原先同小时内挤 5～10 分钟更不容易触发站点限速。
 
-> 表中只列仍在运行的 5 个源；`seedog` / `kkys14` / `xuangutong` / `baidu_internation_news` / `baidu_realtime` 的脚本、工作流与 XML 已于 2026-11-29 移除，不再恢复，相关原理见下文的历史存档段落。
+> 表中只列仍在运行的 6 个源；`seedog` / `kkys14` / `xuangutong` / `baidu_internation_news` / `baidu_realtime` 的脚本、工作流与 XML 已于 2026-11-29 移除，不再恢复，相关原理见下文的历史存档段落。
 
-> 五个源靠「不同小时 + 不同分钟」分散，避免多个独立工作流同时 `git pull --rebase` + `git push` 到同一个 main 分支；以后新增源仍按此原则另选时刻，不要复用已有分钟。GitHub 官方说明：整点属高负载时段，排队作业可能被丢弃，建议安排在该小时的其他时间。
+> 六个源靠「不同小时 + 不同分钟」分散，避免多个独立工作流同时 `git pull --rebase` + `git push` 到同一个 main 分支；以后新增源仍按此原则另选时刻，不要复用已有分钟。GitHub 官方说明：整点属高负载时段，排队作业可能被丢弃，建议安排在该小时的其他时间。
 
 **内容模板「豆包新闻分析」**：新闻事件卡片的具名模板——封面图上方叠标题、下方摘要，再附 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。曾用于 `baidu_internation_news` 与 `baidu_realtime`（两源已于 2026-11-29 移除，当前无活跃源使用本模板）；当时两个源的 `update.py` 都在 `CONFIG` 里以 `template_name` 标注；模板全文、占位符映射与转义注意事项见 skill `WebFeedGitHubGenerater` 的 `references/content_templates.md`。新增新闻/榜单类源可复用，影视/接口类源不适用。
 
 **seedog 怎么通的（2026-11-24 修复；该源已于 2026-11-29 移除，以下仅作历史存档）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `feeds/seedog/update.py` 的 `CONFIG` 里单独设了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），`seedog.yml` 自带 Playwright 安装与 Xvfb 启动。内容、解析规则、订阅地址 **均未改变**。
 
-**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（当前 5 个日更源均为 3 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
+**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（当前 5 个日更源均为 3 天、周更源 `cctv_jkzg` 为 10 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
 
 **kkys14 怎么通的（该源已于 2026-11-29 移除，以下仅作历史存档）**：该站有 cdndefend JS 算力挑战，直连会得到 HTTP 850 挑战页；但**挑战通过的浏览器会发放
 `cdndefend_js_cookie`，该值在有效期内可被 `urllib` 复用**，带上它直连即返回 200 与完整的**服务端渲染 HTML**
@@ -77,8 +79,8 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 
 ### 步骤 2：保持更新（★ GitHub Action 自动完成）
 无需任何手动操作：每个源自己的工作流按自己的 cron 跑 `feeds/<name>/update.py` → 抓取 → 只提交该源的 `*.xml`。
-- 5 个日更源分别在北京时间 00:25 / 01:25 / 02:25 / 03:25 / 04:25 执行（UTC 分钟换算北京时间不变）。具体 cron 见第二章表格。
-- 当前 5 个工作流均无需安装 Playwright（原 `seedog` 的 browser + Xvfb 与 `kkys14` 的 cookie 自愈已随源移除，原理见下文存档）。
+- 5 个日更源分别在北京时间 00:25 / 01:25 / 02:25 / 03:25 / 04:25 执行（UTC 分钟换算北京时间不变）；周更源 `cctv_jkzg` 在**每周一北京时间 09:25**（UTC `25 1 * * 1`）执行。具体 cron 见第二章表格。
+- 当前 6 个工作流均无需安装 Playwright（原 `seedog` 的 browser + Xvfb 与 `kkys14` 的 cookie 自愈已随源移除，原理见下文存档）。
 - 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；超过本源 `STALE_DAYS` 会在该源 Actions 页告警。
 - 改周期只改对应 `.github/workflows/<name>.yml` 的 `cron`（标准 cron，**UTC**）；改本源停更阈值只改同文件的 `env.STALE_DAYS`。
 - 手动刷新入口：**Actions → Refresh <name> feed → Run workflow**，一次只刷一个源。
@@ -154,10 +156,10 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 | `feed_link` | `<channel><link>` 指向的人类可读页面（不填则用 `url`，接口型源建议填） |
 
 **CCTV 栏目页怎么找接口与栏目 ID**：打开栏目页 → 查看源码里 `var topicID = 'TOPC…'`
-（《健康之路》`jkzl` = `TOPC1451557646802924`；《百家讲坛》`bjjt` = `TOPC1451557052519584`）
+（《健康之路》`jkzl` = `TOPC1451557646802924`；《百家讲坛》`bjjt` = `TOPC1451557052519584`；《健康中国》`jkzg` = `TOPC1718343404927731`）
 → 接口模板 `https://api.cntv.cn/NewVideo/getVideoListByColumn?id=<topicID>&n=50&sort=desc&p=<页码>&d=&mode=0&serviceId=tvcctv`。
 换栏目只改 `id`；`n` 控制条数（实测 50 可用），`sort=desc` 让官方列表以最新在前返回（实测偶有专题插队，严格时间排序由阅读器依据 `pubDate` 完成）。该接口普通 `urllib` 直连即可，无需 Referer/浏览器。
-本仓库的 `cctv_bjjt` 即按 `cctv_jkzl` 模板复制、只换 `id` / 标题 / `feed_link` 而来，两者共用同一套 `parser:json` 字段与内容卡片。
+本仓库的 `cctv_bjjt` 即按 `cctv_jkzl` 模板复制、只换 `id` / 标题 / `feed_link` 而来，两者共用同一套 `parser:json` 字段与内容卡片；`cctv_jkzg`（《健康中国》，周更）同样按该模板实例化，仅额外把 `ttl` 调成 720 分钟以匹配周更频率。
 
 **xuangutong（选股通）的情况：SSR 页面 + 登录墙，但接口公开**（2026-11-16 实测）：
 `/jingxuan` 是 Nuxt SSR，主列表对未登录用户只渲染一句「登录后可查看全部内容」（`guest-login-prompt`），

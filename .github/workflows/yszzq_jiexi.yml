@@ -1,7 +1,7 @@
 name: Refresh yszzq_jiexi feed (每天 02:25（北京时间）)
 
 # 一源一工作流：cron、Playwright 开关、停更阈值都只服务 yszzq_jiexi 这一个源。
-# cron 用 UTC；北京时间 = UTC+8。五个源分散到不同小时与分钟：避开整点，任两点间隔至少 15 分钟，降低同时 push 冲突。
+# cron 用 UTC；北京时间 = UTC+8。六个源分散到不同小时与分钟：避开整点，任两点间隔至少 15 分钟，降低同时 push 冲突。
 on:
   schedule:
     - cron: "25 18 * * *"

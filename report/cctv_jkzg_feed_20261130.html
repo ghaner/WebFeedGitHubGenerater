@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>新增 CCTV《健康中国》feed · 交付报告 · WebFeedGitHubGenerater</title>
+<style>
+body{font-family:-apple-system,"Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:36px auto;padding:0 20px 60px;color:#222;line-height:1.7;background:#fff}
+h1{font-size:24px;border-bottom:2px solid #185FA5;padding-bottom:10px}
+h2{font-size:18px;margin-top:34px;border-left:4px solid #185FA5;padding-left:10px}
+h3{font-size:15px;margin-top:22px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d5d5d5;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f2f6fa}
+code{background:#f4f4f4;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:13px}
+.ok{color:#0F6E56;font-weight:600}
+.warn{color:#993C1D;font-weight:600}
+.note{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:8px;padding:12px 16px;margin:14px 0}
+.small{font-size:13px;color:#666}
+ol li,ul li{margin:5px 0}
+.tag{display:inline-block;background:#e8f1fa;color:#185FA5;border-radius:4px;padding:1px 7px;font-size:12px;margin-right:6px}
+.url{background:#eef7f1;border:1px solid #bfe3cf;border-radius:8px;padding:12px 16px;margin:14px 0;font-family:Consolas,monospace;font-size:15px;color:#0F6E56;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>新增 CCTV《健康中国》feed · 交付报告</h1>
+<p class="small">项目：WebFeedGitHubGenerater　|　日期：2026-11-30　|　源：<code>https://tv.cctv.com/lm/jkzg/</code>　|　路线：Skill <code>WebFeedGitHubGenerater</code> → <code>references/cctv_column_feed.md</code>（CCTV 栏目模板）</p>
+
+<h2>一、结论</h2>
+<p><span class="ok">已完成：</span>用 CCTV 栏目模板为 <code>https://tv.cctv.com/lm/jkzg/</code> 新增源 <code>cctv_jkzg</code>，<b>每周一更新</b>（北京时间 09:25）。
+本地用官方接口真实跑通，生成 <b>50 条</b> RSS，结构自检 <b>18 项全过</b>。共享引擎 <code>src/generate_feed.py</code>、<code>sources.json</code>、<code>publish.bat</code> 均未改动。</p>
+
+<div class="url">订阅地址：https://ghaner.github.io/WebFeedGitHubGenerater/cctv_jkzg.xml</div>
+
+<div class="note">
+<b>栏目判型：</b>用户给出的 <code>/lm/jkzg/</code> 是<b>《健康中国》</b>。栏目页 HTML 里没有节目列表，列表由 JS 拉官方接口渲染，因此沿模板走 <code>parser:"json"</code> 直连接口，不解析 DOM、不需要 Playwright、不需要 Referer。
+<span class="warn">★ 命名易混：</span><code>jkzg</code> = 健康中国（本次新增），<code>jkzl</code> = 健康之路（早已上线），仅差一个字母。
+</div>
+
+<h2>二、用户要求清单对照（交付前自检）</h2>
+<table>
+<tr><th>#</th><th>要求</th><th>结果</th></tr>
+<tr><td>1</td><td>目标站点 <code>https://tv.cctv.com/lm/jkzg/</code> 做成 RSS</td><td class="ok">✅ 生成 <code>cctv_jkzg.xml</code>（50 条）</td></tr>
+<tr><td>2</td><td>更新频率：每周一</td><td class="ok">✅ cron <code>25 1 * * 1</code>（UTC 周一 01:25 = 北京周一 09:25）</td></tr>
+<tr><td>3</td><td>采用 CCTV 栏目模板</td><td class="ok">✅ 由 <code>per_source_update_cctv.py</code> / <code>per_source_workflow_cctv.yml</code> 实例化，占位符 8 个全部替换、无残留 <code>{{</code></td></tr>
+<tr><td>4</td><td>不影响现有 5 个源</td><td class="ok">✅ 未改共享引擎；仅同步 5 个工作流第 4 行「五个源 → 六个源」注释</td></tr>
+<tr><td>5</td><td>真实数据跑通 + 报告 + 一键脚本</td><td class="ok">✅ 真实接口 18 项验证全过；本报告；<code>WebFeedGitHubGenerater.bat</code></td></tr>
+</table>
+
+<h2>三、源信息（唯一的站点专属信息已落表）</h2>
+<table>
+<tr><th>项目</th><th>值</th><th>来源</th></tr>
+<tr><td>栏目页</td><td><code>https://tv.cctv.com/lm/jkzg/index.shtml</code></td><td>用户给定</td></tr>
+<tr><td>栏目名</td><td><b>健康中国</b></td><td>页面 <code>&lt;title&gt;</code> = 「健康中国_CCTV节目官网」（未按 slug 猜）</td></tr>
+<tr><td>slug</td><td><code>jkzg</code></td><td>栏目页路径段</td></tr>
+<tr><td>topicID</td><td><code>TOPC1718343404927731</code></td><td>源码 <code>var topicID = '…'</code>（页面内仅此 1 个 TOPC 值）</td></tr>
+<tr><td>数据接口</td><td><code>api.cntv.cn/NewVideo/getVideoListByColumn?id=&lt;topicID&gt;&amp;n=50&amp;sort=desc&amp;p=1&amp;d=&amp;mode=0&amp;serviceId=tvcctv</code></td><td>官方公开接口，普通 UA 直连 200</td></tr>
+<tr><td>源名 / XML</td><td><code>cctv_jkzg</code> / <code>cctv_jkzg.xml</code></td><td>沿用 <code>cctv_&lt;slug&gt;</code> 命名</td></tr>
+</table>
+
+<h2>四、频率 → cron / ttl / STALE_DAYS 换算</h2>
+<table>
+<tr><th>项目</th><th>取值</th><th>换算与理由</th></tr>
+<tr><td>用户要求</td><td>每周一更新</td><td>节目本身周日 17:00 播出（实测 11-29 / 11-22 / 11-15 均如此），周一抓取可稳定覆盖最新一期</td></tr>
+<tr><td>UTC cron</td><td><code>25 1 * * 1</code></td><td>北京周一 09:25 − 8 小时 = UTC 周一 01:25；分钟取 25 与现有 5 源同风格，且 01 点这一小时此前空置、避开整点</td></tr>
+<tr><td><code>ttl</code></td><td><code>720</code>（分钟）</td><td>周更源无需让阅读器每小时轮询；这是与已上线 CCTV 源（<code>ttl=60</code>）唯一的数值差异</td></tr>
+<tr><td><code>STALE_DAYS</code></td><td><code>10</code></td><td>周更源阈值 = 略大于 7 天，避免正常周末误报</td></tr>
+</table>
+
+<h2>五、改动文件清单</h2>
+<table>
+<tr><th>文件</th><th>动作</th><th>说明</th></tr>
+<tr><td><code>feeds/cctv_jkzg/update.py</code></td><td>新增</td><td>单源脚本，只含本源的 <code>CONFIG</code>，调 <code>generate_feed.run_one()</code></td></tr>
+<tr><td><code>.github/workflows/cctv_jkzg.yml</code></td><td>新增</td><td>单源工作流：cron / STALE_DAYS=10 / 只提交 <code>cctv_jkzg.xml</code> / 自带新鲜度告警</td></tr>
+<tr><td><code>cctv_jkzg.xml</code></td><td>新增</td><td>订阅文件，50 条</td></tr>
+<tr><td><code>test/verify_cctv_jkzg_feed.py</code></td><td>新增</td><td>18 项结构自检 + 与接口实时比对，可一键复验</td></tr>
+<tr><td><code>README.md</code></td><td>修改</td><td>源表 +1 行、cron 表 +1 行、数量表述 5→6、topicID 清单补 jkzg</td></tr>
+<tr><td><code>.github/workflows/*.yml</code>（5 个旧源）</td><td>修改</td><td>仅第 4 行注释「五个源」→「六个源」，逻辑零改动</td></tr>
+<tr><td><code>report/cctv_jkzg_feed_20261130.html</code>、<code>WebFeedGitHubGenerater.bat</code></td><td>新增 / 更新</td><td>本报告与一键脚本（跑本源 + 打开报告 + 自动关窗，纯 ASCII）</td></tr>
+</table>
+<p class="small">未改动：<code>src/generate_feed.py</code>（共享引擎）、<code>src/sources.json</code>（旧全量快照）、<code>publish.bat</code>（<code>for /d %%D in (feeds\*)</code> 目录通配，自动包含新源）。</p>
+
+<h2>六、验证结果（真实数据，18/18 通过）</h2>
+<p>运行 <code>python test/verify_cctv_jkzg_feed.py</code>：</p>
+<table>
+<tr><th>组别</th><th>检查项</th><th>结果</th></tr>
+<tr><td>结构</td><td>XML 良构；条目数 50；channel title 含《健康中国》；channel link 指向 <code>/lm/jkzg/index.shtml</code>；<code>ttl</code>=720；<code>lastBuildDate</code> 存在</td><td class="ok">✅ 6/6</td></tr>
+<tr><td>字段</td><td><code>title</code> / <code>link</code> / <code>guid</code> / <code>description</code> / <code>pubDate</code> 空值数均为 0；link 与海报全为绝对地址；<code>pubDate</code> 全带 <code>+0800</code>；guid 无重复（50/50）；<code>pubDate</code> 可解析</td><td class="ok">✅ 9/9</td></tr>
+<tr><td>与接口比对</td><td>接口 <code>data.list</code> 50 条 = feed 50 条；最新一期标题一致；最新一期时间一致</td><td class="ok">✅ 3/3</td></tr>
+</table>
+<h3>接口实测数据</h3>
+<ul>
+<li>HTTP 200，响应 61,901 字节；<code>data.list</code> <b>50 条</b>，<code>data.total</code> <b>161</b>。</li>
+<li><code>title</code> / <code>brief</code> / <code>image</code> / <code>time</code> / <code>length</code> / <code>url</code> / <code>guid</code> 在 50 条中<b>空值数全部为 0</b>，可直接映射。</li>
+<li>最新一期：<b>2026-11-29 17:00《健康中国》20261129 藏在胸腔的高危隐患</b>；列表最早一条为 2025-12-28。</li>
+<li>时钟：<code>time</code> 是北京时间字符串（非 Unix 秒），按 <code>tz:"+0800"</code> 生成 <code>pubDate</code>，CI 跑 UTC 也不漂移。</li>
+</ul>
+<h3>与已上线源的一致性</h3>
+<p>把 <code>cctv_jkzg</code> 的 <code>CONFIG</code> 与 <code>cctv_bjjt</code> 逐键比对，差异只有 6 处：<code>name</code> / <code>url</code>（topicID）/ <code>feed_title</code> / <code>feed_desc</code> / <code>feed_link</code>（即模板 5 个占位符对应的值）+ <code>ttl</code>（周更适配 60→720）。字段映射与内容卡片逐字相同。</p>
+
+<h2>七、feed 图标（按 <code>references/feed_icon.md</code> 探测后决定不配）</h2>
+<p>对 <code>tv.cctv.com/lm/jkzg/index.shtml</code> 跑 <code>assets/probe_favicon.py</code>：</p>
+<table>
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>页面域</td><td><code>tv.cctv.com</code>（取页面域，未取接口域 <code>api.cntv.cn</code>）</td></tr>
+<tr><td>标签图标</td><td><code>https://tv.cctv.com/favicon.ico</code> → 200，ICO 16×16，<span class="warn">不合 RSS 2.0 规范</span>（<code>&lt;image&gt;</code> 只认 GIF/JPEG/PNG）</td></tr>
+<tr><td>决定</td><td><b>省略 <code>&lt;image&gt;</code></b>：与已上线两个 CCTV 源一致，由阅读器按 <code>&lt;link&gt;</code> 域名自动取图标。图标属可选元素，不阻断条目生成。</td></tr>
+</table>
+
+<h2>八、需要你手动做的事</h2>
+<ol>
+<li><b>订阅</b>：在阅读器（Feedly / Fluent Reader / Distill Web Monitor）里填入
+<code>https://ghaner.github.io/WebFeedGitHubGenerater/cctv_jkzg.xml</code>。</li>
+<li><b>确认首次自动运行</b>：仓库 <b>Actions → Refresh cctv_jkzg feed → Run workflow</b> 手动跑一次，确认日志显示
+<code>cctv_jkzg.xml: 50 items</code> 且 <code>lastBuildDate</code> 前进（首次推送后 Pages 重建约 40~90 秒，期间 404 属正常）。</li>
+<li><b>若推送被代理拦截</b>：本机按 <code>README</code>/记忆中的代理解法重试（URL 级 <code>http.https://github.com.proxy</code> 覆盖，或清空代理直连），无需改仓库任何文件。</li>
+<li><b>以后改频率</b>：只改 <code>.github/workflows/cctv_jkzg.yml</code> 的 <code>cron</code>（UTC）与 <code>env.STALE_DAYS</code>，并同步 <code>README</code> cron 表。</li>
+</ol>
+
+<h2>九、避坑（本次实际踩到 / 需长期记住）</h2>
+<ol>
+<li><b><code>jkzg</code> ≠ <code>jkzl</code></b>：前者《健康中国》，后者《健康之路》，均在 <code>tv.cctv.com/lm/</code> 下且都用同一模板。文件名、cron、README 行都要分开写，别互相覆盖。</li>
+<li><b><code>sort=desc</code> 非严格倒序</b>：官方列表有专题插队（历史实测 3 处），属官方编排，<b>不要加排序代码</b>；阅读器按 <code>pubDate</code> 自行排序。</li>
+<li><b>栏目名只能取自 <code>&lt;title&gt;</code></b>：靠 slug 猜会错（本项目历史上把 <code>bjjt</code> 猜成「北京时间」，实际是《百家讲坛》）。本次 <code>jkzg</code> 实测为「健康中国」。</li>
+<li><b>周期≠发布周期</b>：节目在周日 17:00 上架，用户要「每周一更新」，这两件事不冲突——cron 只决定我们何时去拿，拿到的是最新一期。</li>
+<li><b>文档联动易漏</b>：新增源同时改了 README 源表、cron 表、3 处「5 个」类数量表述、topicID 清单，以及 5 个旧 workflow 第 4 行注释。README 是 <b>CRLF</b>，多行替换会不命中，故全部按单行精确替换并校验命中次数。</li>
+</ol>
+
+<h2>十、出处（MLA）</h2>
+<p>"健康中国." <i>CCTV 节目官网</i>, tv.cctv.com/lm/jkzg/index.shtml. Accessed 30 Nov. 2026.</p>
+<p>"NewVideo/getVideoListByColumn." <i>CNTV API</i>, api.cntv.cn/NewVideo/getVideoListByColumn. Accessed 30 Nov. 2026.</p>
+<p>"cctv_column_feed.md." <i>WebFeedGitHubGenerater Skill</i>, 29 Nov. 2026, C:\Users\ICEBuddha\.workbuddy\skills\WebFeedGitHubGenerater\references. Project methodology reference.</p>
+<p>Ghaner. <i>WebFeedGitHubGenerater</i>, GitHub, github.com/ghaner/WebFeedGitHubGenerater. Accessed 30 Nov. 2026.</p>
+</body>
+</html>
