@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>恢复 5 个 feed 更新链路 · 交付报告</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;color:#222;background:#fff;max-width:920px;margin:0 auto;padding:32px 24px 48px}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+h2{font-size:17px;font-weight:600;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid #ddd}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+th,td{border:1px solid #ddd;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f5f6f8;font-weight:600}
+code{font-family:Consolas,"Courier New",monospace;font-size:12px;background:#f3f4f6;padding:1px 4px;border-radius:3px}
+.ok{color:#0f6e56;font-weight:600}
+.warn{color:#854f0b}
+.note{background:#eef4fb;border-left:3px solid #378add;padding:10px 14px;margin:12px 0}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+.small{font-size:12px;color:#666}
+.meta{font-size:12px;color:#666;margin-bottom:18px}
+</style>
+</head>
+<body>
+<h1>恢复 5 个 feed 更新链路 · 交付报告</h1>
+<p class="meta">仓库 WebFeedGitHubGenerater ｜ 2026-11-29 16:07（北京时间）｜ 方案 A</p>
+
+<div class="note">
+<p><b>结论：</b>已把 <code>baidu_internation_news</code> / <code>cctv_jkzl</code> / <code>yszzq</code> / <code>yszzq_api</code> / <code>yszzq_jiexi</code> 五个源的更新脚本与定时工作流完整找回，并在本机用真实数据逐个跑通。<code>baidu_realtime</code> 未改动，<code>seedog</code> / <code>kkys14</code> / <code>xuangutong</code> 保持删除。五个 XML 的订阅地址不变。</p>
+</div>
+
+<h2>一、问题与责任</h2>
+<table>
+<tr><th>时间（北京时间）</th><th>提交</th><th>发生了什么</th></tr>
+<tr><td>11:20</td><td><code>21e467e 删除</code>（用户）</td><td>删掉 <code>feeds/</code> 下 8 个 <code>update.py</code>（含这 5 个仍在用的源）、seedog / kkys14 / xuangutong 的 3 个工作流 + 3 个 XML + 2 个 bat</td></tr>
+<tr><td>12:44</td><td><code>092919d</code>（我）</td><td class="warn">把「那些不用了」误读成「所有旧源都淘汰」，又删掉 5 个仍指向已删脚本的工作流，并把 README 8 个源全标「已停用」——方向反了，正确做法应是恢复脚本、保住调度</td></tr>
+<tr><td>15:56</td><td>用户确认方案 A</td><td>恢复这 5 个源；其余保持现状</td></tr>
+</table>
+<p>影响范围：这 5 个 XML 文件本身没丢，但 <code>lastBuildDate</code> 冻结在 11-29 10:18~10:21（北京时间），之后未再生成；只有 <code>baidu_realtime</code> 一直按每小时更新。</p>
+
+<h2>二、恢复清单（10 个文件，来自删除前提交 <code>1cf3613</code>）</h2>
+<table>
+<tr><th>源</th><th>更新脚本</th><th>定时工作流</th><th>cron（UTC）</th><th>北京时间</th><th>STALE_DAYS</th></tr>
+<tr><td>baidu_internation_news</td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>.github/workflows/baidu_internation_news.yml</code></td><td><code>10 */2 * * *</code></td><td>每 2 小时 10 分</td><td>1</td></tr>
+<tr><td>cctv_jkzl</td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>.github/workflows/cctv_jkzl.yml</code></td><td><code>25 16 * * *</code></td><td>每天 00:25</td><td>3</td></tr>
+<tr><td>yszzq</td><td><code>feeds/yszzq/update.py</code></td><td><code>.github/workflows/yszzq.yml</code></td><td><code>5 16 * * *</code></td><td>每天 00:05</td><td>3</td></tr>
+<tr><td>yszzq_api</td><td><code>feeds/yszzq_api/update.py</code></td><td><code>.github/workflows/yszzq_api.yml</code></td><td><code>15 16 * * *</code></td><td>每天 00:15</td><td>3</td></tr>
+<tr><td>yszzq_jiexi</td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>.github/workflows/yszzq_jiexi.yml</code></td><td><code>20 16 * * *</code></td><td>每天 00:20</td><td>3</td></tr>
+</table>
+<p class="small">共享引擎 <code>src/generate_feed.py</code> 的 <code>run_one()</code> 一直存在（baidu_realtime 正在用），<code>src/sources.json</code> 旧配置也在，因此无需重写抓取逻辑或解析规则。恢复命令：<code>git checkout 1cf3613 -- &lt;上述 10 个路径&gt;</code>。</p>
+
+<h2>三、真实数据验证（本机，北京时间 15:59~16:07）</h2>
+<table>
+<tr><th>源</th><th>结果</th><th>条目数</th><th>刷新后 lastBuildDate（UTC）</th></tr>
+<tr><td>baidu_internation_news</td><td class="ok">通过</td><td>30</td><td>07:59:40</td></tr>
+<tr><td>cctv_jkzl</td><td class="ok">通过</td><td>50</td><td>07:59:41</td></tr>
+<tr><td>yszzq</td><td class="ok">通过（首跑超时，冷却后成功）</td><td>24</td><td>08:03:57</td></tr>
+<tr><td>yszzq_api</td><td class="ok">通过（剔除 5 条「失效」）</td><td>10</td><td>08:05:56</td></tr>
+<tr><td>yszzq_jiexi</td><td class="ok">通过（剔除 3 条「失效」）</td><td>12</td><td>08:07:49</td></tr>
+<tr><td>baidu_realtime（未改动，对照）</td><td>原有状态</td><td>50</td><td>04:34:28</td></tr>
+</table>
+<p>6 个 XML 全部通过 <code>xml.etree.ElementTree</code> 解析，无空 feed。<code>baidu_internation_news.xml</code> 的较大差异是榜单内容真实更新（停更 5 小时后标题全变），不是解析异常。三个 yszzq 源首跑各出现一次 <code>read operation timed out</code> / <code>SSL handshake timed out</code>，生成器按设计跳过并保留旧 feed，冷却约 1 分钟后重跑全部成功——属站点侧已知限速，非脚本故障。</p>
+
+<h2>四、同步修正的文档与记忆</h2>
+<ul>
+<li><code>README.md</code>：源表 5 个源恢复「✅ 正常」，脚本/工作流对照表补回 5 行，撤回「只列仍在运行的源」「当前只有百度实时榜在跑」等误述；停更告警阈值、错开分钟说明、步骤 2 的 Pages 示例 URL（改指向 <code>baidu_realtime.xml</code>）、第六章标题一并校正。三个已移除源改标「已移除」，历史原理仍作存档保留。</li>
+<li><code>report/baidu_realtime_feed_20261129.html</code> 第七节：把「仓库已收敛为单源 / 5 个僵尸工作流已清理」改为「更正说明 + 恢复清单」。</li>
+<li><code>.workbuddy/memory/MEMORY.md</code>：更正「收敛为单源、用户明确不恢复」的错误结论，新增避坑四条；<code>.workbuddy/memory/2026-11-29.md</code> 追加本次事故与恢复记录。</li>
+</ul>
+
+<h2>五、需要你手动做的步骤</h2>
+<ol>
+<li><b>确认推送结果。</b>本次我会先直连提交推送；若终端报代理失败，请在你本机仓库目录执行 <code>git push origin main</code>（若仍失败，按 README / 记忆里的 URL 级代理写法换端口）。</li>
+<li><b>核对 Actions 工作流。</b>打开仓库 <code>Actions</code> 页，应能看到 6 个 <code>Refresh … feed</code> 工作流（5 个恢复 + 1 个实时榜），且都为启用状态。</li>
+<li><b>（可选）手动触发一次日更源验证。</b><code>Actions → Refresh yszzq feed → Run workflow</code>，确认 CI 侧也能跑通；注意 CI 与本机出口 IP 不同。</li>
+<li><b>观察自动刷新。</b>北京时间次日 00:05~00:25 之后，看这 5 个 XML 的 <code>lastBuildDate</code> 是否更新，或阅读器里是否收到新条目；日更源阈值 3 天、百度国际榜 1 天，超期会在对应 Actions 页出 <code>::warning::</code> 注解。</li>
+<li><b>确认订阅地址。</b>5 个 URL 形如 <code>https://ghaner.github.io/WebFeedGitHubGenerater/&lt;name&gt;.xml</code>，与之前完全一致，阅读器无需改动；Pages 重建约 40~90 秒。</li>
+<li><b>处理两个未跟踪文件（未纳入本次提交）。</b><code>.github/workflows/generate.yml</code> 是旧的全量生成器工作流（引用 <code>sources.json</code> 与已删的 seedog / kkys14 逻辑），与一源一脚本模式重复，建议确认后删除；<code>test/baidu_realtime_api.json</code> 是先前遗留的测试文件，可自行决定去留。两者均未 <code>git add</code>，不会混进本次提交。</li>
+<li><b>本机一键刷新（备用）。</b>双击根目录 <code>publish.bat</code>，它会遍历 <code>feeds/*/update.py</code> 逐个生成、仅在 XML 有变化时提交并推送；单源刷新用 <code>python feeds/&lt;name&gt;/update.py</code>。</li>
+</ol>
+
+<h2>六、已知边界与风险</h2>
+<ul>
+<li>yszzq 三源同域名，短时间连续请求会被静默限速；工作流已错开 10 分钟，本机连续跑需冷却约 60 秒。抓取失败时生成器保留上一次成功结果，订阅不中断。</li>
+<li>seedog（CI 出口 IP 过不了 Cloudflare）、kkys14（cookie 轮换）、xuangutong 三个源按你的选择不恢复；其历史原理保留在 README 存档章节，不再产生定时任务。</li>
+<li>百度两榜的条目链接是百度搜索页而非新闻原文，属接口本身的已知边界。</li>
+</ul>
+
+<h2>七、依据</h2>
+<p class="small">
+"21e467e 删除." <i>WebFeedGitHubGenerater</i> commit log, 29 Nov. 2026, 11:20.<br>
+"092919d chore: 删除引用已删脚本的 5 个僵尸工作流." <i>WebFeedGitHubGenerater</i> commit log, 29 Nov. 2026, 12:44.<br>
+"1cf3613 refactor: split all feeds into one-source-one-script." <i>WebFeedGitHubGenerater</i> commit log, 29 Nov. 2026.<br>
+"收尾：仓库收敛为单源（用户确认 21e467e 为主动淘汰）." <i>.workbuddy/memory/2026-11-29.md</i>, lines 97–107（错误结论，本次已更正）.
+</p>
+</body>
+</html>

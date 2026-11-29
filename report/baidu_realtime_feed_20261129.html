@@ -115,18 +115,19 @@ Pages 重建约 40～90 秒，期间访问 XML 可能 404，属正常。</p>
 
 <h2>七、提醒与风险</h2>
 <div class="note">
-<p><b>仓库已收敛为单源。</b>用户确认此前提交 <code>21e467e 删除</code> 中的 8 个源（seedog / yszzq ×3 / cctv_jkzl / kkys14 / xuangutong / baidu_internation_news）是主动淘汰、不再恢复。
-本次据此一并清掉了仍在引用已删脚本的 5 个僵尸工作流——它们每个周期都会因「文件不存在」而失败，属无意义红叉。</p>
+<p><b>更正（2026-11-29 下午）：本节原来的「仓库已收敛为单源 / 5 个僵尸工作流已清理」是误判，已撤销。</b>
+用户删除的只是 seedog / kkys14 / xuangutong 三个不用的源；<code>21e467e</code> 连带删掉的 8 个 <code>update.py</code> 中，有 5 个属于仍在订阅的源。
+这 5 个源的脚本与工作流已从 <code>1cf3613</code> 完整恢复，仍按原 cron 更新；<code>baidu_realtime</code> 不受影响。</p>
 </div>
 <table>
-<tr><th>已删除的工作流</th><th>原本引用的脚本</th><th>删除原因</th></tr>
-<tr><td><code>baidu_internation_news.yml</code></td><td><code>feeds/baidu_internation_news/update.py</code></td><td>脚本已不存在，触发即失败</td></tr>
-<tr><td><code>cctv_jkzl.yml</code></td><td><code>feeds/cctv_jkzl/update.py</code></td><td>同上</td></tr>
-<tr><td><code>yszzq.yml</code></td><td><code>feeds/yszzq/update.py</code></td><td>同上</td></tr>
-<tr><td><code>yszzq_api.yml</code></td><td><code>feeds/yszzq_api/update.py</code></td><td>同上</td></tr>
-<tr><td><code>yszzq_jiexi.yml</code></td><td><code>feeds/yszzq_jiexi/update.py</code></td><td>同上</td></tr>
+<tr><th>已恢复的工作流</th><th>更新脚本</th><th>cron（UTC）</th></tr>
+<tr><td><code>baidu_internation_news.yml</code></td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>10 */2 * * *</code></td></tr>
+<tr><td><code>cctv_jkzl.yml</code></td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>25 16 * * *</code></td></tr>
+<tr><td><code>yszzq.yml</code></td><td><code>feeds/yszzq/update.py</code></td><td><code>5 16 * * *</code></td></tr>
+<tr><td><code>yszzq_api.yml</code></td><td><code>feeds/yszzq_api/update.py</code></td><td><code>15 16 * * *</code></td></tr>
+<tr><td><code>yszzq_jiexi.yml</code></td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>20 16 * * *</code></td></tr>
 </table>
-<p><small>仓库根目录里那 5 个已停用源的 <code>*.xml</code> 未删——历史订阅地址仍可访问，只是内容冻结不再更新。如需彻底清空，删掉对应 XML 即可，Pages 会随之 404。</small></p>
+<p><small>根目录 5 个 <code>*.xml</code> 一直保留、未删除，订阅地址不变；恢复后由各自工作流继续刷新。三个已移除源的历史原理仍保留在 README 中作为存档。</small></p>
 <table>
 <tr><th>风险</th><th>影响</th><th>应对</th></tr>
 <tr><td>百度改接口字段或路径</td><td>提取 0 条，脚本跳过本源</td><td>旧 feed 保留，订阅不中断；本地复跑 <code>python feeds/baidu_realtime/update.py</code> 看返回 JSON 校准 <code>items_path</code>/<code>fields</code></td></tr>

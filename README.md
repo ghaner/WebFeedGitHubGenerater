@@ -25,33 +25,40 @@ WebFeedGitHubGenerater/
 ## 二、当前已配置的源（一源一脚本）
 | name | 网址 | parser | 状态 |
 |---|---|---|---|
-| `seedog` | https://seedog.cc/?order=update | `seedog`（专用）+ `fetch:browser` | 已停用（2026-11-29 用户主动删除脚本与工作流；`seedog.xml` 冻结，不再更新） |
-| `yszzq` | https://www.yszzq.com/ziyuan/web/19_0_0_0_newstime_0.html | `generic` | 已停用（2026-11-29 用户主动删除；`yszzq.xml` 冻结，不再更新） |
-| `yszzq_api` | https://www.yszzq.com/ziyuan/api/20_0_0_0_newstime_0.html | `generic` | 已停用（同上，`yszzq_api.xml` 冻结） |
-| `yszzq_jiexi` | https://www.yszzq.com/ziyuan/jiexi/21_0_0_newstime_0.html | `generic` | 已停用（同上，`yszzq_jiexi.xml` 冻结） |
-| `cctv_jkzl` | https://tv.cctv.com/lm/jkzl/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json` | 已停用（2026-11-29 用户主动删除；`cctv_jkzl.xml` 冻结，不再更新） |
-| `kkys14` | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | 已停用（2026-11-29 用户主动删除；`kkys14.xml` 已移除） |
-| `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | 已停用（2026-11-29 用户主动删除；`xuangutong.xml` 已移除） |
-| `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json` | 已停用（2026-11-29 用户主动删除；`baidu_internation_news.xml` 冻结，不再更新） |
+| `seedog` | https://seedog.cc/?order=update | `seedog`（专用）+ `fetch:browser` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `yszzq` | https://www.yszzq.com/ziyuan/web/19_0_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq.xml`（24 条，资源站官网列表） |
+| `yszzq_api` | https://www.yszzq.com/ziyuan/api/20_0_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_api.xml`（**10 条/页，已过滤「失效」接口**，标题旁以灰色小标签标「赞助」） |
+| `yszzq_jiexi` | https://www.yszzq.com/ziyuan/jiexi/21_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_jiexi.xml`（**11 条/页，已过滤「失效」接口**，含解析地址 / 收费 / 格式，标题旁标「赞助」） |
+| `cctv_jkzl` | https://tv.cctv.com/lm/jkzl/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzl.xml`（**50 条**，含播出时间 `pubDate`、时长、节目简介、竖版海报） |
+| `kkys14` | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json`（已验证） | ✅ 正常，生成 `baidu_internation_news.xml`（**30 条**，采用「豆包新闻分析」内容模板：摘要、配图 + 6 个分析入口；直连无挑战） |
 | `baidu_realtime` | https://top.baidu.com/board?tab=realtime（接口：`top.baidu.com/api/board?tab=realtime`） | `json`（已验证） | ✅ 正常，生成 `baidu_realtime.xml`（**50 条**，采用「豆包新闻分析」内容模板；直连无挑战） |
 
 每个源对应一个脚本和一个工作流，互不影响；改某个源的频率只改它自己的 workflow：
 
 | 源 | 更新脚本 | 定时工作流 | UTC cron | 北京时间 | STALE_DAYS |
 |---|---|---|---|---|---|
+| `yszzq` | `feeds/yszzq/update.py` | `.github/workflows/yszzq.yml` | `5 16 * * *` | 每天 00:05 | 3 |
+| `yszzq_api` | `feeds/yszzq_api/update.py` | `.github/workflows/yszzq_api.yml` | `15 16 * * *` | 每天 00:15 | 3 |
+| `yszzq_jiexi` | `feeds/yszzq_jiexi/update.py` | `.github/workflows/yszzq_jiexi.yml` | `20 16 * * *` | 每天 00:20 | 3 |
+| `cctv_jkzl` | `feeds/cctv_jkzl/update.py` | `.github/workflows/cctv_jkzl.yml` | `25 16 * * *` | 每天 00:25 | 3 |
+| `baidu_internation_news` | `feeds/baidu_internation_news/update.py` | `.github/workflows/baidu_internation_news.yml` | `10 */2 * * *` | 每 2 小时的 10 分 | 1 |
 | `baidu_realtime` | `feeds/baidu_realtime/update.py` | `.github/workflows/baidu_realtime.yml` | `13 * * * *` | 每小时 13 分 | 1 |
 
-> 上表中只列**仍在运行**的源。其余 8 个源已于 2026-11-29 由用户主动删除（脚本 + 工作流），对应工作流也已从仓库移除，不再定时执行；它们的 `*.xml` 若仍留在仓库根目录则已冻结。需要恢复某个源时，用 `git log --diff-filter=D -- feeds/<name>/update.py` 找到删除提交，再 `git checkout <该提交>^ -- feeds/<name>/update.py .github/workflows/<name>.yml`。
+> 分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟避免触发限速；百度 2 小时任务避开 16:10 的整点任务；百度实时榜取每小时 13 分，与 2 小时任务的 10 分错开 3 分钟。
+
+> 表中只列仍在运行的 6 个源；`seedog` / `kkys14` / `xuangutong` 的脚本、工作流与 XML 已于 2026-11-29 移除，不再恢复，相关原理见下文的历史存档段落。
 
 > 本源取每小时 13 分，避开整点批次——GitHub Actions 整点前后排队最严重，实际触发常延迟数分钟。以后再加高频源仍按分钟错开，避免同时 push 冲突。
 
 **内容模板「豆包新闻分析」**：新闻事件卡片的具名模板——封面图上方叠标题、下方摘要，再附 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。当前用于 `baidu_internation_news` 与 `baidu_realtime`，两个源的 `update.py` 都在 `CONFIG` 里以 `template_name` 标注；模板全文、占位符映射与转义注意事项见 skill `WebFeedGitHubGenerater` 的 `references/content_templates.md`。新增新闻/榜单类源可复用，影视/接口类源不适用。
 
-**seedog 怎么通的（2026-11-24 修复；该源已于 2026-11-29 停用，以下仅作历史存档）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `feeds/seedog/update.py` 的 `CONFIG` 里单独设了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），`seedog.yml` 自带 Playwright 安装与 Xvfb 启动。内容、解析规则、订阅地址 **均未改变**。
+**seedog 怎么通的（2026-11-24 修复；该源已于 2026-11-29 移除，以下仅作历史存档）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `feeds/seedog/update.py` 的 `CONFIG` 里单独设了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），`seedog.yml` 自带 Playwright 安装与 Xvfb 启动。内容、解析规则、订阅地址 **均未改变**。
 
-**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（每小时源 1 天、日更源 3 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
+**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（日更源 3 天、百度 2 小时源与每小时源 1 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
 
-**kkys14 怎么通的（该源已于 2026-11-29 停用，以下仅作历史存档）**：该站有 cdndefend JS 算力挑战，直连会得到 HTTP 850 挑战页；但**挑战通过的浏览器会发放
+**kkys14 怎么通的（该源已于 2026-11-29 移除，以下仅作历史存档）**：该站有 cdndefend JS 算力挑战，直连会得到 HTTP 850 挑战页；但**挑战通过的浏览器会发放
 `cdndefend_js_cookie`，该值在有效期内可被 `urllib` 复用**，带上它直连即返回 200 与完整的**服务端渲染 HTML**
 （实测 1.06 秒 / 24 条，且不校验 UA）。所以这个源**不需要 Playwright、也不需要等 SPA 渲染**。
 站点另有反调试跳转（约 3.9 秒后跳到百度），这正是原先"取到 0 条"的真正原因；现在完全绕过 DOM，不受影响。
@@ -63,15 +70,15 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 ### 步骤 1：开启 GitHub Pages
 1. 仓库 **Settings → Pages**。
 2. **Build and deployment → Source** 选 **Deploy from a branch**；**Branch** 选 `main`，目录 **`/ (root)`**，保存。
-3. 稍等一两分钟，访问 `https://ghaner.github.io/WebFeedGitHubGenerater/seedog.xml` 应能见到 RSS XML。
+3. 稍等一两分钟，访问 `https://ghaner.github.io/WebFeedGitHubGenerater/baidu_realtime.xml` 应能见到 RSS XML。
 4. 把这个 URL 填进 Distill Web Monitor 的 **Feed → GET** 输入框即可订阅。
 
 > 每个源对应一个文件：`https://ghaner.github.io/WebFeedGitHubGenerater/<name>.xml`（name 见对应 `feeds/<name>/update.py`）。
 
 ### 步骤 2：保持更新（★ GitHub Action 自动完成）
 无需任何手动操作：每个源自己的工作流按自己的 cron 跑 `feeds/<name>/update.py` → 抓取 → 只提交该源的 `*.xml`。
-- 当前只有百度热搜实时榜在跑：每小时（UTC 每小时 13 分）执行一次。具体 cron 见第二章表格。
-- 只有 `seedog`（browser）和 `kkys14`（cookie 自愈兜底）的工作流安装 Playwright；seedog 还先启动 Xvfb。安装失败只影响该源。
+- 日更源在北京时间 00:05～00:25 之间错开分钟执行；百度国际榜每 2 小时（UTC 偶数小时 10 分）执行，百度实时榜每小时（UTC 每小时 13 分）执行。具体 cron 见第二章表格。
+- 当前 6 个工作流均无需安装 Playwright（原 `seedog` 的 browser + Xvfb 与 `kkys14` 的 cookie 自愈已随源移除，原理见下文存档）。
 - 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；超过本源 `STALE_DAYS` 会在该源 Actions 页告警。
 - 改周期只改对应 `.github/workflows/<name>.yml` 的 `cron`（标准 cron，**UTC**）；改本源停更阈值只改同文件的 `env.STALE_DAYS`。
 - 手动刷新入口：**Actions → Refresh <name> feed → Run workflow**，一次只刷一个源。
@@ -178,7 +185,7 @@ DOM 里一条数据都没有 —— 所以**不要**在这里找 `item_block`，
 - **预览**：直接运行 `python feeds/<name>/update.py`，再打开生成的 `<name>.xml` 查看（`seedog_rss.bat` 已随源清理一并删除）。
 - **推送刷新**：双击 `publish.bat` → 逐个运行各源更新脚本 → `git commit` → `git push`，Pages 自动更新。
 
-## 六、kkys14 的 cookie 通道（已停用，原理存档）
+## 六、kkys14 的 cookie 通道（已移除，原理存档）
 
 ### 原理（2026-11-14 实测结论）
 - `/label/new.html` 是**服务端渲染**，不是 SPA：挑战通过后主文档直接返回完整 HTML（约 87KB、24 条 `a.v-item`）。
