@@ -1,0 +1,76 @@
+name: Refresh yszzq_api feed (每天 00:15（北京时间）)
+
+# 一源一工作流：cron、Playwright 开关、停更阈值都只服务 yszzq_api 这一个源。
+# cron 用 UTC；北京时间 = UTC+8。多个源错开分钟，避免同时 push 冲突。
+on:
+  schedule:
+    - cron: "15 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FEED_NAME: yszzq_api
+  STALE_DAYS: 3
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      # fetch:"browser" 或 cookie_recovery 需要浏览器；其余源保持 false，省去安装成本。
+      - name: Install Playwright
+        if: false
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Run single-source update script
+        continue-on-error: true
+        run: python feeds/${FEED_NAME}/update.py
+
+      - name: Validate XML, check freshness, commit only this feed
+        run: |
+          python - <<'PY'
+          import os
+          import datetime
+          import xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+
+          name = os.environ["FEED_NAME"]
+          fn = f"{name}.xml"
+          root = ET.parse(fn).getroot()
+          ch = root.find("channel")
+          n = len(ch.findall("item"))
+          print(f"{fn}: {n} items")
+          if n == 0:
+              raise SystemExit("feed 为空，拒绝提交")
+
+          stamp = ch.findtext("lastBuildDate")
+          age = (datetime.datetime.now(datetime.timezone.utc)
+                 - parsedate_to_datetime(stamp)).days
+          stale = int(os.environ.get("STALE_DAYS", "3"))
+          if age >= stale:
+              print(f"::warning::{fn} 已 {age} 天未更新（阈值 {stale} 天），可能命中反爬或站点改版")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash
+          git add -- "${FEED_NAME}.xml"
+          if git diff --cached --quiet; then
+            echo "XML 无变化，跳过提交"
+          else
+            git commit -m "chore: refresh ${FEED_NAME}.xml"
+            git push
+          fi

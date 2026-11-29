@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一源一脚本迁移交付报告 · 2026-11-29</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#222;line-height:1.65;margin:0 auto;max-width:1060px;padding:32px 28px 60px;background:#fafafa}
+h1{font-size:26px;border-bottom:3px solid #2b6cb0;padding-bottom:10px}
+h2{font-size:19px;margin-top:32px;border-left:4px solid #2b6cb0;padding-left:10px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:14px 0}
+th,td{border:1px solid #d5dbe3;padding:8px 10px;text-align:left;font-size:13px}
+th{background:#eaf1f8}
+code{background:#eef1f4;padding:1px 5px;border-radius:3px;font-size:12px}
+.ok{color:#1a7f37;font-weight:bold}.warn{color:#b7791f;font-weight:bold}
+.note{background:#fff8e6;border-left:4px solid #e0a800;padding:10px 14px;margin:14px 0}
+.step{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:12px 18px;margin:10px 0}
+small{color:#666}
+</style>
+</head>
+<body>
+<h1>一源一脚本迁移交付报告</h1>
+<p><small>日期：2026-11-29 · 仓库：WebFeedGitHubGenerater · 范围：现有全部 8 个 feed</small></p>
+
+<h2>一、结论</h2>
+<p><b>已完成</b>：8 个源全部拆成独立更新脚本 <code>feeds/&lt;name&gt;/update.py</code> + 独立定时任务 <code>.github/workflows/&lt;name&gt;.yml</code>，原先的全量工作流 <code>generate.yml</code> 与百度专用 <code>generate_baidu_2h.yml</code> 已退役。每个源只跑自己的脚本、只提交自己的 XML、只按自己的频率刷新；订阅地址不变。</p>
+
+<h2>二、迁移对照表</h2>
+<table>
+<tr><th>源</th><th>更新脚本</th><th>定时工作流</th><th>UTC cron</th><th>北京时间</th><th>STALE_DAYS</th></tr>
+<tr><td>seedog</td><td><code>feeds/seedog/update.py</code></td><td><code>seedog.yml</code></td><td><code>0 16 * * *</code></td><td>每天 00:00</td><td>3</td></tr>
+<tr><td>yszzq</td><td><code>feeds/yszzq/update.py</code></td><td><code>yszzq.yml</code></td><td><code>5 16 * * *</code></td><td>每天 00:05</td><td>3</td></tr>
+<tr><td>yszzq_api</td><td><code>feeds/yszzq_api/update.py</code></td><td><code>yszzq_api.yml</code></td><td><code>15 16 * * *</code></td><td>每天 00:15</td><td>3</td></tr>
+<tr><td>yszzq_jiexi</td><td><code>feeds/yszzq_jiexi/update.py</code></td><td><code>yszzq_jiexi.yml</code></td><td><code>20 16 * * *</code></td><td>每天 00:20</td><td>3</td></tr>
+<tr><td>cctv_jkzl</td><td><code>feeds/cctv_jkzl/update.py</code></td><td><code>cctv_jkzl.yml</code></td><td><code>25 16 * * *</code></td><td>每天 00:25</td><td>3</td></tr>
+<tr><td>kkys14</td><td><code>feeds/kkys14/update.py</code></td><td><code>kkys14.yml</code></td><td><code>30 16 * * *</code></td><td>每天 00:30</td><td>3</td></tr>
+<tr><td>xuangutong</td><td><code>feeds/xuangutong/update.py</code></td><td><code>xuangutong.yml</code></td><td><code>35 16 * * *</code></td><td>每天 00:35</td><td>3</td></tr>
+<tr><td>baidu_internation_news</td><td><code>feeds/baidu_internation_news/update.py</code></td><td><code>baidu_internation_news.yml</code></td><td><code>10 */2 * * *</code></td><td>每 2 小时的 10 分</td><td>1</td></tr>
+</table>
+<p>分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟降低触发限速的概率；百度任务避开 16:10 的整点批次。浏览器仅 <code>seedog</code>（<code>fetch:browser</code> + Xvfb）和 <code>kkys14</code>（cookie 自愈兜底）安装 Playwright。</p>
+
+<h2>三、具体改动</h2>
+<table>
+<tr><th>文件</th><th>改动</th></tr>
+<tr><td><code>src/generate_feed.py</code></td><td>新增 <code>run_one(cfg)</code> 单源入口（内部调 <code>load_local_secrets</code> + <code>process_source</code>）；<code>main()</code> 与全量遍历行为不变。</td></tr>
+<tr><td><code>feeds/*/update.py</code>（8 个）</td><td>每文件只含该源 <code>CONFIG</code>，并从原顶层补入 <code>ua</code> / <code>timeout</code>，调用共享引擎 <code>run_one</code>；专用 parser 仍留在共享引擎。</td></tr>
+<tr><td><code>.github/workflows/*.yml</code>（8 个）</td><td>一源一 cron、一源一 <code>STALE_DAYS</code>、一源一 XML 提交；提交前 <code>git pull --rebase --autostash</code> 处理并发。</td></tr>
+<tr><td><code>generate.yml</code> / <code>generate_baidu_2h.yml</code></td><td>已删除（历史内容可在 git 记录中找回）。</td></tr>
+<tr><td><code>README.md</code></td><td>仓库结构、源清单、频率表、新增源流程、本机使用、cookie 维护入口全部改为单源口径。</td></tr>
+<tr><td><code>publish.bat</code> / <code>seedog_rss.bat</code></td><td>本机一键脚本改为逐个运行 <code>feeds/*/update.py</code>，不再调用全量生成器。</td></tr>
+</table>
+
+<h2>四、验证结果</h2>
+<table>
+<tr><th>源</th><th>本地真实运行</th><th>XML 条目</th></tr>
+<tr><td>seedog</td><td class="ok">成功（浏览器）</td><td>20</td></tr>
+<tr><td>yszzq</td><td class="ok">成功</td><td>24</td></tr>
+<tr><td>yszzq_api</td><td class="warn">urllib 超时，保留旧 feed</td><td>10（旧文件）</td></tr>
+<tr><td>yszzq_jiexi</td><td class="warn">urllib 超时，保留旧 feed</td><td>12（旧文件）</td></tr>
+<tr><td>cctv_jkzl</td><td class="ok">成功</td><td>50</td></tr>
+<tr><td>kkys14</td><td class="ok">成功（cookie 直连）</td><td>24</td></tr>
+<tr><td>xuangutong</td><td class="ok">成功（100 条 + 个股行情）</td><td>100</td></tr>
+<tr><td>baidu_internation_news</td><td class="ok">成功（豆包新闻分析模板）</td><td>30</td></tr>
+</table>
+<p>8 个 XML 全部良构、标题/链接无空字段；8 个脚本的 <code>CONFIG</code> 与原 <code>sources.json</code> 对应源逐字段完全一致（含模板全文）。8 个工作流 YAML 均可解析，cron 与频率表一致。</p>
+<div class="note"><b>关于两个 yszzq 超时</b>：第一次 curl 探活均返回 200（26KB / 22KB），但 urllib 连续请求触发该站已知短时限速（<code>read operation timed out</code> / SSL 握手超时）；继续重试后 curl 也超时，确认是站点侧限速而非脚本问题。这与脚本拆分无关，旧逻辑同样如此；生成器按设计跳过该源并保留旧 feed。两个脚本的 <code>CONFIG</code> 已逐字段核对与原配置一致，且迁移前同样配置已成功生成 10 / 12 条。已把三个 yszzq 源在工作流里错开 10 分钟以降低概率。</div>
+
+<h2>五、需要你手动确认的步骤</h2>
+<div class="step">1. 推送后到 Actions 页确认出现 8 个独立工作流（Refresh &lt;name&gt; feed），旧的 Generate RSS Feeds 不再出现。</div>
+<div class="step">2. 对关键源点一次 <b>Run workflow</b> 手动刷新，确认对应 XML 的 <code>lastBuildDate</code> 前进、订阅地址返回 200。</div>
+<div class="step">3. 若 kkys14 长期 850：更新仓库 Secret <code>KKYS14_COOKIE</code>（流程见 README 第六章），不需要改脚本。</div>
+<div class="step">4. 若某源停更，看该源工作流的 <code>::warning::</code> 注解，不要只看 Actions 绿勾。</div>
+<div class="step">5. <code>src/sources.json</code> 保留为旧全量模式快照；以后改源配置请改 <code>feeds/&lt;name&gt;/update.py</code>，不要改这里。</div>
+
+<p><small>报告生成位置：report/one_source_one_script_migration_20261129.html</small></p>
+</body>
+</html>

@@ -1,7 +1,7 @@
 @echo off
 REM ============================================================
 REM  通用 RSS 生成器 —— 本机生成并推送到 GitHub（备用刷新方式）
-REM  前置：1) 本机能打开 sources.json 中配置的站点（IP 受信任）
+REM  前置：1) 本机能打开 feeds\<name>\update.py 中配置的站点（IP 受信任）
 REM        2) 已 git remote add origin <你的仓库URL>
 REM        3) 已登录 git 凭证（或配置 SSH / PAT）
 REM ============================================================
@@ -15,9 +15,11 @@ if not defined PY (
   pause & exit /b 1
 )
 
-REM --- 2) 生成全部 feed（脚本遍历 sources.json，内部已做反爬/空结果校验）---
-echo [1/4] 生成 RSS（遍历 sources.json 中所有启用源）...
-"%PY%" "%~dp0src\generate_feed.py"
+REM --- 2) 生成全部 feed（逐个运行单源脚本，内部已做反爬/空结果校验）---
+echo [1/4] 生成 RSS（逐个运行 feeds\<name>\update.py）...
+for /d %%D in ("%~dp0feeds\*") do (
+  if exist "%%D\update.py" "%PY%" "%%D\update.py"
+)
 if errorlevel 1 (
   echo [失败] 生成出错。未做任何改动。
   pause & exit /b 1
@@ -42,5 +44,5 @@ if errorlevel 1 (
 ) else (
   echo [4/4] 各 feed 无变化，无需推送。
 )
-echo 完成。订阅地址形如：https://ghaner.github.io/WebFeedGitHubGenerater/^<name^>.xml（name 见 sources.json）
+echo 完成。订阅地址形如：https://ghaner.github.io/WebFeedGitHubGenerater/^<name^>.xml（name 见 feeds 目录）
 pause

@@ -1,7 +1,7 @@
 # 通用「网址 → RSS」生成仓库（WebFeedGitHubGenerater）
 
 把任意「按更新排序的列表页」做成可被 **URL 订阅**的 RSS（供 Distill Web Monitor、Feedly、Fluent Reader 等只接受 URL 的阅读器使用）。
-**一个仓库支持多个网址，每个网址生成一个独立的 `<name>.xml`**，新增网址只需改 `sources.json`，无需改代码。
+**一个仓库支持多个网址，每个网址生成一个独立的 `<name>.xml`**。2026-11-29 起改为**一源一脚本**：每个源有自己的 `feeds/<name>/update.py` 和 `.github/workflows/<name>.yml`，频率逐源设定；`sources.json` 与全量脚本仅作旧模式兼容。
 
 > 背景：seedog.cc、kkys14.com 这类站点都没有原生 RSS。本仓库用 GitHub Actions 在仓库内定时抓取并生成 RSS，再由 GitHub Pages 提供公网 URL；本机脚本仅作备用刷新。
 
@@ -10,19 +10,20 @@
 ## 一、仓库结构
 ```
 WebFeedGitHubGenerater/
-├── .github/workflows/generate.yml   # ★ 主生成器：每日零点（北京时间）遍历所有源重新生成各自 *.xml
+├── .github/workflows/<name>.yml     # ★ 每个源一个定时任务（cron / 停更阈值逐源设定）
+├── feeds/<name>/update.py           # ★ 每个源一个更新脚本：只含该源 CONFIG，调用共享引擎
 ├── src/
-│   ├── generate_feed.py             # 主程序（仅 Python 标准库，无需 pip install）
-│   └── sources.json                 # ★ 站点配置：新增网址只改这里
-├── *.xml                           # 生成的 RSS（seedog / yszzq / yszzq_api / yszzq_jiexi / cctv_jkzl / kkys14 / xuangutong，已由 Pages 托管）
+│   ├── generate_feed.py             # 共享引擎（抓取/解析/RSS 构建，零依赖）
+│   └── sources.json                 # 旧全量模式配置快照，不再作为新增/修改源的入口
+├── *.xml                           # 生成的 RSS（8 个源，已由 Pages 托管）
 ├── test/                           # 调试与探测脚本（推导抓取手段用，不参与正式生成）
-├── seedog_rss.bat                  # 本机一键生成并打开所有 *.xml（备用预览）
-├── publish.bat                     # 本机生成 + git 提交 + 推送（备用刷新）
+├── seedog_rss.bat                  # 本机逐个运行更新脚本并打开所有 *.xml（备用预览）
+├── publish.bat                     # 本机逐个运行更新脚本 + git 提交 + 推送（备用刷新）
 ├── .gitignore
 └── README.md
 ```
 
-## 二、当前已配置的源（sources.json）
+## 二、当前已配置的源（一源一脚本）
 | name | 网址 | parser | 状态 |
 |---|---|---|---|
 | `seedog` | https://seedog.cc/?order=update | `seedog`（专用）+ `fetch:browser` | ✅ 正常，生成 `seedog.xml`（20 条；2026-11-24 起改浏览器抓取，见下） |
@@ -34,11 +35,26 @@ WebFeedGitHubGenerater/
 | `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | ✅ 正常，生成 `xuangutong.xml`（**100 条**，含栏目、板块、相关个股及涨跌幅、发布时间） |
 | `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json`（已验证） | ✅ 正常，生成 `baidu_internation_news.xml`（**30 条**，采用「豆包新闻分析」内容模板：摘要、配图 + 6 个分析入口；直连无挑战） |
 
-**内容模板「豆包新闻分析」**：新闻事件卡片的具名模板——封面图上方叠标题、下方摘要，再附 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。当前用于 `baidu_internation_news`，`sources.json` 里以 `template_name` 标注；模板全文、占位符映射与转义注意事项见 skill `WebFeedGitHubGenerater` 的 `references/content_templates.md`。新增新闻/榜单类源可复用，影视/接口类源不适用。
+每个源对应一个脚本和一个工作流，互不影响；改某个源的频率只改它自己的 workflow：
 
-**seedog 怎么通的（2026-11-24 修复）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `sources.json` 给 seedog 单独加了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），workflow 增加一步安装 Playwright。内容、解析规则、订阅地址 **均未改变**。
+| 源 | 更新脚本 | 定时工作流 | UTC cron | 北京时间 | STALE_DAYS |
+|---|---|---|---|---|---|
+| `seedog` | `feeds/seedog/update.py` | `.github/workflows/seedog.yml` | `0 16 * * *` | 每天 00:00 | 3 |
+| `yszzq` | `feeds/yszzq/update.py` | `.github/workflows/yszzq.yml` | `5 16 * * *` | 每天 00:05 | 3 |
+| `yszzq_api` | `feeds/yszzq_api/update.py` | `.github/workflows/yszzq_api.yml` | `15 16 * * *` | 每天 00:15 | 3 |
+| `yszzq_jiexi` | `feeds/yszzq_jiexi/update.py` | `.github/workflows/yszzq_jiexi.yml` | `20 16 * * *` | 每天 00:20 | 3 |
+| `cctv_jkzl` | `feeds/cctv_jkzl/update.py` | `.github/workflows/cctv_jkzl.yml` | `25 16 * * *` | 每天 00:25 | 3 |
+| `kkys14` | `feeds/kkys14/update.py` | `.github/workflows/kkys14.yml` | `30 16 * * *` | 每天 00:30 | 3 |
+| `xuangutong` | `feeds/xuangutong/update.py` | `.github/workflows/xuangutong.yml` | `35 16 * * *` | 每天 00:35 | 3 |
+| `baidu_internation_news` | `feeds/baidu_internation_news/update.py` | `.github/workflows/baidu_internation_news.yml` | `10 */2 * * *` | 每 2 小时的 10 分 | 1 |
 
-**停更告警（2026-11-24 新增）**：`generate.yml` 末尾有「Check feeds freshness」步骤，读每个 `*.xml` 的 `lastBuildDate`，若某源连续 **≥3 天**未成功生成（说明被反爬/改版拦截、旧 feed 被保留），就在 Actions 页输出 `⚠️` 警告注解和 Job Summary 表格——不再让 workflow「全绿」掩盖 feed 停更。阈值可用仓库变量 `STALE_DAYS` 调整（Settings → Secrets and variables → Actions → Variables）。告警**不阻断**流程、不影响订阅。
+> 分钟刻意错开：yszzq 三个源同域名，间隔 10 分钟避免触发限速；百度 2 小时任务避开 16:10 的整点任务。
+
+**内容模板「豆包新闻分析」**：新闻事件卡片的具名模板——封面图上方叠标题、下方摘要，再附 6 个豆包分析入口（概况 / 5W1H / 时间轴 / 信源 / 评论 / 影响）。当前用于 `baidu_internation_news`，`feeds/baidu_internation_news/update.py` 的 `CONFIG` 里以 `template_name` 标注；模板全文、占位符映射与转义注意事项见 skill `WebFeedGitHubGenerater` 的 `references/content_templates.md`。新增新闻/榜单类源可复用，影视/接口类源不适用。
+
+**seedog 怎么通的（2026-11-24 修复）**：该站没有原生 RSS/API，Cloudflare **按 IP 信誉**挑战——本地与 CI 出口直连均 403「Just a moment...」，公共代理（allorigins/codetabs/corsproxy）出口同样被挑战，所有非浏览器手段都拿不到。真实浏览器（Edge/Chromium）JS **一次即过**（实测 200、20 条 cover、无挑战）。因此 `feeds/seedog/update.py` 的 `CONFIG` 里单独设了 `"fetch": "browser"`（只这一个源开浏览器，其它源不受影响），`seedog.yml` 自带 Playwright 安装与 Xvfb 启动。内容、解析规则、订阅地址 **均未改变**。
+
+**停更告警（2026-11-29 起逐源独立）**：每个 `<name>.yml` 末尾都有「Validate XML, check freshness」步骤，读本源 `*.xml` 的 `lastBuildDate`，超过该源 `STALE_DAYS`（日更源 3 天、百度 2 小时源 1 天）就输出 `::warning::` 注解——不再让 workflow「全绿」掩盖 feed 停更。阈值直接写在对应 workflow 的 `env.STALE_DAYS`，告警**不阻断**流程、不影响订阅。
 
 **kkys14 怎么通的**：该站有 cdndefend JS 算力挑战，直连会得到 HTTP 850 挑战页；但**挑战通过的浏览器会发放
 `cdndefend_js_cookie`，该值在有效期内可被 `urllib` 复用**，带上它直连即返回 200 与完整的**服务端渲染 HTML**
@@ -55,18 +71,18 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 3. 稍等一两分钟，访问 `https://ghaner.github.io/WebFeedGitHubGenerater/seedog.xml` 应能见到 RSS XML。
 4. 把这个 URL 填进 Distill Web Monitor 的 **Feed → GET** 输入框即可订阅。
 
-> 每个源对应一个文件：`https://ghaner.github.io/WebFeedGitHubGenerater/<name>.xml`（name 见 sources.json）。
+> 每个源对应一个文件：`https://ghaner.github.io/WebFeedGitHubGenerater/<name>.xml`（name 见对应 `feeds/<name>/update.py`）。
 
 ### 步骤 2：保持更新（★ GitHub Action 自动完成）
-无需任何手动操作：`generate.yml` 每 **日零点（北京时间，即 UTC 16:00）** 自动遍历所有启用源 → 抓取 → 重新生成各自 `*.xml` → 提交推送。
-- 该流程会先安装 Playwright + Chromium（供 seedog 的 `fetch:browser` 使用；安装失败只影响该源，其它源照常）。
-- 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；连续停更 ≥3 天会在 Actions 页告警（见第二章）。
-- 周期在 `generate.yml` 的 `cron: "0 16 * * *"`（标准 cron，**UTC**）调整；若想改回 UTC 零点则写 `0 0 * * *`，想改回北京时间零点则写 `0 16 * * *`。
-- **百度热搜国际榜单独每 2 小时刷新**：`generate_baidu_2h.yml` 的 `cron: "10 */2 * * *"`（UTC 偶数小时 10 分，即北京时间 08:10、10:10 … 00:10），只跑 `baidu_internation_news` 一个源、不装 Playwright，错开每日任务避免同时推送。手动刷新入口：**Actions → Refresh Baidu international feed (2h) → Run workflow**。
-- 可在 **Actions → Generate RSS Feeds → Run workflow** 手动立即刷新全部源。
+无需任何手动操作：8 个工作流各自按自己的 cron 跑 `feeds/<name>/update.py` → 抓取 → 只提交该源的 `*.xml`。
+- 日更源在北京时间 00:00～00:35 之间错开分钟执行；百度国际榜每 2 小时（UTC 偶数小时 10 分）执行。具体 cron 见第二章表格。
+- 只有 `seedog`（browser）和 `kkys14`（cookie 自愈兜底）的工作流安装 Playwright；seedog 还先启动 Xvfb。安装失败只影响该源。
+- 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；超过本源 `STALE_DAYS` 会在该源 Actions 页告警。
+- 改周期只改对应 `.github/workflows/<name>.yml` 的 `cron`（标准 cron，**UTC**）；改本源停更阈值只改同文件的 `env.STALE_DAYS`。
+- 手动刷新入口：**Actions → Refresh <name> feed → Run workflow**，一次只刷一个源。
 
 ## 四、如何新增一个网址（核心用法）
-编辑 `src/sources.json`，在 `sources` 数组里加一条：
+提示词只需给「**一个信息源 + 更新频率**」。落地时复制单源脚本模板到 `feeds/<name>/update.py`，把下面这段作为它的 `CONFIG`（不要再往 `sources.json` 追加）：
 ```json
 {
   "name": "mysite",                       // 生成的文件名将是 mysite.xml
@@ -93,12 +109,13 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
   - `"browser"`：Playwright 无头浏览器，能跑 JS 过 cdndefend / Cloudflare 挑战、并等待 SPA 渲染完再取 HTML；
     较慢，需要本机或 CI 先装 `pip install playwright && python -m playwright install chromium`，
     并可配 `wait_selector`（等某元素出现）、`settle`（额外稳定秒数）、`limit`（最多取几条）。
-    `generate.yml` 已含安装步骤（`Install Playwright`），browser 源可直接启用。
+    该源的工作流里把 `Install Playwright` 步骤的 `if` 设为 `${{ true }}`；browser 且有头模式还需启动 Xvfb（照 `seedog.yml`）。
 - `limit`：只保留前 N 条（首页常混入推荐位/专题位，用它控制条目数）。
 - 源级 `headers`：自定义请求头，如 `{"Cookie": "cdndefend_js_cookie=..."}`。用于「挑战页发放静态 cookie 后即可直连」的站点，不填则不发额外头（行为与原来一致）。
 - `cookie_recovery` / `cookie_name` / `cookie_wait`：cookie 自愈开关与参数，见第六章。
 - 字段级 `base`：`fields.<名>.base` 可单独指定补全域名，用于「正文在主域、图片在另一台域名」的站（kkys14 的海报就走 `vres.*`）。不填则回落到源级 `base`。
-- 提交推送后，Actions 会自动开始生成 `mysite.xml`。
+- 再复制 `.github/workflows/<name>.yml`，填好 cron / STALE_DAYS，提交推送后该工作流就开始独立生成 `mysite.xml`。
+- 字段 `ua` / `timeout` 已写进每个单源 `CONFIG`（从原 `sources.json` 顶层复制），`parse_xuangutong` 这类需要二次请求的解析器会用到。
 
 ### 4.1 站点有 JSON 接口时用 `parser:"json"`（比解析 HTML 稳得多）
 
@@ -162,8 +179,9 @@ DOM 里一条数据都没有 —— 所以**不要**在这里找 `item_block`，
   详情接口的 `Summary` / `PreviewContent` 有公开摘要，需要时可在 `parse_xuangutong` 里顺手取。
 
 ## 五、本机使用
-- **预览**：双击 `seedog_rss.bat` → 生成并打开所有 `*.xml`。
-- **推送刷新**：双击 `publish.bat` → 生成 → `git commit` → `git push`，Pages 自动更新。
+- **单源验证**：`python feeds/<name>/update.py`，只刷新该源，不影响其它源。
+- **预览**：双击 `seedog_rss.bat` → 逐个运行 8 个更新脚本 → 打开所有 `*.xml`。
+- **推送刷新**：双击 `publish.bat` → 逐个运行 8 个更新脚本 → `git commit` → `git push`，Pages 自动更新。
 
 ## 六、kkys14 的 cookie 通道（原理与维护）
 
@@ -178,7 +196,7 @@ DOM 里一条数据都没有 —— 所以**不要**在这里找 `item_block`，
 - 站点有反调试跳转：约 **3.9 秒后页面自动跳往 `www.baidu.com`**。所以「等渲染后取 DOM」只有约 1 秒窗口，
   极易拿到百度页；走 cookie 直连则完全不受影响。这也是原先"提取 0 条"的真正原因（不是 SPA 未渲染）。
 
-### 当前配置（sources.json 对应片段）
+### 当前配置（feeds/kkys14/update.py 的 CONFIG 对应片段）
 ```json
 "headers": {"Cookie": "${KKYS14_COOKIE}"},
 "cookie_recovery": true,
@@ -191,7 +209,7 @@ cookie **不写进仓库**，通过环境变量 `KKYS14_COOKIE` 注入（值形�
 | 运行环境 | 注入方式 |
 |---|---|
 | 本机 | `src/local_secrets.json`（已加入 `.gitignore`）：`{"KKYS14_COOKIE": "cdndefend_js_cookie=..."}`，生成器启动时自动载入 |
-| GitHub Actions | 仓库 **Settings → Secrets and variables → Actions → New repository secret**，名称 `KKYS14_COOKIE`；`generate.yml` 已把它作为同名环境变量传入 |
+| GitHub Actions | 仓库 **Settings → Secrets and variables → Actions → New repository secret**，名称 `KKYS14_COOKIE`；`kkys14.yml` 已把它作为同名环境变量传入 |
 
 > 环境变量缺失时日志会打印 `⚠️ 环境变量未设置：KKYS14_COOKIE`，并尝试用浏览器刷新 cookie；CI 未装 playwright 时该源被跳过、旧 feed 保留。
 
@@ -214,7 +232,7 @@ cookie **不写进仓库**，通过环境变量 `KKYS14_COOKIE` 注入（值形�
 `fetch:"browser"` 能力仍保留在生成器中，供其他 SPA 站点使用。
 
 ## 七、配置项与注意事项
-- `sources.json` 顶层 `ua` / `timeout` 为全局抓取参数。
+- 每个 `feeds/<name>/update.py` 的 `CONFIG` 自带 `ua` / `timeout`（从原 `sources.json` 顶层复制）；`sources.json` 只作旧全量模式快照。
 - 站点改版（条目标签变化）会使提取失效；脚本会因此跳过该源、保留旧 feed，需同步更新对应正则。
 - `.workbuddy/` 含本地记忆，已被 `.gitignore` 排除，不会上传到公开仓库。
 - 豆瓣评分为 0 表示站点尚未收录，已统一显示为「暂无」。

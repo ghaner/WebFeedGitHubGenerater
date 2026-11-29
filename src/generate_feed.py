@@ -7,7 +7,8 @@
 无需改代码（简单站点用 parser:"generic" + 正则；复杂站点可加一个专用 parser 函数）。
 
 依赖：仅 Python 标准库（urllib + re + xml），无需 pip install。
-用法：python src/generate_feed.py [源名]（不带源名则处理全部源）
+用法：python feeds/<name>/update.py（一源一脚本，正式入口）
+      python src/generate_feed.py [源名]（兼容旧全量模式；不带源名则处理全部源）
 输出：仓库根目录 <name>.xml（由 GitHub Pages 以 https://<用户>.github.io/<仓库>/<name>.xml 提供公网订阅 URL）
 
 字段说明（seedog 示例，与 rsseverything 项目可重复搜索模式一一对应）：
@@ -611,6 +612,13 @@ def process_source(cfg, ua, timeout):
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(rss)
     print("  ✅ 已写入 %s（%d 条）" % (out_path, len(items)))
+
+
+def run_one(cfg, ua=None, timeout=None):
+    """单源入口：供「一个信息源一个更新脚本」调用，只处理传入的 cfg。"""
+    load_local_secrets()
+    process_source(cfg, ua or cfg.get("ua", "Mozilla/5.0"),
+                   timeout or cfg.get("timeout", 40))
 
 
 def main():
