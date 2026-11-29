@@ -72,9 +72,9 @@ ol li,ul li{margin:5px 0}
 <tr><td><code>baidu_realtime</code></td><td class="ok">✅ 写入成功</td><td>50</td><td>09:35:09</td></tr>
 <tr><td><code>yszzq</code></td><td class="ok">✅ 写入成功</td><td>24</td><td>09:35:18</td></tr>
 <tr><td><code>yszzq_api</code></td><td class="ok">✅ 写入成功（按 exclude 剔除 5 条失效）</td><td>10</td><td>09:35:23</td></tr>
-<tr><td><code>yszzq_jiexi</code></td><td class="warn">⚠️ 首跑 SSL handshake 超时，生成器按设计跳过、保留旧 feed</td><td>12（未损坏）</td><td>08:07:49（旧值）</td></tr>
+<tr><td><code>yszzq_jiexi</code></td><td class="ok">✅ 冷却后重跑成功（首跑 SSL handshake 超时，生成器先保留旧 feed）</td><td>12</td><td>09:40:20（重跑后）</td></tr>
 </table>
-<p><b>关于第 6 行</b>：这是项目已知的 yszzq 站点侧按 IP 静默限速，不是脚本故障。生成器命中失败时不覆盖 XML、保留上一次成功结果，订阅不中断；冷却约 60 秒重跑即可恢复。<b>本次冷却后重跑结果见第七节。</b></p>
+<p><b>关于第 6 行</b>：首跑命中项目已知的 yszzq 站点侧按 IP 静默限速，不是脚本故障。生成器命中失败时不覆盖 XML、保留上一次成功结果（12 条未损坏），订阅不中断；冷却约 5 分钟后重跑成功（UTC 09:40:20 写入 12 条）。<b>最终 6 个源全部真实数据跑通，6 个 XML 全部通过 XML 解析。</b></p>
 <div class="note">
 <b>验证产生的 XML 改动未纳入提交。</b>6 个脚本刷新了根目录 <code>*.xml</code>，这些属于运行产物，按项目约定不混入「改配置」的业务提交；验证后已用 <code>git checkout -- *.xml</code> 还原到 HEAD，工作区提交清单保持纯净。CI 会在下一次 cron 自行刷新。
 </div>
@@ -91,7 +91,7 @@ ol li,ul li{margin:5px 0}
 <p class="small">所有替换执行前逐条校验「命中且仅命中 1 次」，全部通过后才写盘；首次因注释拼接错误被校验拦下、未写入任何文件，修正后重跑成功。<code>git diff --stat</code> 显示 15 个文件共 49 增 / 49 删，无整文件重写、无换行符批量变化。</p>
 
 <h2>七、提交与远端核对</h2>
-<p>提交哈希与推送结果、远端 6 个 cron 的核对结果，在推送完成后由会话消息同步；本报告第八节给出可自行复核的手动步骤。</p>
+<p>本地提交 <code>59e9fd7</code>（16 个文件，+174/-49），已推送到 <code>origin/main</code>（<code>5a9afff..59e9fd7</code>），本地与远端同步。推送方式：清空全局那个已失效的 URL 级代理 <code>http.https://github.com.proxy=http://127.0.0.1:7890</code> 后，<code>github.com:443</code> 直连成功；当时本机无任何监听中的代理端口。</p><table><tr><th>核对项</th><th>结果</th></tr><tr><td>远端 main 上 6 个 yml 与本地全文一致</td><td class="ok">是（6/6，逐字比对）</td></tr><tr><td>远端 6 个 cron</td><td><code>25 16/17/18/19 * * *</code>、<code>10 * * * *</code>、<code>40 * * * *</code></td></tr><tr><td>schedule 运行总数（推送后）</td><td class="warn">仍为 30，全部属于已删除的旧全量 <code>Generate RSS Feeds</code>；6 个单源工作流仍 0 次</td></tr></table><p class="small">本报告第八节给出可自行复核的手动步骤；第二节表格是计划值，不代表已发生的运行。</p>
 
 <h2>八、手动操作步骤清单</h2>
 <ol>
@@ -105,11 +105,11 @@ ol li,ul li{margin:5px 0}
 
 <h2>九、风险与边界（如实说明）</h2>
 <ul>
-<li><b>计划频率 ≠ 实际频率。</b>截至 17:14 复查，6 个工作流的 <code>schedule</code> 运行数仍为 0，今天 16:40/16:41 那两次更新都是手动 <code>workflow_dispatch</code> 跑出来的。本次改 cron 不能保证定时自动恢复；第二节的表格是计划值。</li>
+<li><b>计划频率 ≠ 实际频率。</b>截至推送后（北京时间约 17:45）复查，全仓库 30 次 <code>schedule</code> 运行<b>全部</b>属于已删除的旧全量 <code>Generate RSS Feeds</code>，6 个单源工作流仍为 0 次；今天 16:40/16:41 那两次更新都是手动 <code>workflow_dispatch</code> 跑出来的。本次改 cron 不能保证定时自动恢复；第二节的表格是计划值。</li>
 <li><b>监控盲区仍在。</b><code>STALE_DAYS</code> 单位是天（每小时源 1 天、日更源 3 天），抓取步骤 <code>continue-on-error</code> + <code>git diff --cached --quiet</code> 会让「跑了但没抓到内容」表现为 Actions 全绿 + 无提交。</li>
 <li><b>日更源时刻后移。</b>由原来集中在北京 00:05–00:25 变为 00:25 / 01:25 / 02:25 / 03:25；频率未变，但「每天凌晨零点附近刷新」的观感变了，这是 C 方案的既定取舍。</li>
 <li><b>历史报告未改写。</b><code>one_source_one_script_migration_20261129.html</code> 的表格保留迁移当时原值，只加了注记；核对现行值请以 README 第二章为准。</li>
-<li><b>两个未跟踪文件未处理。</b><code>.github/workflows/generate.yml</code>（旧全量工作流遗留副本）与 <code>test/baidu_realtime_api.json</code> 按此前「保持现状」的指示，本次没有删除、也没有纳入提交。</li>
+<li><b>未跟踪文件处理。</b><code>test/baidu_realtime_api.json</code> 按此前「保持现状」的指示，本次没有删除、也没有纳入提交。此前讨论过的 <code>.github/workflows/generate.yml</code>（旧全量工作流遗留副本）在本次执行前已不在工作区，<code>.github/workflows/</code> 下现只有 6 个单源 yml；本次未删除、未恢复、未纳入提交。</li>
 </ul>
 
 <h2>十、依据（MLA）</h2>
