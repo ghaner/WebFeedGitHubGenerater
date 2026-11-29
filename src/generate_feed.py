@@ -576,11 +576,15 @@ def process_source(cfg, ua, timeout):
     try:
         html = fetch_document(cfg, ua, timeout, parser)
     except Exception as e:
+        print("::warning::%s 抓取失败：%s（跳过，保留旧 feed）" % (name, e))
         print("  ⚠️  抓取失败：%s（跳过，保留旧 feed）" % e)
         return
 
     low = html.lower()
-    if any(m in low for m in CHALLENGE_MARKERS):
+    hits = [m for m in CHALLENGE_MARKERS if m in low]
+    if hits:
+        print("::warning::%s 命中反爬挑战页（%s），HTML %d 字符（跳过，保留旧 feed）"
+              % (name, ", ".join(hits), len(html)))
         print("  ⚠️  命中反爬挑战页（如 cdndefend/Cloudflare），无法获取真实内容，跳过。")
         return
 
@@ -594,6 +598,8 @@ def process_source(cfg, ua, timeout):
         items = items[: cfg["limit"]]
     print("      提取到 %d 条" % len(items))
     if not items:
+        print("::warning::%s 提取到 0 条，HTML %d 字符（跳过，保留旧 feed）"
+              % (name, len(html)))
         print("  ⚠️  未提取到条目（可能页面结构已变或被拦），跳过，保留旧 feed。")
         return
 
