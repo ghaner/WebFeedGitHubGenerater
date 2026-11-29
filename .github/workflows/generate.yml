@@ -42,7 +42,11 @@ jobs:
           # kkys14 的 cdndefend 挑战 cookie（sources.json 里以 ${KKYS14_COOKIE} 引用）。
           # 需在仓库 Settings → Secrets and variables → Actions 里新建同名 Secret。
           KKYS14_COOKIE: ${{ secrets.KKYS14_COOKIE }}
-        run: python src/generate_feed.py
+          # seedog 源配了 headless:false，需要虚拟显示器；只有它用浏览器。
+          DISPLAY: :99
+        run: |
+          Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &
+          python src/generate_feed.py
 
       - name: Validate & commit changed feeds
         run: |

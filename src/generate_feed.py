@@ -7,7 +7,7 @@
 无需改代码（简单站点用 parser:"generic" + 正则；复杂站点可加一个专用 parser 函数）。
 
 依赖：仅 Python 标准库（urllib + re + xml），无需 pip install。
-用法：python src/generate_feed.py
+用法：python src/generate_feed.py [源名]（不带源名则处理全部源）
 输出：仓库根目录 <name>.xml（由 GitHub Pages 以 https://<用户>.github.io/<仓库>/<name>.xml 提供公网订阅 URL）
 
 字段说明（seedog 示例，与 rsseverything 项目可重复搜索模式一一对应）：
@@ -392,12 +392,13 @@ def fetch_json(url, cfg, label="详情"):
         return None
 
 
-def fetch_browser(url, ua, timeout, max_wait=40, wait_selector=None, settle=5):
-    """用 Playwright 无头浏览器跑 JS 通过反爬挑战（cdndefend / Cloudflare 等），返回渲染后的真实 HTML。
+def fetch_browser(url, ua, timeout, max_wait=40, wait_selector=None, settle=5, headless=True):
+    """用 Playwright 浏览器跑 JS 通过反爬挑战（cdndefend / Cloudflare 等），返回渲染后的真实 HTML。
     仅在源配置 fetch:"browser" 时调用；playwright 未安装或抓取失败会抛异常，由上层捕获后跳过该源。
 
     wait_selector: 挑战解除后，再等待该 CSS 选择器出现（SPA 站点用它确认内容已渲染）。
     settle: 额外稳定等待秒数，确保异步数据写入 DOM。
+    headless: 默认无头；CI 出口 IP 被 Cloudflare 挑战时可配 false，配合 Xvfb 使用有头浏览器。
     """
     import time
     from playwright.sync_api import sync_playwright
@@ -405,7 +406,7 @@ def fetch_browser(url, ua, timeout, max_wait=40, wait_selector=None, settle=5):
     html = ""
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            headless=True,
+            headless=headless,
             args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
         )
         ctx = browser.new_context(
@@ -493,6 +494,7 @@ def fetch_document(cfg, ua, timeout, parser):
             max_wait=cfg.get("max_wait", 40),
             wait_selector=cfg.get("wait_selector"),
             settle=cfg.get("settle", 5),
+            headless=cfg.get("headless", True),
         )
 
     headers = cfg.get("headers")
@@ -618,6 +620,12 @@ def main():
     ua = conf.get("ua", "Mozilla/5.0")
     timeout = conf.get("timeout", 40)
     sources = conf.get("sources", [])
+    only = sys.argv[1] if len(sys.argv) > 1 else ""
+    if only:
+        sources = [c for c in sources if c.get("name") == only]
+        if not sources:
+            print("配置中未找到源：%s" % only)
+            return
     print("读取配置：%d 个源" % len(sources))
     for cfg in sources:
         process_source(cfg, ua, timeout)
