@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>新增 CCTV《百家讲坛》feed · 交付报告 · WebFeedGitHubGenerater</title>
+<style>
+body{font-family:-apple-system,"Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:36px auto;padding:0 20px 60px;color:#222;line-height:1.7;background:#fff}
+h1{font-size:24px;border-bottom:2px solid #185FA5;padding-bottom:10px}
+h2{font-size:18px;margin-top:34px;border-left:4px solid #185FA5;padding-left:10px}
+h3{font-size:15px;margin-top:22px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d5d5d5;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f2f6fa}
+code{background:#f4f4f4;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:13px}
+.ok{color:#0F6E56;font-weight:600}
+.warn{color:#993C1D;font-weight:600}
+.note{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:8px;padding:12px 16px;margin:14px 0}
+.small{font-size:13px;color:#666}
+ol li,ul li{margin:5px 0}
+.tag{display:inline-block;background:#e8f1fa;color:#185FA5;border-radius:4px;padding:1px 7px;font-size:12px;margin-right:6px}
+.url{background:#eef7f1;border:1px solid #bfe3cf;border-radius:8px;padding:12px 16px;margin:14px 0;font-family:Consolas,monospace;font-size:15px;color:#0F6E56;word-break:break-all}
+svg{display:block;max-width:100%;height:auto;margin:16px 0}
+</style>
+</head>
+<body>
+<h1>新增 CCTV《百家讲坛》feed · 交付报告</h1>
+<p class="small">项目：WebFeedGitHubGenerater　|　日期：2026-11-29　|　执行：北京时间 20:34 起　|　代码提交：<code>e8577a4</code>　|　路线：Skill <code>WebFeedGitHubGenerater</code> 第 0 章「一源一脚本」</p>
+
+<h2>一、结论</h2>
+<p><span class="ok">已完成并生效：</span>以 <code>cctv_jkzl.xml</code> 为模板，为 <code>https://tv.cctv.com/lm/bjjt/</code> 新增源 <code>cctv_bjjt</code>，<b>每天更新一次</b>（北京时间 04:25）。本地用真实接口跑通并生成 50 条 RSS，已推送 <code>origin/main</code>，GitHub Pages 订阅地址实测 <b>HTTP 200</b> 且内容正确。共享引擎与 <code>sources.json</code> 均未改动。</p>
+
+<div class="url">订阅地址（可直接填入阅读器）：https://ghaner.github.io/WebFeedGitHubGenerater/cctv_bjjt.xml</div>
+
+<div class="note">
+<b>栏目判型：</b>用户给出的 <code>/lm/bjjt/</code> 是<b>《百家讲坛》</b>（Bǎi Jiā Jiǎng Tán），不是「北京时间」——栏目页源码 <code>&lt;title&gt;</code> 实测为「百家讲坛_CCTV节目官网」。与该站《健康之路》一样，栏目页 HTML 里<b>没有节目列表</b>，列表由 JS 拉官方接口渲染，因此沿用模板的 <code>parser:"json"</code> 路线直接抓接口，不解析 DOM、不需要 Playwright、不需要 Referer。
+</div>
+
+<h2>二、用户要求清单对照（交付前自检）</h2>
+<table>
+<tr><th>#</th><th>要求</th><th>结果</th></tr>
+<tr><td>1</td><td>以 <code>cctv_jkzl.xml</code> 为模板</td><td class="ok">满足：完整复用其 <code>CONFIG</code> 结构、<code>parser:json</code> 字段映射与内容卡片 HTML，仅替换 4 项（<code>name</code> / 接口 <code>id</code> / 标题与描述 / <code>feed_link</code>）</td></tr>
+<tr><td>2</td><td>给 <code>https://tv.cctv.com/lm/bjjt/</code> 建立 feed</td><td class="ok">满足：源名 <code>cctv_bjjt</code>，产出根目录 <code>cctv_bjjt.xml</code></td></tr>
+<tr><td>3</td><td>每天更新一次</td><td class="ok">满足：cron <code>25 20 * * *</code>（UTC）= 每天北京时间 04:25；<code>ttl=60</code>、<code>STALE_DAYS=3</code></td></tr>
+<tr><td>4</td><td>遵循技能的「一源一脚本」约定</td><td class="ok">满足：新增独立 <code>feeds/cctv_bjjt/update.py</code> + 独立 <code>.github/workflows/cctv_bjjt.yml</code>；<b>未</b>写入 <code>src/sources.json</code>，<b>未</b>复制/修改共享引擎</td></tr>
+<tr><td>5</td><td>真实数据跑通 + 交付报告 + 手动步骤清单</td><td class="ok">满足：第五、七节；报告随文档提交一并推送</td></tr>
+<tr><td>6</td><td>精准修改，范围不扩大</td><td class="ok">满足：共 8 个文件（3 新增 + 5 修改），每行改动均可追溯到「新增这一个源」；4 个旧工作流只改了第 4 行注释里的源数量</td></tr>
+</table>
+
+<h2>三、判源与数据流</h2>
+<table>
+<tr><th>环节</th><th>实测结果</th></tr>
+<tr><td>栏目页</td><td><code>https://tv.cctv.com/lm/bjjt/index.shtml</code>，88,732 字符，<code>&lt;title&gt;</code> = 百家讲坛_CCTV节目官网</td></tr>
+<tr><td>栏目 ID</td><td>源码 <code>var topicID = 'TOPC1451557052519584';</code>（对照《健康之路》<code>jkzl</code> = <code>TOPC1451557646802924</code>）</td></tr>
+<tr><td>数据接口</td><td><code>https://api.cntv.cn/NewVideo/getVideoListByColumn?id=TOPC1451557052519584&amp;n=50&amp;sort=desc&amp;p=1&amp;d=&amp;mode=0&amp;serviceId=tvcctv</code>，普通 UA 直连 HTTP 200</td></tr>
+<tr><td>返回结构</td><td><code>data.list</code> = 50 条，<code>data.total</code> = 1000；字段 <code>title / brief / image / time / length / url / guid</code> 在 50 条中<b>空值数全部为 0</b></td></tr>
+<tr><td>时间</td><td><code>time</code> 为北京时间字符串 <code>YYYY-MM-DD HH:MM:SS</code>，经 <code>date</code> 格式解析生成 <code>pubDate</code>（<code>+0800</code>），不依赖运行机器时区</td></tr>
+</table>
+
+<svg viewBox="0 0 960 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从栏目页到 RSS 订阅的数据流">
+  <rect x="0" y="0" width="960" height="132" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="12" fill="#222" text-anchor="middle">
+    <g fill="#f2f6fa" stroke="#185FA5" stroke-width="1.5">
+      <rect x="8"   y="34" width="140" height="62" rx="7"/>
+      <rect x="168" y="34" width="130" height="62" rx="7"/>
+      <rect x="318" y="34" width="140" height="62" rx="7"/>
+      <rect x="478" y="34" width="140" height="62" rx="7"/>
+      <rect x="638" y="34" width="140" height="62" rx="7"/>
+      <rect x="798" y="34" width="152" height="62" rx="7" fill="#eef7f1" stroke="#0F6E56"/>
+    </g>
+    <text x="78"  y="58">栏目页（HTML 空壳）</text><text x="78"  y="78" font-size="11" fill="#666">/lm/bjjt/index.shtml</text>
+    <text x="233" y="58">源码 topicID</text><text x="233" y="78" font-size="11" fill="#666">TOPC1451557052519584</text>
+    <text x="388" y="58">官方接口（JSON）</text><text x="388" y="78" font-size="11" fill="#666">api.cntv.cn · 50 条</text>
+    <text x="548" y="58">parser:json 映射</text><text x="548" y="78" font-size="11" fill="#666">7 字段 + pubDate</text>
+    <text x="708" y="58">cctv_bjjt.xml</text><text x="708" y="78" font-size="11" fill="#666">RSS 2.0 · 根目录</text>
+    <text x="874" y="58" fill="#0F6E56">GitHub Pages</text><text x="874" y="78" font-size="11" fill="#0F6E56">URL → 阅读器</text>
+  </g>
+  <g stroke="#185FA5" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+    <path d="M148 65 H166"/><path d="M298 65 H316"/><path d="M458 65 H476"/><path d="M618 65 H636"/><path d="M778 65 H796"/>
+  </g>
+  <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#185FA5"/></marker></defs>
+  <text x="480" y="118" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#666">每日 04:25（北京时间）由 cctv_bjjt.yml 触发 → 重新抓取 → 只提交本源 XML</text>
+</svg>
+
+<h2>四、交付物清单（8 个文件）</h2>
+<table>
+<tr><th>文件</th><th>改动</th><th>说明</th></tr>
+<tr><td><code>feeds/cctv_bjjt/update.py</code></td><td>新增</td><td>单源脚本，只含 <code>cctv_bjjt</code> 的 <code>CONFIG</code>，调用 <code>generate_feed.run_one</code>；频率写在注释里、由工作流维护</td></tr>
+<tr><td><code>.github/workflows/cctv_bjjt.yml</code></td><td>新增</td><td><code>FEED_NAME=cctv_bjjt</code>、cron <code>25 20 * * *</code>、<code>STALE_DAYS=3</code>、Playwright 开关保持 <code>false</code>；含 XML 校验 + 停更告警 + 只提交本源 XML</td></tr>
+<tr><td><code>cctv_bjjt.xml</code></td><td>新增</td><td>本地真实数据生成的 RSS（50 条，361 行）</td></tr>
+<tr><td><code>README.md</code></td><td>改 9 处</td><td>源表 +1 行、cron 表 +1 行、4→5 的 6 处数量表述、CCTV 找栏目 ID 段落补 <code>bjjt</code> 并如实修正「保证最新在前」的措辞</td></tr>
+<tr><td><code>.github/workflows/{cctv_jkzl,yszzq,yszzq_api,yszzq_jiexi}.yml</code></td><td>各改 1 处</td><td>第 4 行注释「四个源分散」→「五个源分散」；<b>cron、STALE_DAYS、Playwright 开关一律未动</b></td></tr>
+</table>
+<p class="small">提交统计：<code>8 files changed, 503 insertions(+), 12 deletions(-)</code>。批量文档替换逐条校验「命中且仅命中 1 次」，9 条全部通过才写盘；首次因 CRLF 换行符未命中而整体未写盘，按实际换行符重跑后通过。</p>
+
+<h3>4.1 明确未动的部分</h3>
+<table>
+<tr><th>保留项</th><th>理由</th></tr>
+<tr><td><code>src/generate_feed.py</code>（共享引擎）</td><td>现有 <code>parse_json</code> 已完全支持本源字段（<code>date</code> 生成 <code>pubDate</code>、<code>abs</code> 补绝对链接），无需扩展</td></tr>
+<tr><td><code>src/sources.json</code></td><td>技能的「一源一脚本」约定明确：新增源不再写进旧全量模式的配置快照</td></tr>
+<tr><td><code>publish.bat</code></td><td>用 <code>for /d %%D in (feeds\*)</code> 通配遍历，新增目录会自动被包含，无需修改</td></tr>
+<tr><td>其余 4 个 <code>*.xml</code> 与 4 个工作流的调度值</td><td>未重新生成、未覆盖、未改频率；4 个旧源订阅不受影响</td></tr>
+<tr><td><code>test/remove_baidu_sources_20261129.py</code> 与历史报告</td><td>一次性历史脚本 / 归档报告保留当时原值，不改写历史</td></tr>
+<tr><td>仓库中未跟踪的 <code>test/baidu_realtime_api.json</code></td><td>历史遗留调试文件，与本次无关，未纳入提交、未删除</td></tr>
+</table>
+
+<h2>五、验证结果（真实数据）</h2>
+<table>
+<tr><th>检查项</th><th>结果</th></tr>
+<tr><td>接口抓取</td><td class="ok">HTTP 200，60,942 字节，<code>data.list</code> = 50 条，<code>total</code> = 1000</td></tr>
+<tr><td>字段完整性</td><td class="ok"><code>title / time / length / url / image / brief / guid</code> 七项在 50 条中空值数均为 0</td></tr>
+<tr><td>本地运行</td><td class="ok"><code>python feeds/cctv_bjjt/update.py</code> → 「提取到 50 条」→「已写入 cctv_bjjt.xml（50 条）」</td></tr>
+<tr><td>XML 良构</td><td class="ok"><code>ElementTree.parse</code> 通过；channel 的 title / link / description / lastBuildDate / ttl 均正确</td></tr>
+<tr><td>条目结构</td><td class="ok">50 个 <code>&lt;item&gt;</code>，结构异常 0：title 非空、link 为绝对地址且与 guid 一致、description 非空、pubDate 非空</td></tr>
+<tr><td>海报</td><td class="ok">50 条 CDATA 内 <code>&lt;img src="https://…"&gt;</code> 全部为绝对地址，缺失 0</td></tr>
+<tr><td>发布时间</td><td class="ok">50 条均带 <code>pubDate</code>，时区 <code>+0800</code>；最新 <code>Sun, 29 Nov 2026 12:00:00 +0800</code></td></tr>
+<tr><td>最新 / 最早一期</td><td class="ok">最新《百家讲坛》20261129 诸葛亮的情怀 5 隆中立志；最早 20261014 三国人物志·孙坚 6 肃军陈策</td></tr>
+<tr><td>推送</td><td class="ok"><code>1e0d797..e8577a4 main -&gt; main</code> 推送成功</td></tr>
+<tr><td>Pages 订阅地址</td><td class="ok"><b>HTTP 200</b>；回读首行 <code>&lt;title&gt;CCTV《百家讲坛》最新节目&lt;/title&gt;</code> 正确（首次探测 404 属构建延迟，稍后复查即 200）</td></tr>
+</table>
+
+<div class="note">
+<b>关于「非严格时间倒序」——已定位，非缺陷：</b>本地校验发现 3 处相邻条目时间不递减（第 9/10/34 条，如 2026-09-21 后紧跟 2026-09-26）。回查官方接口原始 <code>time</code> 序列，<b>同样是这 3 处</b>，说明是 CCTV 侧 <code>sort=desc</code> 的专题插队编排，不是解析错误。与模板源 <code>cctv_jkzl</code> 行为一致，故未按「新增代码不改变原有行为」额外加排序；RSS 阅读器会依据 <code>pubDate</code> 自行排序，不影响订阅体验。README 4.1 节已把原先「保证最新在前」的措辞改为更准确的表述。
+</div>
+
+<h2>六、更新频率与调度</h2>
+<table>
+<tr><th>项</th><th>值</th><th>说明</th></tr>
+<tr><td>用户要求</td><td>每天更新一次</td><td>未指定具体时刻，按仓库既定「不同小时 + 不同分钟、避开整点」原则选时</td></tr>
+<tr><td>UTC cron</td><td><code>25 20 * * *</code></td><td>北京时间 = UTC+8 → 每天 04:25</td></tr>
+<tr><td><code>ttl</code></td><td>60 分钟</td><td>与其余 4 个日更源一致</td></tr>
+<tr><td><code>STALE_DAYS</code></td><td>3</td><td>超过 3 天未更新在该源 Actions 页输出 <code>::warning::</code>，不阻断订阅</td></tr>
+<tr><td>首次自动运行</td><td>2026-11-30 04:25（北京时间）</td><td>也可在 Actions 页手动 <b>Run workflow</b> 立即跑一次（见第七节）</td></tr>
+</table>
+
+<svg viewBox="0 0 960 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五个日更源的北京时间调度分布">
+  <rect x="0" y="0" width="960" height="150" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Microsoft YaHei,sans-serif" font-size="13" fill="#222">5 个日更源的北京时间分布（UTC 16/17/18/19/20 点的 25 分）</text>
+  <line x1="40" y1="86" x2="920" y2="86" stroke="#c9d6e2" stroke-width="2"/>
+  <g font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#666" text-anchor="middle">
+    <text x="90"  y="112">00:25</text><text x="266" y="112">01:25</text><text x="442" y="112">02:25</text><text x="618" y="112">03:25</text><text x="794" y="112">04:25</text>
+  </g>
+  <g font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#222" text-anchor="middle">
+    <text x="90"  y="60">yszzq</text><text x="266" y="60">yszzq_api</text><text x="442" y="60">yszzq_jiexi</text><text x="618" y="60">cctv_jkzl</text><text x="794" y="60" fill="#0F6E56" font-weight="bold">cctv_bjjt（新）</text>
+  </g>
+  <g>
+    <circle cx="90"  cy="86" r="6" fill="#185FA5"/><circle cx="266" cy="86" r="6" fill="#185FA5"/>
+    <circle cx="442" cy="86" r="6" fill="#185FA5"/><circle cx="618" cy="86" r="6" fill="#185FA5"/>
+    <circle cx="794" cy="86" r="9" fill="#0F6E56"/>
+  </g>
+  <text x="480" y="140" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#666">每小时仅 1 个触发点，两两间隔 60 分钟；与 cctv_jkzl 相隔 1 小时，避免两个 CCTV 源同时请求 api.cntv.cn</text>
+</svg>
+
+<h2>七、手动步骤清单（需要你做的 / 可选）</h2>
+<ol>
+<li><b>订阅（可选，已可直接用）：</b>把 <code>https://ghaner.github.io/WebFeedGitHubGenerater/cctv_bjjt.xml</code> 填进 Feedly / Fluent Reader / Distill Web Monitor 的 Feed → GET 输入框。<span class="small">本次已实测 HTTP 200，无需等待。</span></li>
+<li><b>想立刻验证 CI 能跑通（可选）：</b>打开仓库 <b>Actions</b> → 左侧选 <b>Refresh cctv_bjjt feed (每天 04:25（北京时间）)</b> → <b>Run workflow</b>。本会话无 <code>gh</code> CLI、也没有可代触发的 Actions 令牌，所以未代为触发；本地脚本与线上 XML 已用真实数据验证。跑完看该次 Job Summary 是否有停更 warning。</li>
+<li><b>一键本地刷新（可选）：</b>双击项目根目录的 <code>WebFeedGitHubGenerater.bat</code> → 运行本源更新脚本 → 自动打开本交付报告 → 窗口自动关闭；若要刷新全部 5 个源并推送，仍用既有的 <code>publish.bat</code>。</li>
+<li><b>本机 <code>git push</code> 遇到代理失败时：</b>本会话实测全局 <code>http.https://github.com.proxy</code> 指向已失效的 <code>7890</code>，而 <code>1080</code> 可用；URL 级键优先级高于 <code>-c http.proxy</code>，必须这样覆盖：
+<pre style="background:#f4f4f4;padding:10px;border-radius:6px;overflow-x:auto;font-size:12px">env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy \
+  git -c "http.https://github.com.proxy=http://127.0.0.1:1080" push origin main</pre>
+若无端口可用，可改走「清空代理直连」：<code>git -c "http.https://github.com.proxy=" -c "http.proxy=" push origin main</code>（同样先清环境变量）。</li>
+<li><b>要改更新时刻：</b>只改 <code>.github/workflows/cctv_bjjt.yml</code> 的 <code>cron</code>（UTC），并同步 <code>README.md</code> 第二章 cron 表、<code>feeds/cctv_bjjt/update.py</code> 第 6 行频率注释、以及其余 4 个工作流第 4 行注释里的数量表述（若数量变化）。</li>
+<li><b>停更排查：</b>不要只看 Actions 绿勾。看线上 <code>cctv_bjjt.xml</code> 的 <code>lastBuildDate</code> 与该源 Job Summary 的 <code>::warning::</code>；单源抓取失败时会跳过并保留旧 feed，属设计内的容错。</li>
+</ol>
+
+<h2>八、已知边界</h2>
+<ul>
+<li>条目 <code>link</code> 指向 CCTV 官方视频页，RSS 只提供标题、简介、播出时间、时长与海报，<b>不含正文</b>（接口本身只给 <code>brief</code>）。</li>
+<li>官方接口 <code>sort=desc</code> 存在 3 处专题插队（见第五节），feed 顺序忠实反映接口原始编排；阅读器按 <code>pubDate</code> 排序。</li>
+<li>GitHub Actions 定时任务可能有数分钟调度延迟，<b>不保证秒级实时</b>；推送后 Pages 需约 40~90 秒构建，期间新文件 404 属正常。</li>
+<li>内容无变化时工作流跳过 commit，<code>lastBuildDate</code> 不前进，这是正常行为，不代表停更。</li>
+</ul>
+
+<h2>九、出处（MLA）</h2>
+<ul class="small">
+<li>CCTV. "百家讲坛_CCTV节目官网." <i>CCTV 节目官网</i>, https://tv.cctv.com/lm/bjjt/index.shtml. Accessed 29 Nov. 2026.</li>
+<li>CCTV. "NewVideo/getVideoListByColumn（栏目视频列表接口）." <i>api.cntv.cn</i>, https://api.cntv.cn/NewVideo/getVideoListByColumn?id=TOPC1451557052519584&amp;n=50&amp;sort=desc&amp;p=1&amp;mode=0&amp;serviceId=tvcctv. Accessed 29 Nov. 2026.</li>
+<li>ghaner. <i>WebFeedGitHubGenerater</i>. GitHub, https://github.com/ghaner/WebFeedGitHubGenerater. Accessed 29 Nov. 2026.</li>
+<li>"cctv_jkzl.xml." <i>WebFeedGitHubGenerater</i>, ghaner, https://github.com/ghaner/WebFeedGitHubGenerater/blob/main/cctv_jkzl.xml. Accessed 29 Nov. 2026.（本次模板）</li>
+<li><i>WebFeedGitHubGenerater</i> Skill, "one_source_one_script.md" 与 "SKILL.md". WorkBuddy 用户级技能目录, 2026.（实现路线依据）</li>
+</ul>
+
+<p class="small" style="margin-top:30px;border-top:1px solid #ddd;padding-top:12px">本报告由 WorkBuddy 生成 · 项目记忆与当日工作日志已同步更新 · 交付物：<code>report/cctv_bjjt_feed_20261129.html</code>、<code>WebFeedGitHubGenerater.bat</code></p>
+</body>
+</html>
