@@ -144,7 +144,7 @@
       "url": "https://top.baidu.com/api/board?tab=internation_news",
       "base": "https://top.baidu.com",
       "feed_title": "百度热搜 国际榜",
-      "feed_desc": "百度热搜「国际榜」最新 30 条，含榜单标题、摘要、热度指数与配图（本地生成，走百度公开接口）。",
+      "feed_desc": "百度热搜「国际榜」最新 30 条，含榜单标题、摘要与配图（本地生成，走百度公开接口）。",
       "feed_link": "https://top.baidu.com/board?tab=internation_news",
       "ttl": 60,
       "items_path": "data.cards.0.content",
@@ -152,10 +152,9 @@
         "link":   {"key": "url"},
         "title":  {"key": "word", "strip_tags": true},
         "poster": {"key": "img", "abs": true},
-        "desc":   {"key": "desc", "strip_tags": true},
-        "hot":    {"key": "hotScore"}
+        "desc":   {"key": "desc", "strip_tags": true}
       },
-      "template": "<div style=\"font-family:sans-serif;line-height:1.6;\"><a href=\"{link}\" target=\"_blank\"><img src=\"{poster}\" alt=\"{title}\" style=\"max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;\"></a><p style=\"margin:0 0 6px;\"><b><a href=\"{link}\" target=\"_blank\">{title}</a></b></p><p style=\"margin:0 0 6px;color:#555;\">{desc}</p><p style=\"margin:0;color:#888;\">热度指数：{hot}</p><div style=\"clear:both;\"></div></div>"
+      "template": "<div style=\"font-family:sans-serif;line-height:1.6;\"><a href=\"{link}\" target=\"_blank\"><img src=\"{poster}\" alt=\"{title}\" style=\"max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;\"></a><p style=\"margin:0 0 6px;\"><b><a href=\"{link}\" target=\"_blank\">{title}</a></b></p><p style=\"margin:0 0 6px;color:#555;\">{desc}</p><div style=\"clear:both;\"></div></div>"
     }
   ]
 }
