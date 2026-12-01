@@ -23,20 +23,22 @@ WebFeedGitHubGenerater/
 ```
 
 ## 二、当前已配置的源（一源一脚本）
-| name | 网址 | parser | 状态 |
-|---|---|---|---|
-| `seedog` | https://seedog.cc/?order=update | `seedog`（专用）+ `fetch:browser` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
-| `yszzq` | https://www.yszzq.com/ziyuan/web/19_0_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq.xml`（24 条，资源站官网列表） |
-| `yszzq_api` | https://www.yszzq.com/ziyuan/api/20_0_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_api.xml`（**10 条/页，已过滤「失效」接口**，标题旁以灰色小标签标「赞助」） |
-| `yszzq_jiexi` | https://www.yszzq.com/ziyuan/jiexi/21_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_jiexi.xml`（**11 条/页，已过滤「失效」接口**，含解析地址 / 收费 / 格式，标题旁标「赞助」） |
-| `cctv_jkzl` | https://tv.cctv.com/lm/jkzl/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzl.xml`（**50 条**，含播出时间 `pubDate`、时长、节目简介、竖版海报） |
-| `cctv_bjjt` | https://tv.cctv.com/lm/bjjt/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_bjjt.xml`（**50 条**，复用《健康之路》模板：播出时间 `pubDate`、时长、节目简介、竖版海报） |
-| `cctv_jkzg` | https://tv.cctv.com/lm/jkzg/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzg.xml`（**50 条**，每周一更新；同模板。★ 注意 `jkzg` = 《健康中国》，与 `jkzl` = 《健康之路》仅差一个字母，勿混） |
-| `github_releases` | GitHub REST API：`api.github.com/repos/<owner>/<repo>/releases`（14 个仓库） | 专用聚合解析器（已验证） | ✅ 正常，生成 `github_releases.xml`（**134 条**，14 个仓库共用 1 个脚本 / 1 个工作流 / 1 个 XML；特例，不扩展到其他网页源） |
-| `kkys14` | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
-| `xuangutong` | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
-| `baidu_internation_news` | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
-| `baidu_realtime` | https://top.baidu.com/board?tab=realtime（接口：`top.baidu.com/api/board?tab=realtime`） | `json` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| name | 订阅地址 | 网址 | parser | 状态 |
+|---|---|---|---|---|
+| `seedog` | — | https://seedog.cc/?order=update | `seedog`（专用）+ `fetch:browser` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `yszzq` | https://ghaner.github.io/WebFeedGitHubGenerater/yszzq.xml | https://www.yszzq.com/ziyuan/web/19_0_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq.xml`（24 条，资源站官网列表） |
+| `yszzq_api` | https://ghaner.github.io/WebFeedGitHubGenerater/yszzq_api.xml | https://www.yszzq.com/ziyuan/api/20_0_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_api.xml`（**10 条/页，已过滤「失效」接口**，标题旁以灰色小标签标「赞助」） |
+| `yszzq_jiexi` | https://ghaner.github.io/WebFeedGitHubGenerater/yszzq_jiexi.xml | https://www.yszzq.com/ziyuan/jiexi/21_0_0_newstime_0.html | `generic`（已验证） | ✅ 正常，生成 `yszzq_jiexi.xml`（**11 条/页，已过滤「失效」接口**，含解析地址 / 收费 / 格式，标题旁标「赞助」） |
+| `cctv_jkzl` | https://ghaner.github.io/WebFeedGitHubGenerater/cctv_jkzl.xml | https://tv.cctv.com/lm/jkzl/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzl.xml`（**50 条**，含播出时间 `pubDate`、时长、节目简介、竖版海报） |
+| `cctv_bjjt` | https://ghaner.github.io/WebFeedGitHubGenerater/cctv_bjjt.xml | https://tv.cctv.com/lm/bjjt/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_bjjt.xml`（**50 条**，复用《健康之路》模板：播出时间 `pubDate`、时长、节目简介、竖版海报） |
+| `cctv_jkzg` | https://ghaner.github.io/WebFeedGitHubGenerater/cctv_jkzg.xml | https://tv.cctv.com/lm/jkzg/index.shtml（接口：`api.cntv.cn/NewVideo/getVideoListByColumn`） | `json`（已验证） | ✅ 正常，生成 `cctv_jkzg.xml`（**50 条**，每周一更新；同模板。★ 注意 `jkzg` = 《健康中国》，与 `jkzl` = 《健康之路》仅差一个字母，勿混） |
+| `github_releases` | https://ghaner.github.io/WebFeedGitHubGenerater/github_releases.xml | GitHub REST API：`api.github.com/repos/<owner>/<repo>/releases`（14 个仓库） | 专用聚合解析器（已验证） | ✅ 正常，生成 `github_releases.xml`（**134 条**，14 个仓库共用 1 个脚本 / 1 个工作流 / 1 个 XML；特例，不扩展到其他网页源） |
+| `kkys14` | — | https://www.kkys14.com/label/new.html | `generic` + cookie 直连 | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `xuangutong` | — | https://xuangutong.com.cn/jingxuan（接口：`baoer-api.xuangubao.com.cn/api/v6/message/featured`） | `xuangutong`（专用） | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `baidu_internation_news` | — | https://top.baidu.com/board?tab=internation_news（接口：`top.baidu.com/api/board?tab=internation_news`） | `json` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+| `baidu_realtime` | — | https://top.baidu.com/board?tab=realtime（接口：`top.baidu.com/api/board?tab=realtime`） | `json` | 已移除（2026-11-29 用户删除脚本、工作流与 XML，不再恢复） |
+
+> 订阅地址统一形如 `https://ghaner.github.io/WebFeedGitHubGenerater/<name>.xml`，可直接复制进阅读器；已移除的源填 `—`（其 XML 已删除，订阅会 404）。
 
 每个源对应一个脚本和一个工作流，互不影响；改某个源的频率只改它自己的 workflow（GitHub Releases 聚合特例见 §4.2）：
 
