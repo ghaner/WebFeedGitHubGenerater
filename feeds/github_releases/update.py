@@ -32,8 +32,9 @@ REPOS = [
 
 CONFIG = {
     "name": FEED_NAME,
-    "feed_title": "GitHub Releases 更新聚合（14 个仓库）",
-    "feed_desc": "按发布时间聚合 14 个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。",
+    # 标题不写仓库数量：后续新增仓库不必改标题，避免订阅端名称频繁变动
+    "feed_title": "GitHub Releases 更新聚合",
+    "feed_desc": "按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。",
     "feed_link": "https://github.com/",
     "ttl": 60,
     "per_repo": 10,          # 每个仓库最多取几条 release

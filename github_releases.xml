@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>GitHub Releases 更新聚合（14 个仓库）</title>
+    <title>GitHub Releases 更新聚合</title>
     <link>https://github.com/</link>
-    <description>按发布时间聚合 14 个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
+    <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
     <lastBuildDate>Tue, 01 Dec 2026 00:34:43 +0000</lastBuildDate>
     <ttl>60</ttl>
