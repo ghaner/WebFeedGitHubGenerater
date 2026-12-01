@@ -5,7 +5,7 @@
     <link>https://www.yszzq.com/ziyuan/api/20_0_0_0_newstime_0.html</link>
     <description>影视站长圈（yszzq.com）影视资源采集接口列表，按「最新采集」排序的 RSS 订阅源（本地生成，已自动过滤「失效」接口）。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 23:12:13 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 07:47:54 +0000</lastBuildDate>
     <ttl>60</ttl>
     <item>
       <title>吉吉资源采集接口</title>
@@ -18,12 +18,6 @@
       <link>https://www.yszzq.com/ziyuan/api/254.html</link>
       <guid>https://www.yszzq.com/ziyuan/api/254.html</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/api/254.html" target="_blank">星夜资源站采集接口</a></b><span style="color:#888;font-size:12px;"> 赞助</span></p><p style="margin:0 0 6px;color:#555;">支持 CMS：苹果cms / 海洋cms / 飞飞cms / 马克斯CMS / 赞片CMS / 赤兔CMS / API</p><p style="margin:0;color:#888;">分类：其他</p></div>]]></description>
-    </item>
-    <item>
-      <title>看看资源采集接口</title>
-      <link>https://www.yszzq.com/ziyuan/api/253.html</link>
-      <guid>https://www.yszzq.com/ziyuan/api/253.html</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/api/253.html" target="_blank">看看资源采集接口</a></b><span style="color:#888;font-size:12px;"> 赞助</span></p><p style="margin:0 0 6px;color:#555;">支持 CMS：苹果cms / 海洋cms / 飞飞cms / 马克斯CMS / 赞片CMS / 赤兔CMS / API</p><p style="margin:0;color:#888;">分类：其他</p></div>]]></description>
     </item>
     <item>
       <title>厂长资源采集接口</title>
