@@ -39,9 +39,10 @@ CONFIG = {
     "per_repo": 10,          # 每个仓库最多取几条 release
     "max_items": 140,        # 14 个仓库 × 每仓最多 10 条，确保每个仓库都能进入聚合 feed
     "include_prerelease": True,
+    # 描述里不再重复标题：阅读器已把 <title> 渲染成可点击的条目标题，
+    # 早期模板又在描述首行放了一次 <a>{title}</a>，视觉上是同标题同链接的「两条」。
     "template": (
         '<div style="font-family:sans-serif;line-height:1.6;">'
-        '<p style="margin:0 0 6px;"><b><a href="{link}" target="_blank">{title}</a></b></p>'
         '<p style="margin:0 0 6px;color:#888;">{flag} · 发布：{date} · 作者：{author} · 附件：{assets}</p>'
         '<div style="margin:0;color:#555;">{notes}</div></div>'
     ),
