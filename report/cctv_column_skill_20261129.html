@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCTV 栏目 feed 方法论补入 skill · 交付报告（2026-11-29）</title>
+<style>
+:root{
+  --bg:#f6f8fa; --card:#ffffff; --ink:#1f2329; --muted:#5b6672;
+  --line:#e3e7ed; --accent:#1f6feb; --accent-soft:#eaf2ff;
+  --ok:#1a7f37; --ok-soft:#e9f6ec; --warn:#a86100; --warn-soft:#fff5e6;
+  --code:#f1f3f6;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 18px 64px;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.7;}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;
+  box-shadow:0 1px 3px rgba(16,24,40,.04)}
+h1{margin:0 0 8px;font-size:25px;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.badge{display:inline-block;background:var(--ok-soft);color:var(--ok);border:1px solid #b7e0c0;
+  border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-top:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 30px;margin-top:18px;
+  box-shadow:0 1px 3px rgba(16,24,40,.04)}
+h2{font-size:18px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--accent-soft)}
+h3{font-size:15px;margin:18px 0 8px;color:#2c3440}
+p{margin:9px 0;font-size:14.5px}
+.lead{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;
+  font-size:15px;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;margin:10px 0 4px;font-size:13.6px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f8fafc;font-weight:600;color:#374151}
+tr:nth-child(even) td{background:#fcfcfd}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:12.8px}
+pre{background:#20262e;color:#e8edf3;border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.6px;
+  font-family:Consolas,"Courier New",monospace;line-height:1.55;margin:10px 0}
+pre code{background:none;color:inherit;padding:0}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;
+  padding:1px 7px;font-size:12px;font-weight:600}
+ul,ol{margin:8px 0 8px 22px;padding:0;font-size:14.3px}
+li{margin:6px 0}
+.figure{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;text-align:center}
+.figure svg{width:100%;height:auto;max-width:940px}
+.figcap{color:var(--muted);font-size:12.6px;margin-top:6px}
+.note{background:var(--warn-soft);border-left:4px solid #e0a13a;padding:10px 14px;border-radius:0 8px 8px 0;
+  font-size:13.8px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.kv{font-size:13.6px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>CCTV 栏目 feed 方法论补入 <code>WebFeedGitHubGenerater</code> skill</h1>
+  <p class="sub">交付报告 · 2026-11-29 · 项目：F:\Informatics\RSS\WebFeedGitHubGenerater · 技能：用户级 skill</p>
+  <span class="badge">✅ 已完成 · 29/29 项验证通过 · 真实接口实跑成功</span>
+</header>
+
+<section>
+  <h2>一、结论</h2>
+  <p class="lead">已把「CCTV 栏目页建 feed」的方法论补进 skill，并做成<strong>可直接实例化的参数化模板</strong>。以后给任意 <code>tv.cctv.com/lm/&lt;slug&gt;/</code> 栏目建 feed，只需替换 8 个占位符，不必重新判型、不必设计字段映射、不必改共享引擎。</p>
+  <p>落地内容为 <strong>3 个新增文件 + 5 处路由插入</strong>（skill 侧），以及 <strong>3 个交付文件</strong>（项目侧）。验证用两个已上线栏目做等价比对，并用真实 CCTV 官方接口实跑生成 RSS，<span class="ok">29 项检查全部通过（退出码 0）</span>。</p>
+  <p><strong>本次唯一写入工作区外的路径</strong>，是用户明确指定的 skill 目录 <code>C:\Users\ICEBuddha\.workbuddy\skills\WebFeedGitHubGenerater\</code>；该目录不是 git 仓库，改动即时在本地生效，无需也无法推送到 GitHub。</p>
+</section>
+
+<section>
+  <h2>二、用户要求清单自检</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:30%">要求</th><th style="width:38%">落地</th><th style="width:27%">证据</th></tr>
+    <tr><td>1</td><td>把 CCTV 栏目建 feed 的方法论补加进 skill</td><td>新增 <code>references/cctv_column_feed.md</code>，9 节：判型 / 取 topicID / 接口 / 字段映射 / 模板 / 验证 / 避坑 / 证据 / 出处</td><td>208 行，含两条真实栏目 ID 与实测数据</td></tr>
+    <tr><td>2</td><td>可制成模板</td><td>新增 <code>assets/per_source_update_cctv.py</code> 与 <code>assets/per_source_workflow_cctv.yml</code>，共 8 个 <code>{{占位符}}</code></td><td>实例化后与已上线脚本<strong>全文一致</strong></td></tr>
+    <tr><td>3</td><td>方法论须来自真实跑通的实践</td><td>全部结论取自 <code>cctv_jkzl</code> / <code>cctv_bjjt</code> 实测，无推测</td><td>接口 200、50 条、字段空值 0；见第六节</td></tr>
+    <tr><td>4</td><td>精准修改、不改原有行为</td><td>纯新增 + 5 处单行/段落插入；通用模板、共享引擎、其它源、既有交付物一律未动</td><td>SKILL.md 仍为纯 CRLF；文件清单见第三节</td></tr>
+    <tr><td>5</td><td>全局工作规范</td><td>真实数据跑通 → HTML 报告 → 自动打开 → 一键脚本 → 清单自检 → 记忆更新</td><td>本报告 + <code>verify_cctv_template.py</code> + 一键 bat</td></tr>
+  </table>
+  <div class="note"><strong>规范 9.2.1 提示：</strong>本次正是「有系统性的新方法论时优化完善某个 skill」这一动作的落地，已直接执行，无需另行提醒。</div>
+</section>
+
+<section>
+  <h2>三、改动清单</h2>
+  <h3>3.1 skill 侧（用户明确指定的工作区外路径）</h3>
+  <table>
+    <tr><th style="width:44%">文件</th><th style="width:12%">类型</th><th>说明</th></tr>
+    <tr><td><code>references/cctv_column_feed.md</code></td><td>新增</td><td>专用方法论文档：判型为「官方接口型 SPA」、<code>var topicID</code> 提取、接口参数表、<code>parser:json</code> 字段映射与 <code>pubDate</code> 由来、占位符表、验证清单、8 条避坑、MLA 出处</td></tr>
+    <tr><td><code>assets/per_source_update_cctv.py</code></td><td>新增</td><td>CCTV 栏目单源脚本模板：已填好官方接口、全部字段映射与内容卡片，只留 5 个占位符</td></tr>
+    <tr><td><code>assets/per_source_workflow_cctv.yml</code></td><td>新增</td><td>CCTV 栏目单源工作流模板：cron / FEED_NAME / STALE_DAYS 参数化，保留 <code>git pull --rebase --autostash</code> 与停更告警</td></tr>
+    <tr><td><code>SKILL.md</code></td><td>修改（4 处插入）</td><td>When To Use +1 行；Workflow 第 0 章 +6 行「站点专用分支」；Resources/references +1 行；Resources/assets +2 行。<strong>原有段落一字未改</strong>，换行保持 CRLF</td></tr>
+    <tr><td><code>references/one_source_one_script.md</code></td><td>修改（1 处插入）</td><td>落地步骤第 2 步「判型探源」下补一条 CCTV 路由提示</td></tr>
+  </table>
+  <h3>3.2 项目侧（工作区内）</h3>
+  <table>
+    <tr><th style="width:44%">文件</th><th style="width:12%">类型</th><th>说明</th></tr>
+    <tr><td><code>test/verify_cctv_template.py</code></td><td>新增</td><td>验证脚本：实例化模板 → 与两个已上线源文件等价比对 → 真实接口实跑生成 RSS → 29 项断言</td></tr>
+    <tr><td><code>report/cctv_column_skill_20261129.html</code></td><td>新增</td><td>本报告（含手动步骤清单、MLA 出处）</td></tr>
+    <tr><td><code>WebFeedGitHubGenerater_skill_cctv.bat</code></td><td>新增</td><td>一键脚本：跑验证 → 打开报告 → 自动关窗；<strong>纯 ASCII</strong>，避开 cmd/GBK 乱码坑</td></tr>
+  </table>
+  <p class="kv"><strong>未改动：</strong>通用 <code>assets/per_source_update.py</code> / <code>per_source_workflow.yml</code>、<code>scripts/generate_feed.py</code>、项目 <code>src/generate_feed.py</code> 与 <code>sources.json</code>、<code>publish.bat</code>、5 个 XML、其它 4 个源、上次交付的 <code>WebFeedGitHubGenerater.bat</code> 与全部历史报告。</p>
+</section>
+
+<section>
+  <h2>四、方法论一图流</h2>
+  <div class="figure">
+    <svg viewBox="0 0 940 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CCTV 栏目页生成 RSS 的五步流程">
+      <defs>
+        <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#1f6feb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="940" height="250" fill="#fbfcfe"/>
+      <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.5" fill="#1f2329">
+        <g>
+          <rect x="12" y="52" width="164" height="86" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="94" y="76" text-anchor="middle" font-weight="700" fill="#1f6feb">① 栏目页</text>
+          <text x="94" y="98" text-anchor="middle">tv.cctv.com/lm/&lt;slug&gt;/</text>
+          <text x="94" y="120" text-anchor="middle" fill="#5b6672">HTML 无节目列表</text>
+        </g>
+        <g>
+          <rect x="204" y="52" width="164" height="86" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="286" y="76" text-anchor="middle" font-weight="700" fill="#1f6feb">② 取 ID</text>
+          <text x="286" y="98" text-anchor="middle">var topicID = 'TOPC…'</text>
+          <text x="286" y="120" text-anchor="middle" fill="#5b6672">栏目名以 &lt;title&gt; 为准</text>
+        </g>
+        <g>
+          <rect x="396" y="52" width="164" height="86" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="478" y="76" text-anchor="middle" font-weight="700" fill="#1f6feb">③ 官方接口</text>
+          <text x="478" y="98" text-anchor="middle">getVideoListByColumn</text>
+          <text x="478" y="120" text-anchor="middle" fill="#5b6672">普通 UA 直连 200</text>
+        </g>
+        <g>
+          <rect x="588" y="52" width="164" height="86" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="670" y="76" text-anchor="middle" font-weight="700" fill="#1f6feb">④ parser:json</text>
+          <text x="670" y="98" text-anchor="middle">data.list → fields</text>
+          <text x="670" y="120" text-anchor="middle" fill="#5b6672">date + tz +0800</text>
+        </g>
+        <g>
+          <rect x="780" y="52" width="148" height="86" rx="9" fill="#e9f6ec" stroke="#b7e0c0" stroke-width="1.5"/>
+          <text x="854" y="76" text-anchor="middle" font-weight="700" fill="#1a7f37">⑤ 订阅</text>
+          <text x="854" y="98" text-anchor="middle">&lt;name&gt;.xml</text>
+          <text x="854" y="120" text-anchor="middle" fill="#5b6672">GitHub Pages URL</text>
+        </g>
+        <g stroke="#1f6feb" stroke-width="1.6" marker-end="url(#a)">
+          <line x1="178" y1="95" x2="200" y2="95"/>
+          <line x1="370" y1="95" x2="392" y2="95"/>
+          <line x1="562" y1="95" x2="584" y2="95"/>
+          <line x1="754" y1="95" x2="776" y2="95"/>
+        </g>
+        <text x="470" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">判型结论：官方接口型 SPA —— 无挑战、无需 Playwright / cookie</text>
+        <text x="470" y="178" text-anchor="middle" font-size="12" fill="#5b6672">实测：50 条 · title/brief/image/time/length/url/guid 空值数全为 0 · time 为北京时间字符串</text>
+        <text x="470" y="204" text-anchor="middle" font-size="12" fill="#a86100">注意：sort=desc 有 3 处专题插队，属官方编排，勿加排序；阅读器按 pubDate 自行排序</text>
+      </g>
+    </svg>
+    <div class="figcap">图 1　从栏目页到订阅地址的五步链路（数据来自 2026-11-29 真实接口）</div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 940 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模板资产与实例化产物映射">
+      <defs>
+        <marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#1f6feb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="940" height="190" fill="#fbfcfe"/>
+      <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.5" fill="#1f2329">
+        <text x="470" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">模板实例化：8 个占位符 → 两个已验证形态的文件</text>
+        <rect x="14" y="44" width="278" height="52" rx="8" fill="#eaf2ff" stroke="#c9d8f0"/>
+        <text x="153" y="66" text-anchor="middle" font-weight="700" fill="#1f6feb">assets/per_source_update_cctv.py</text>
+        <text x="153" y="85" text-anchor="middle" fill="#5b6672">5 个占位符</text>
+        <rect x="14" y="110" width="278" height="52" rx="8" fill="#eaf2ff" stroke="#c9d8f0"/>
+        <text x="153" y="132" text-anchor="middle" font-weight="700" fill="#1f6feb">assets/per_source_workflow_cctv.yml</text>
+        <text x="153" y="151" text-anchor="middle" fill="#5b6672">3 个占位符（+共用 FEED_NAME）</text>
+        <rect x="366" y="60" width="208" height="82" rx="8" fill="#fff5e6" stroke="#e6c78a"/>
+        <text x="470" y="88" text-anchor="middle" font-weight="700" fill="#a86100">替换 {{…}}</text>
+        <text x="470" y="110" text-anchor="middle" fill="#5b6672">FEED_NAME / TOPIC_ID /</text>
+        <text x="470" y="128" text-anchor="middle" fill="#5b6672">COLUMN_TITLE / SLUG / …</text>
+        <rect x="648" y="44" width="278" height="52" rx="8" fill="#e9f6ec" stroke="#b7e0c0"/>
+        <text x="787" y="66" text-anchor="middle" font-weight="700" fill="#1a7f37">feeds/&lt;name&gt;/update.py</text>
+        <text x="787" y="85" text-anchor="middle" fill="#5b6672">≡ 已上线脚本全文</text>
+        <rect x="648" y="110" width="278" height="52" rx="8" fill="#e9f6ec" stroke="#b7e0c0"/>
+        <text x="787" y="132" text-anchor="middle" font-weight="700" fill="#1a7f37">.github/workflows/&lt;name&gt;.yml</text>
+        <text x="787" y="151" text-anchor="middle" fill="#5b6672">≡ 已上线工作流关键项</text>
+        <g stroke="#1f6feb" stroke-width="1.6" marker-end="url(#b)">
+          <line x1="294" y1="70" x2="362" y2="95"/>
+          <line x1="294" y1="136" x2="362" y2="108"/>
+          <line x1="576" y1="95" x2="644" y2="70"/>
+          <line x1="576" y1="108" x2="644" y2="136"/>
+        </g>
+      </g>
+    </svg>
+    <div class="figcap">图 2　模板资产 → 占位符替换 → 与已上线文件等价（两个栏目均验证通过）</div>
+  </div>
+</section>
+
+<section>
+  <h2>五、模板占位符表</h2>
+  <table>
+    <tr><th style="width:22%">占位符</th><th style="width:16%">所在模板</th><th style="width:28%">含义</th><th>示例（<code>cctv_bjjt</code>）</th></tr>
+    <tr><td><code>{{FEED_NAME}}</code></td><td>脚本 + 工作流</td><td>源名，决定 XML 文件名</td><td><code>cctv_bjjt</code></td></tr>
+    <tr><td><code>{{TOPIC_ID}}</code></td><td>脚本</td><td>栏目页源码 <code>var topicID</code></td><td><code>TOPC1451557052519584</code></td></tr>
+    <tr><td><code>{{COLUMN_TITLE}}</code></td><td>脚本</td><td>栏目中文名，取自 <code>&lt;title&gt;</code></td><td><code>百家讲坛</code></td></tr>
+    <tr><td><code>{{COLUMN_SLUG}}</code></td><td>脚本</td><td>栏目页路径段</td><td><code>bjjt</code></td></tr>
+    <tr><td><code>{{FREQ_COMMENT}}</code></td><td>脚本</td><td>第 6 行频率注释</td><td><code>每天北京时间 04:25（workflow: cctv_bjjt.yml）</code></td></tr>
+    <tr><td><code>{{UTC_CRON}}</code></td><td>工作流</td><td>UTC cron（北京时间 −8 小时）</td><td><code>25 20 * * *</code></td></tr>
+    <tr><td><code>{{FREQ_LABEL}}</code></td><td>工作流</td><td>workflow <code>name</code> 里的频率标签</td><td><code>每天 04:25（北京时间）</code></td></tr>
+    <tr><td><code>{{STALE_DAYS}}</code></td><td>工作流</td><td>停更告警阈值（日更源 3）</td><td><code>3</code></td></tr>
+  </table>
+  <p><strong>实例化约束：</strong>替换后文件里不得残留 <code>{{</code>；两个模板含不同占位符子集，验证脚本按「文件实际出现的占位符」校验覆盖，漏替换会立即报错。</p>
+</section>
+
+<section>
+  <h2>六、验证证据（真实数据，2026-11-29）</h2>
+  <p>命令：<code>python test/verify_cctv_template.py</code> → <span class="ok">共 29 项检查，通过 29，失败 0；退出码 0</span>。</p>
+  <div class="two">
+    <div>
+      <h3>6.1 模板等价（纯本地，零请求）</h3>
+      <ul>
+        <li>两个案例的脚本模板实例化后，与 <code>feeds/cctv_bjjt/update.py</code> / <code>feeds/cctv_jkzl/update.py</code> <strong>全文一致</strong>（归一化 CRLF/LF 后）。</li>
+        <li>两份 <code>CONFIG</code> 字典与已上线脚本<strong>完全相等</strong>；<code>name</code> / <code>topicID</code> / <code>feed_title</code> / <code>feed_link</code> / <code>tz</code> 逐项核对通过。</li>
+        <li>工作流模板实例化后 4 个关键配置项（<code>name</code> / <code>cron</code> / <code>FEED_NAME</code> / <code>STALE_DAYS</code>）与两个已上线 workflow 一致。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>6.2 真实接口实跑（<code>cctv_bjjt</code>）</h3>
+      <ul>
+        <li>子进程 <code>exit 0</code>，输出「提取到 50 条 → 已写入 cctv_bjjt.xml（50 条）」。</li>
+        <li>XML：50 条、结构异常 0、绝对海报缺失 0、全部 <code>pubDate</code> 带 <code>+0800</code>。</li>
+        <li>与仓库现有 <code>cctv_bjjt.xml</code> 条目数及首条标题/日期一致。</li>
+      </ul>
+    </div>
+  </div>
+  <pre><code>=== 处理源：cctv_bjjt (https://api.cntv.cn/NewVideo/getVideoListByColumn?id=TOPC1451557052519584&amp;n=50&amp;sort=desc&amp;p=1&amp;d=&amp;mode=0&amp;serviceId=tvcctv) ===
+      提取到 50 条
+  ✅ 已写入 ...\cctv_tpl_hqw51c67\cctv_bjjt.xml（50 条）
+首条：《百家讲坛》 20261129 诸葛亮的情怀 5 隆中立志 | Sun, 29 Nov 2026 12:00:00 +0800
+
+=== 汇总 ===  共 29 项检查，通过 29，失败 0   EXIT=0</code></pre>
+  <div class="note"><strong>诚实记录：</strong>验证脚本自身在首轮暴露 2 个缺陷并已修正 —— ① 把 8 个占位符一次性喂给只含 5 个的脚本模板，严格覆盖检查误报；② 未归一化 CRLF，导致 <code>cctv_jkzl.yml</code>（CRLF）的 <code>FEED_NAME</code> / <code>STALE_DAYS</code> 正则取空。这两处都是验证代码的问题，<strong>模板与方法论文档本身无需修改</strong>。修正后重跑一次通过。</div>
+  <p class="kv">验证在 <code>tempfile.TemporaryDirectory()</code> 中完成，仅复制共享引擎到临时 <code>src/</code>，临时目录自动清理；项目源码与 5 个 XML 均未被写入。</p>
+</section>
+
+<section>
+  <h2>七、手动步骤清单（需要你自己做的部分）</h2>
+  <ol>
+    <li><strong>立即可用，无需任何操作。</strong>skill 是本地文件，改动即时生效。下次会话输入「给 <code>tv.cctv.com/lm/&lt;slug&gt;/</code> 做个 feed，每天更新」，或用 <code>@skill:WebFeedGitHubGenerater</code>，即会命中新路由。</li>
+    <li><strong>想确认 skill 已加载：</strong>新开一个会话，问「CCTV 栏目建 feed 该读哪个文档」，应答应指向 <code>references/cctv_column_feed.md</code> 与两个 <code>*_cctv</code> 模板。</li>
+    <li><strong>给新栏目建源时（6 步）：</strong>① 打开栏目页源码取 <code>var topicID</code> 与 <code>&lt;title&gt;</code>；② 定频率并换算 UTC cron；③ 派生 <code>FEED_NAME</code> / <code>COLUMN_SLUG</code>；④ 复制两个 <code>*_cctv</code> 模板并替换全部占位符（确认无残留 <code>{{</code>）；⑤ 本地跑 <code>python feeds/&lt;name&gt;/update.py</code> 并按方法论 §6 核对；⑥ 同步 README 源表/cron 表、数量表述、其它 workflow 数量注释，再精准提交推送、核对 Pages 200。</li>
+    <li><strong>项目侧 3 个交付文件本次未推送到 GitHub</strong>（用户未要求改仓库）。如需纳入版本管理，自行执行：<br>
+      <code>git add -- test/verify_cctv_template.py report/cctv_column_skill_20261129.html WebFeedGitHubGenerater_skill_cctv.bat &amp;&amp; git commit -m "test: verify CCTV column skill templates" &amp;&amp; git push origin main</code><br>
+      注意仓库里还留有历史未跟踪文件 <code>test/baidu_realtime_api.json</code>，与本次无关，请勿一并提交。</li>
+    <li><strong>skill 目录不是 git 仓库</strong>，无法提交到 GitHub；如需备份或迁移到别的机器，直接复制整个 <code>WebFeedGitHubGenerater</code> 技能目录即可。</li>
+    <li><strong>一键复验：</strong>双击 <code>WebFeedGitHubGenerater_skill_cctv.bat</code>（已实跑通过）→ 自动跑 29 项验证 → 打开本报告 → 自动关窗。它与上次交付的 <code>WebFeedGitHubGenerater.bat</code> 并存，互不干扰。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>八、避坑要点（已写入方法论 §7）</h2>
+  <ul>
+    <li><code>sort=desc</code> <strong>并非严格时间倒序</strong>：实测 3 处专题插队，回查接口原始 <code>time</code> 序列同样如此，属官方编排，<strong>不要加排序代码</strong>。</li>
+    <li><strong>栏目名不要从 slug 猜</strong>：<code>/lm/bjjt/</code> 是《百家讲坛》而非「北京时间」，一律以栏目页 <code>&lt;title&gt;</code> 为准。</li>
+    <li><code>time</code> 是<strong>北京时间字符串</strong>而非 Unix 秒；<code>tz: "+0800"</code> 必须显式声明（CI 跑 UTC，<code>to_rfc822</code> 自拼英文缩写不依赖 locale）。</li>
+    <li>不写进 <code>sources.json</code>、不改共享引擎、不改 <code>publish.bat</code>（目录通配自动包含新源）。</li>
+    <li>文档联动容易漏：README 两处表格 + 所有数量表述 + 其它 workflow 数量注释 + 脚本第 6 行频率注释；批量替换逐条校验唯一命中，<strong>CRLF 会让多行 <code>\n</code> 替换不命中</strong>。</li>
+    <li>提交要精准，别把 CI 重生成的其它 <code>*.xml</code> 混进业务提交；本机验证刷新出 XML 后用 <code>git checkout -- *.xml</code> 还原。</li>
+    <li>Windows 批处理含中文会被 cmd 按 GBK 解析成乱码命令 —— 一键脚本一律<strong>纯 ASCII</strong>。</li>
+    <li>Pages 推送后有 40~90 秒构建延迟，首查 404 属正常，复查即可。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>九、出处（MLA）</h2>
+  <ul style="font-size:13.6px">
+    <li>"百家讲坛." <em>CCTV 节目官网</em>, tv.cctv.com/lm/bjjt/index.shtml. Accessed 29 Nov. 2026.</li>
+    <li>"健康之路." <em>CCTV 节目官网</em>, tv.cctv.com/lm/jkzl/index.shtml. Accessed 29 Nov. 2026.</li>
+    <li>"NewVideo/getVideoListByColumn." <em>CNTV API</em>, api.cntv.cn/NewVideo/getVideoListByColumn. Accessed 29 Nov. 2026.</li>
+    <li>Ghaner. <em>WebFeedGitHubGenerater</em>, GitHub, github.com/ghaner/WebFeedGitHubGenerater. Accessed 29 Nov. 2026.</li>
+    <li>"cctv_bjjt_feed_20261129.html." <em>WebFeedGitHubGenerater</em>, 29 Nov. 2026. Project delivery report.</li>
+  </ul>
+  <p class="kv">上述站点与方法论结论均于 2026-11-29 在本机实测；接口响应、字段空值统计、XML 校验结果来自 <code>test/verify_cctv_template.py</code> 与上一次交付报告的实跑输出。</p>
+</section>
+
+<section>
+  <h2>十、交付物路径</h2>
+  <table>
+    <tr><th style="width:52%">路径</th><th>用途</th></tr>
+    <tr><td><code>C:\Users\ICEBuddha\.workbuddy\skills\WebFeedGitHubGenerater\references\cctv_column_feed.md</code></td><td>方法论文档（本次核心产出）</td></tr>
+    <tr><td><code>...\assets\per_source_update_cctv.py</code> / <code>per_source_workflow_cctv.yml</code></td><td>参数化模板资产</td></tr>
+    <tr><td><code>...\SKILL.md</code> / <code>references\one_source_one_script.md</code></td><td>路由索引（5 处插入）</td></tr>
+    <tr><td><code>F:\Informatics\RSS\WebFeedGitHubGenerater\report\cctv_column_skill_20261129.html</code></td><td>本报告（自动打开）</td></tr>
+    <tr><td><code>F:\Informatics\RSS\WebFeedGitHubGenerater\test\verify_cctv_template.py</code></td><td>真实数据验证脚本</td></tr>
+    <tr><td><code>F:\Informatics\RSS\WebFeedGitHubGenerater\WebFeedGitHubGenerater_skill_cctv.bat</code></td><td>一键复验脚本</td></tr>
+  </table>
+</section>
+
+<footer>WebFeedGitHubGenerater · CCTV 栏目方法论补入 skill · 生成于 2026-11-29 · 所有结论均基于可复现的实跑结果</footer>
+
+</div>
+</body>
+</html>

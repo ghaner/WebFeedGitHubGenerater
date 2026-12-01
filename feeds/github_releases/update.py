@@ -28,6 +28,9 @@ REPOS = [
     ("zbezj", "HEU_KMS_Activator"),
     ("baiji6", "molanyinyueyuan"),
     ("simonlin1212", "vibe-astock"),
+    ("hiddify", "Hiddify-Manager"),
+    ("xifangczy", "cat-catch"),    
+    ("nilaoda", "N_m3u8DL-RE"),    
 ]
 
 CONFIG = {

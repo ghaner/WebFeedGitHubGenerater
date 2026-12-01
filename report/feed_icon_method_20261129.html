@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feed 图标 = 源网站标签图标 · 方法论交付报告（2026-11-29）</title>
+<style>
+:root{
+  --bg:#f6f8fa; --card:#ffffff; --ink:#1f2329; --muted:#5b6672;
+  --line:#e3e7ed; --accent:#1f6feb; --accent-soft:#eaf2ff;
+  --ok:#1a7f37; --ok-soft:#e9f6ec; --warn:#a86100; --warn-soft:#fff5e6;
+  --code:#f1f3f6;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 18px 64px;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.7;}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;
+  box-shadow:0 1px 3px rgba(16,24,40,.04)}
+h1{margin:0 0 8px;font-size:25px;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.badge{display:inline-block;background:var(--ok-soft);color:var(--ok);border:1px solid #b7e0c0;
+  border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-top:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 30px;margin-top:18px;
+  box-shadow:0 1px 3px rgba(16,24,40,.04)}
+h2{font-size:18px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--accent-soft)}
+h3{font-size:15px;margin:18px 0 8px;color:#2c3440}
+p{margin:9px 0;font-size:14.5px}
+.lead{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;
+  font-size:15px;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;margin:10px 0 4px;font-size:13.6px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f8fafc;font-weight:600;color:#374151}
+tr:nth-child(even) td{background:#fcfcfd}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:12.8px}
+pre{background:#20262e;color:#e8edf3;border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.6px;
+  font-family:Consolas,"Courier New",monospace;line-height:1.55;margin:10px 0}
+pre code{background:none;color:inherit;padding:0}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+ul,ol{margin:8px 0 8px 22px;padding:0;font-size:14.3px}
+li{margin:6px 0}
+.figure{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;text-align:center}
+.figure svg{width:100%;height:auto;max-width:940px}
+.figcap{color:var(--muted);font-size:12.6px;margin-top:6px}
+.note{background:var(--warn-soft);border-left:4px solid #e0a13a;padding:10px 14px;border-radius:0 8px 8px 0;
+  font-size:13.8px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.kv{font-size:13.6px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>feed 的标签图标 = 源网站的标签图标 · 方法论补入 skill</h1>
+  <p class="sub">交付报告 · 2026-11-29 · 技能：用户级 <code>WebFeedGitHubGenerater</code> · 项目：F:\Informatics\RSS\WebFeedGitHubGenerater</p>
+  <span class="badge">✅ 已完成 · 33/33 项验证通过 · 真实站点实跑成功</span>
+</header>
+
+<section>
+  <h2>一、结论</h2>
+  <p class="lead">已把「feed 图标直接复用源网站浏览器标签 favicon」的方法论补进 skill，并配了一个零依赖探测工具。<strong>本次只沉淀方法论，未改生成器、未改任何已在订阅的 feed</strong>。</p>
+  <p>核心原则三条：<strong>同源（取页面域，不取接口域）、同图标（不重绘、不用条目海报）、失败不阻断（省略可选 <code>&lt;image&gt;</code>）</strong>。方法论同时如实记录了一个真实存在的规范冲突：RSS 2.0 <code>&lt;image&gt;</code> 只认 GIF/JPEG/PNG，而实测两个源站的标签图标都是 ICO，且都没有 PNG 版本 —— 文档给出三条落地路线与推荐，没有把「多数阅读器能显示 ICO」当成事实。</p>
+  <p><strong>本次唯一写入工作区外的路径</strong>，是用户明确指定的 skill 目录 <code>C:\Users\ICEBuddha\.workbuddy\skills\WebFeedGitHubGenerater\</code>；该目录不是 git 仓库，改动即时在本地生效。</p>
+</section>
+
+<section>
+  <h2>二、用户要求清单自检</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:31%">要求</th><th style="width:38%">落地</th><th style="width:26%">证据</th></tr>
+    <tr><td>1</td><td>给 skill 增加「feed 标签图标 = 源站标签图标」方法论</td><td>新增 <code>references/feed_icon.md</code>（9 节）+ <code>assets/probe_favicon.py</code>，SKILL.md 新增 §0.1 通用小节</td><td>181 行文档 + 211 行工具；见第三节</td></tr>
+    <tr><td>2</td><td>基于可验证事实，事实与猜测分开，引用标 MLA</td><td>核实 RSS 2.0 规范与 MDN 两篇；实测 4 个 URL；文档 §1 用「事实 / 判断」两列区分，§9 列 5 条 MLA 出处</td><td>见第四、五节与第九节</td></tr>
+    <tr><td>3</td><td>精准修改、不改原有行为</td><td>纯新增 + 6 处插入；生成器、5 个 XML、5 个 workflow、上次交付的 CCTV 方法论/模板一律未动</td><td>SKILL.md 仍为纯 CRLF；见第三节与第八节</td></tr>
+    <tr><td>4</td><td>全局规范</td><td>真实数据跑通 → HTML 报告自动打开 → 一键脚本 → 清单自检 → 记忆更新</td><td>33/33 项；见第六、七节</td></tr>
+  </table>
+  <div class="note"><strong>歧义处理：</strong>「标签图标」按<strong>阅读器里订阅源显示的小图标</strong>理解，落地为 RSS 2.0 <code>&lt;channel&gt;&lt;image&gt;</code>。三条技术路线（阅读器自动取 / <code>&lt;image&gt;</code> 外链 / 自托管）在文档 §4 全部列出并给推荐，未默默替你定死；若你指的是别的含义，回复代号即可调整。</div>
+</section>
+
+<section>
+  <h2>三、改动清单</h2>
+  <h3>3.1 skill 侧</h3>
+  <table>
+    <tr><th style="width:44%">文件</th><th style="width:12%">类型</th><th>说明</th></tr>
+    <tr><td><code>references/feed_icon.md</code></td><td>新增</td><td>方法论 9 节：原则 / 规范事实与判断 / 同源原则 / 三层发现流程 / ICO 冲突与三条路线 / 可选 <code>build_rss</code> 片段 / 工程约束与避坑 / 验证清单 / 真实证据 / MLA 出处</td></tr>
+    <tr><td><code>assets/probe_favicon.py</code></td><td>新增</td><td>零依赖探测工具：分层解析 <code>&lt;link&gt;</code>、<code>urljoin</code> 补绝对、文件头判 PNG/GIF/ICO/JPEG 尺寸、输出 <code>TAG_ICON</code> / <code>RSS2_IMAGE</code> / <code>RECOMMENDED</code></td></tr>
+    <tr><td><code>SKILL.md</code></td><td>修改（5 处插入）</td><td>Overview 方法论核心 +1 行、When To Use +1 行、<strong>新增 §0.1「feed 图标」通用小节</strong>、references 索引 +1、assets 索引 +1；原有段落一字未改，保持纯 CRLF</td></tr>
+    <tr><td><code>references/one_source_one_script.md</code></td><td>修改（1 处插入）</td><td>验证清单补一条图标检查</td></tr>
+  </table>
+  <h3>3.2 项目侧（工作区内）</h3>
+  <table>
+    <tr><th style="width:44%">文件</th><th style="width:12%">类型</th><th>说明</th></tr>
+    <tr><td><code>test/verify_feed_icon_method.py</code></td><td>新增</td><td>验证脚本：调探测工具跑 4 个真实 URL + 内存往返校验「插入 <code>&lt;image&gt;</code> 不改变条目」，33 项断言</td></tr>
+    <tr><td><code>report/feed_icon_method_20261129.html</code></td><td>新增</td><td>本报告（含手动步骤清单与 MLA 出处）</td></tr>
+    <tr><td><code>WebFeedGitHubGenerater_feed_icon.bat</code></td><td>新增</td><td>一键脚本：跑验证 → 打开报告 → 自动关窗；<strong>纯 ASCII</strong></td></tr>
+  </table>
+  <p class="kv"><strong>未改动：</strong>共享引擎 <code>scripts/generate_feed.py</code> 与项目 <code>src/generate_feed.py</code>、<code>sources.json</code>、5 个 XML、5 个 workflow、<code>publish.bat</code>、上次交付的 <code>WebFeedGitHubGenerater.bat</code> / <code>WebFeedGitHubGenerater_skill_cctv.bat</code>、上次新增的 CCTV 方法论与两个模板、全部历史报告。</p>
+</section>
+
+<section>
+  <h2>四、方法论一图流</h2>
+  <div class="figure">
+    <svg viewBox="0 0 940 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="feed 图标发现与三条落地路线">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#1f6feb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="940" height="268" fill="#fbfcfe"/>
+      <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.5" fill="#1f2329">
+        <text x="470" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">同源 · 同图标 · 不重绘</text>
+        <g>
+          <rect x="12" y="46" width="168" height="78" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="96" y="68" text-anchor="middle" font-weight="700" fill="#1f6feb">① 页面域</text>
+          <text x="96" y="88" text-anchor="middle">feed_link / base</text>
+          <text x="96" y="108" text-anchor="middle" fill="#a86100">不是 api. 接口域</text>
+        </g>
+        <g>
+          <rect x="206" y="46" width="168" height="78" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="290" y="68" text-anchor="middle" font-weight="700" fill="#1f6feb">② 三层候选</text>
+          <text x="290" y="88" text-anchor="middle">standard / root / apple</text>
+          <text x="290" y="108" text-anchor="middle" fill="#5b6672">urljoin 补绝对</text>
+        </g>
+        <g>
+          <rect x="400" y="46" width="168" height="78" rx="9" fill="#ffffff" stroke="#c9d8f0" stroke-width="1.5"/>
+          <text x="484" y="68" text-anchor="middle" font-weight="700" fill="#1f6feb">③ 验证</text>
+          <text x="484" y="88" text-anchor="middle">200 / 格式 / 尺寸</text>
+          <text x="484" y="108" text-anchor="middle" fill="#5b6672">宽≤144 高≤400</text>
+        </g>
+        <g>
+          <rect x="594" y="46" width="168" height="78" rx="9" fill="#fff5e6" stroke="#e6c78a" stroke-width="1.5"/>
+          <text x="678" y="68" text-anchor="middle" font-weight="700" fill="#a86100">④ 输出</text>
+          <text x="678" y="88" text-anchor="middle">TAG_ICON / RSS2_IMAGE</text>
+          <text x="678" y="108" text-anchor="middle" fill="#5b6672">RECOMMENDED</text>
+        </g>
+        <g>
+          <rect x="788" y="46" width="140" height="78" rx="9" fill="#e9f6ec" stroke="#b7e0c0" stroke-width="1.5"/>
+          <text x="858" y="68" text-anchor="middle" font-weight="700" fill="#1a7f37">⑤ 三条路线</text>
+          <text x="858" y="88" text-anchor="middle">1 自动回退</text>
+          <text x="858" y="108" text-anchor="middle">2 外链 / 3 自托管</text>
+        </g>
+        <g stroke="#1f6feb" stroke-width="1.6" marker-end="url(#ar)">
+          <line x1="182" y1="85" x2="202" y2="85"/>
+          <line x1="376" y1="85" x2="396" y2="85"/>
+          <line x1="570" y1="85" x2="590" y2="85"/>
+          <line x1="764" y1="85" x2="784" y2="85"/>
+        </g>
+        <text x="470" y="158" text-anchor="middle" font-size="12.5" fill="#5b6672">实测：tv.cctv.com 与 www.yszzq.com 的 TAG_ICON 都是 ICO，RSS2_IMAGE 均为空</text>
+        <text x="470" y="182" text-anchor="middle" font-size="12.5" fill="#a86100">规范冲突：RSS 2.0 &lt;image&gt;&lt;url&gt; 只认 GIF / JPEG / PNG，ICO 不在其中；两站 PNG 与 manifest 候选全 404</text>
+        <rect x="70" y="202" width="800" height="46" rx="8" fill="#ffffff" stroke="#e3e7ed"/>
+        <text x="470" y="222" text-anchor="middle" font-size="12.5" fill="#374151">硬约束：&lt;image&gt; 是可选元素，探测失败一律省略；图标失败绝不阻断条目生成</text>
+        <text x="470" y="240" text-anchor="middle" font-size="12.5" fill="#374151">一次探测、静态写入，不在每次定时刷新时重新抓图标</text>
+      </g>
+    </svg>
+    <div class="figcap">图 1　图标发现流程与三条落地路线（数据来自 2026-11-29 真实站点实测）</div>
+  </div>
+</section>
+
+<section>
+  <h2>五、规范事实与真实探测结果</h2>
+  <h3>5.1 规范事实（可验证）</h3>
+  <table>
+    <tr><th style="width:60%">事实</th><th>出处</th></tr>
+    <tr><td><code>&lt;image&gt;</code> 是 <code>&lt;channel&gt;</code> 的可选子元素，含 3 个必需（<code>url</code>/<code>title</code>/<code>link</code>）与 3 个可选（<code>width</code>/<code>height</code>/<code>description</code>）子元素</td><td>RSS 2.0 规范</td></tr>
+    <tr><td><code>&lt;url&gt;</code> 是「GIF、JPEG 或 PNG 图像」；<code>&lt;title&gt;</code> 渲染时作 ALT；<code>&lt;link&gt;</code> 是图片链接指向的站点；规范原文注「实践中 image 的 title 与 link 应与 channel 的相同」</td><td>RSS 2.0 规范</td></tr>
+    <tr><td><code>width</code> 最大 <strong>144</strong>、默认 88；<code>height</code> 最大 <strong>400</strong>、默认 31</td><td>RSS 2.0 规范</td></tr>
+    <tr><td>多个 <code>&lt;link rel="icon"&gt;</code> 时浏览器按 media/type/sizes 选，同等合适取最后一个；<code>shortcut</code> 非标准应弃用；<code>apple-touch-icon</code> 是 iOS 非标准类型</td><td>MDN <code>rel</code></td></tr>
+    <tr><td>favicon 常见 16×16，格式 GIF/PNG/ICO，用于标签页、地址栏、书签，作用是品牌一致性</td><td>MDN <code>Favicon</code></td></tr>
+  </table>
+  <div class="note"><strong>明确标注为「判断 / 待验证」的两条：</strong>① 页面未声明 <code>rel=icon</code> 时浏览器通常回退到根 <code>/favicon.ico</code> —— 属实践约定，本次两站实测成立，但不是规范条文；② 各阅读器对 ICO 与「无 <code>&lt;image&gt;</code>」的显示行为<strong>依实现而异，本次未逐一实测</strong>，不能当事实。</div>
+
+  <h3>5.2 真实探测结果（2026-11-29）</h3>
+  <table>
+    <tr><th style="width:24%">探测目标</th><th style="width:30%">页面</th><th style="width:30%">图标结果</th><th>判定</th></tr>
+    <tr><td>CCTV 百家讲坛栏目页</td><td>HTTP 200，93 198 B，text/html</td><td>无标准 <code>rel=icon</code>；根 <code>/favicon.ico</code> 200 <strong>ICO 16×16，1150 B</strong>；唯一声明是 <code>apple-touch-icon-precomposed</code> → 200×200 JPEG、32 833 B</td><td><code>TAG_ICON=tv.cctv.com/favicon.ico</code>；<code>RSS2_IMAGE=无</code></td></tr>
+    <tr><td>CCTV 健康之路栏目页</td><td>同域栏目页</td><td>与 bjjt 一致（同域同图标）</td><td>一致性通过</td></tr>
+    <tr><td>yszzq web 列表页</td><td>HTTP 200，42 564 B</td><td><code>rel=icon</code> 指向 <code>/favicon.ico</code>，200 <strong>ICO 32×32，4286 B</strong></td><td><code>TAG_ICON=www.yszzq.com/favicon.ico</code>；<code>RSS2_IMAGE=无</code></td></tr>
+    <tr><td>CCTV 官方接口域（反例）</td><td><code>api.cntv.cn</code>，200，60 942 B JSON</td><td>根 <code>/favicon.ico</code> 返回 <strong>204 空响应</strong></td><td>无图标，印证「接口域 ≠ 页面域」</td></tr>
+  </table>
+  <p>另实测两站 <code>/favicon.png</code>、<code>/favicon-32x32.png</code>、<code>/apple-touch-icon.png</code>、<code>/manifest.json</code>、<code>/site.webmanifest</code> <strong>全部 404</strong> —— 因此「找源站现成 PNG」这条最省事的路在这两个真实站点上走不通，方法论据实给出另外路线。</p>
+
+  <h3>5.3 三条落地路线</h3>
+  <table>
+    <tr><th style="width:18%">路线</th><th style="width:30%">做法</th><th style="width:22%">优点</th><th style="width:20%">缺点</th><th>适用</th></tr>
+    <tr><td><strong>1 · 零改动自动回退</strong></td><td>保持 <code>&lt;link&gt;</code> 指向源站页面域，不写 <code>&lt;image&gt;</code>，靠阅读器按域名取 favicon</td><td>零改动、零风险、天然同源、规避 ICO 规范问题</td><td>显示取决于阅读器实现，不可控</td><td>默认兜底（推荐先保证不破坏现有 feed）</td></tr>
+    <tr><td><strong>2 · <code>&lt;image&gt;</code> 外链</strong></td><td>探测得绝对 URL，源配置加 <code>feed_icon</code>，生成器输出三要素</td><td>标准、显式可控</td><td>ICO 严格不合规范；依赖源站 URL 长期可用</td><td>源站有合规 GIF/JPEG/PNG 时</td></tr>
+    <tr><td><strong>3 · 自托管</strong></td><td>下载图标（必要时转 PNG）存仓库，Pages 提供 HTTPS 绝对 URL</td><td>完全合规、不受源站改版影响</td><td>多一个二进制文件，需留意图标版权与 Pages 缓存</td><td>要求严格合规或源站图标易变</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>六、验证证据（真实数据）</h2>
+  <p>命令：<code>python test/verify_feed_icon_method.py</code> → <span class="ok">共 33 项检查，通过 33，失败 0；退出码 0</span>。</p>
+  <div class="two">
+    <div>
+      <h3>6.1 探测工具实跑</h3>
+      <ul>
+        <li>4 个探查块齐全：3 个页面域 + 1 个接口域反例。</li>
+        <li>三个页面均输出绝对 https 的 <code>TAG_ICON</code>、图标 HTTP 200、且如实记录「<code>RSS2_IMAGE=无</code>」的 ICO 规范冲突。</li>
+        <li>反例输出「接口域」警告、<code>TAG_ICON=（无）</code>、建议省略 <code>&lt;image&gt;</code>。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>6.2 内存往返校验</h3>
+      <ul>
+        <li>现有 <code>cctv_bjjt.xml</code> 本不含 <code>&lt;image&gt;</code>（省略路线基线），50 条。</li>
+        <li>在内存里按文档 §5 片段插入 <code>&lt;image&gt;</code> 后：XML 良构、三必需子元素齐全、<code>&lt;url&gt;</code> 绝对且等于 TAG_ICON、<code>title</code>/<code>link</code> 与 channel 一致、未写超限 width/height。</li>
+        <li><strong>插入前后 50 条 item 完全一致，channel 元数据未变</strong> —— 「图标失败不阻断 feed」的硬约束得到验证。</li>
+      </ul>
+    </div>
+  </div>
+  <pre><code>TAG_ICON:   https://tv.cctv.com/favicon.ico      RSS2_IMAGE: （无）
+TAG_ICON:   https://tv.cctv.com/favicon.ico      RSS2_IMAGE: （无）
+TAG_ICON:   https://www.yszzq.com/favicon.ico    RSS2_IMAGE: （无）
+TAG_ICON:   （无）                               RECOMMENDED: （无）——按方法论省略 &lt;image&gt;
+
+=== 汇总 ===  共 33 项检查，通过 33，失败 0   EXIT=0</code></pre>
+  <p class="kv">验证全程只读项目现有 XML，插入 <code>&lt;image&gt;</code> 只在内存中进行，未写盘、未改生成器、未刷新任何 feed。</p>
+</section>
+
+<section>
+  <h2>七、手动步骤清单（需要你自己做的部分）</h2>
+  <ol>
+    <li><strong>立即可用，无需任何操作。</strong>skill 是本地文件，改动即时生效。下次会话问「feed 图标怎么和网站标签图标一致」或直接给新源配图标，会命中 <code>references/feed_icon.md</code> 与 §0.1 通用小节。</li>
+    <li><strong>给某个源探测图标：</strong>在 skill 目录执行 <code>python assets/probe_favicon.py &lt;用户访问的页面URL&gt;</code>，看 <code>TAG_ICON</code> / <code>RSS2_IMAGE</code> / <code>RECOMMENDED</code>。注意传 <code>feed_link</code> 的页面，不要传 <code>api.…</code> 接口地址。</li>
+    <li><strong>选路线：</strong>默认路线 1（什么都不改）；若要显式 <code>&lt;image&gt;</code>，在单源 <code>CONFIG</code> 加一行 <code>"feed_icon": "&lt;绝对URL&gt;"</code>，并按文档 §5 的可选片段接入 <code>build_rss()</code> —— <strong>本次未做，也不建议为它每次刷新都抓图标</strong>。</li>
+    <li><strong>若走路线 3 自托管：</strong>下载 ICO 转 PNG 存仓库 → 用 Pages 的 HTTPS 绝对 URL 填 <code>&lt;image&gt;&lt;url&gt;</code>；注意图标版权与 Pages 缓存（40~90 秒）。</li>
+    <li><strong>在目标阅读器里实测显示</strong>（Feedly / Fluent Reader 等）：不同阅读器对 ICO、对「无 <code>&lt;image&gt;</code>」的处理可能不同，这一步本次未代做，属待验证项。</li>
+    <li><strong>项目侧 3 个交付文件本次未推送到 GitHub</strong>（用户只要求改 skill）。如需纳入版本管理，自行执行：<br>
+      <code>git add -- test/verify_feed_icon_method.py report/feed_icon_method_20261129.html WebFeedGitHubGenerater_feed_icon.bat &amp;&amp; git commit -m "test: verify feed icon methodology" &amp;&amp; git push origin main</code><br>
+      仓库里还有历史未跟踪文件 <code>test/baidu_realtime_api.json</code> 与上次任务留下的 3 个未跟踪文件，均与本次无关，请勿一并提交。</li>
+    <li><strong>一键复验：</strong>双击 <code>WebFeedGitHubGenerater_feed_icon.bat</code>（已实跑通过）→ 自动跑 33 项验证 → 打开本报告 → 自动关窗。它与前两个一键脚本并存，互不覆盖。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>八、避坑要点（文档 §6 共 10 条，此处列最关键的 6 条）</h2>
+  <ul>
+    <li><strong>接口域 ≠ 页面域</strong>：<code>CONFIG.url</code> 可能是 <code>api.…</code> 的 JSON 接口，图标必须取 <code>feed_link</code> / <code>base</code> 的内容域（实测 <code>api.cntv.cn</code> 根 favicon 返回 204 空响应）。</li>
+    <li><strong>apple-touch-icon ≠ 标签图标</strong>：CCTV 栏目页唯一声明是 200×200 JPEG 的 iOS Web Clip 图，宽度已超 RSS 2.0 的 144 上限。</li>
+    <li><strong>ICO 不在 RSS 2.0 允许格式内</strong>：规范只列 GIF/JPEG/PNG；别把「多数阅读器能显示」当规范事实。</li>
+    <li><strong>相对 href 与 <code>//</code> 协议相对</strong>必须用 <code>urljoin</code> 补绝对；<code>&lt;image&gt;&lt;title&gt;/&lt;link&gt;</code> 必须与 channel 一致。</li>
+    <li><strong>不要每次刷新抓图标</strong>，也<strong>不要用条目海报当站点图标</strong>；探测失败就省略 <code>&lt;image&gt;</code>，条目不受影响。</li>
+    <li><strong>阅读器兼容性必须实测</strong>；Windows 一键脚本保持纯 ASCII，批量替换文档先探测 CRLF。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>九、出处（MLA）</h2>
+  <ul style="font-size:13.6px">
+    <li>"RSS 2.0 Specification." <em>RSS Advisory Board</em>, www.rssboard.org/rss-specification. Accessed 29 Nov. 2026.</li>
+    <li>"rel HTML attribute." <em>MDN Web Docs</em>, developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel. Accessed 29 Nov. 2026.</li>
+    <li>"Favicon." <em>MDN Web Docs</em>, developer.mozilla.org/en-US/docs/Glossary/Favicon. Accessed 29 Nov. 2026.</li>
+    <li>"百家讲坛." <em>CCTV 节目官网</em>, tv.cctv.com/lm/bjjt/index.shtml. Accessed 29 Nov. 2026.</li>
+    <li>Ghaner. <em>WebFeedGitHubGenerater</em>, GitHub, github.com/ghaner/WebFeedGitHubGenerater. Accessed 29 Nov. 2026.</li>
+    <li>"cctv_column_feed.md." <em>WebFeedGitHubGenerater skill</em>, 29 Nov. 2026. Local skill reference.</li>
+  </ul>
+  <p class="kv">规范要求引自上述站点并于 2026-11-29 核对；图标状态、格式、尺寸、字节数与 404 结果来自 <code>assets/probe_favicon.py</code> 与 <code>test/verify_feed_icon_method.py</code> 的真实网络请求输出。</p>
+</section>
+
+<section>
+  <h2>十、交付物路径</h2>
+  <table>
+    <tr><th style="width:54%">路径</th><th>用途</th></tr>
+    <tr><td><code>C:\Users\ICEBuddha\.workbuddy\skills\WebFeedGitHubGenerater\references\feed_icon.md</code></td><td>方法论文档（本次核心产出）</td></tr>
+    <tr><td><code>...\assets\probe_favicon.py</code></td><td>favicon 探测工具</td></tr>
+    <tr><td><code>...\SKILL.md</code> / <code>references\one_source_one_script.md</code></td><td>路由索引（6 处插入）</td></tr>
+    <tr><td><code>F:\Informatics\RSS\WebFeedGitHubGenerater\report\feed_icon_method_20261129.html</code></td><td>本报告（自动打开）</td></tr>
+    <tr><td><code>F:\Informatics\RSS\WebFeedGitHubGenerater\test\verify_feed_icon_method.py</code></td><td>真实数据验证脚本</td></tr>
+    <tr><td><code>F:\Informatics\RSS\WebFeedGitHubGenerater\WebFeedGitHubGenerater_feed_icon.bat</code></td><td>一键复验脚本</td></tr>
+  </table>
+</section>
+
+<footer>WebFeedGitHubGenerater · feed 图标方法论 · 生成于 2026-11-29 · 事实与判断分列，结论均可复现</footer>
+
+</div>
+</body>
+</html>
