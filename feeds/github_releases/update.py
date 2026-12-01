@@ -94,14 +94,46 @@ def fetch_releases(owner, repo, cfg, token):
     return data
 
 
+def short_label(tag, name, repo):
+    """tag 与 release 标题语义相同时只保留一份，避免标题自我重复。
+
+    实测四类冗余：完全相同（墨澜音乐源v2.4.0 · 墨澜音乐源v2.4.0）、
+    只差 v 前缀（v2.12.7 · 2.12.7）、标题前多带仓库名（v26.11.9 · Xray-core v26.11.9）、
+    前缀已是 tag 再接描述（v2.0.0 · v2.0.0 · 换到…）。
+    只有确认重复才精简，其余一律保留原始标题。
+    """
+    if not name:
+        return tag or "Release"
+    if not tag:
+        return name
+
+    def norm(text):
+        text = re.sub(r"[\s_\-·—:：]", "", text.lower())
+        if len(text) > 1 and text[0] == "v" and text[1].isdigit():
+            text = text[1:]
+        return text
+
+    tag_norm, name_norm = norm(tag), norm(name)
+    if name_norm == tag_norm:
+        return tag
+    repo_norm = norm(repo)
+    if repo_norm and name_norm.startswith(repo_norm) and norm(name_norm[len(repo_norm):]) == tag_norm:
+        return tag
+    tail = re.match(r"^%s\s*[·\-—:：]+\s*(.+)$" % re.escape(tag), name, re.I)
+    if tail:
+        return "%s · %s" % (tag, tail.group(1).strip())
+    return "%s · %s" % (tag, name)
+
+
 def release_to_item(owner, repo, row):
     """把一条 GitHub release 映射为 RSS item 字段；无发布时间的条目不输出。"""
     dt = parse_github_time(row.get("published_at") or "")
     if dt is None:
         return None
-    tag = row.get("tag_name") or ""
+    tag = (row.get("tag_name") or "").strip()
     name = (row.get("name") or "").strip()
-    title = "%s/%s %s · %s" % (owner, repo, tag, name or "Release")
+    label = short_label(tag, name, repo)
+    title = "%s/%s %s" % (owner, repo, label)
     notes = re.sub(r"\s+", " ", row.get("body") or "").strip()[:600]
     author = ((row.get("author") or {}).get("login") or "").strip()
     return {
@@ -144,10 +176,25 @@ def run(config, repos):
     if not items:
         print("::warning::所有仓库均未抓到 Releases，跳过写盘，保留旧 feed。")
         return
+    # 失败仓库达到三分之一（如未认证接口被限流、网络批量抖动）时，聚合结果会严重残缺；
+    # 此时宁可保留旧 feed，也不要用残缺结果覆盖原本完整的 XML。
+    if len(failed) * 3 >= len(repos):
+        print("::warning::%d/%d 个仓库抓取失败，聚合结果不完整，跳过写盘，保留旧 feed。"
+              % (len(failed), len(repos)))
+        return
     items.sort(key=lambda it: it["_sort"], reverse=True)
+    # 同一个 release 只保留一条：按发布页链接去重（已按时间倒序，先出现的是最新一条）。
+    seen, unique = set(), []
     for it in items:
+        if it["link"] in seen:
+            continue
+        seen.add(it["link"])
+        unique.append(it)
+    if len(unique) != len(items):
+        print("  ℹ️ 按链接去重：%d → %d 条" % (len(items), len(unique)))
+    for it in unique:
         it.pop("_sort", None)
-    items = items[:config["max_items"]]
+    items = unique[:config["max_items"]]
 
     rss = generate_feed.build_rss(items, config)
     out_path = os.path.join(generate_feed.REPO_ROOT, config["name"] + ".xml")

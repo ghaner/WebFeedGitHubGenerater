@@ -8,6 +8,7 @@
 
 # ===================== 参数配置区 =====================
 import os
+import re
 import sys
 import html
 import datetime
@@ -74,9 +75,24 @@ def verify_feed(expected_repos):
     assert len(set(links)) == len(links), "存在重复 guid"
     assert dates == sorted(dates, reverse=True), "pubDate 未按倒序排列"
     assert set(expected_repos) == set(repo_counts), "仓库覆盖与预期不一致"
+
+    def norm_label(text):
+        text = re.sub(r"[\s_\-]", "", text.lower())
+        return text[1:] if len(text) > 1 and text[0] == "v" and text[1].isdigit() else text
+
+    def self_repeat(title):
+        if " · " not in title:
+            return False
+        head, tail = title.split(" · ", 1)
+        return norm_label(head.split(" ", 1)[-1]) == norm_label(tail)
+
+    repeated = [t for t in titles if self_repeat(t)]
+    assert not repeated, "标题自我重复：%s" % repeated[:3]
+
     checks.append(("XML 良构且为 RSS 2.0", "通过", "rss > channel > item 结构完整"))
     checks.append(("条目字段完整", "通过", "title/link/guid/pubDate/description 均非空"))
     checks.append(("链接与 guid 唯一", "通过", "%d 条无重复" % len(links)))
+    checks.append(("标题无自我重复", "通过", "0 条「tag · 同名标题」冗余"))
     checks.append(("时间倒序", "通过", "最新 %s / 最早 %s" % (
         dates[0].astimezone(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"),
         dates[-1].astimezone(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"))))
@@ -141,6 +157,8 @@ th{background:#eef1f4}code{background:#eff1f3;padding:1px 5px;border-radius:4px}
 <li>修改 <code>README.md</code>：新增源表 / cron 表 / §4.2 特例说明，源数量 6 → 7。</li>
 <li>修改 6 个旧 workflow 第 4 行数量注释：六个源 → 七个源（逻辑零改动）。</li>
 <li>新增本报告生成脚本与一键脚本 <code>WebFeedGitHubGenerater_github_releases.bat</code>。</li>
+<li><b>2026-12-01 修正</b> 标题去冗余：<code>short_label()</code> 归一化比较 tag 与 release 名，去掉「墨澜音乐源v2.4.0 · 墨澜音乐源v2.4.0」这类自我重复（实测覆盖完全相同 / 差 <code>v</code> 前缀 / 多带仓库名 / 前缀已含 tag 四类）。</li>
+<li><b>2026-12-01 修正</b> 聚合后按 <code>link</code> 去重，同一 release 只保留一条；并新增「失败仓库达三分之一即不写盘」保护，避免匿名接口限流时把 134 条写成 40 条。</li>
 <li><b>未修改</b> <code>src/generate_feed.py</code>、<code>src/sources.json</code> 与其它 6 个源。</li>
 </ul></div>
 <h2>5. 你需要手动完成的步骤</h2>
