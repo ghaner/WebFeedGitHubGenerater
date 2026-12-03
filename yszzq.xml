@@ -5,8 +5,14 @@
     <link>https://www.yszzq.com/ziyuan/web/19_0_0_0_newstime_0.html</link>
     <description>影视站长圈（yszzq.com）影视资源采集官网列表，按「最新采集」排序的 RSS 订阅源（本地生成）。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 13:59:29 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 18:20:23 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>OKZhibo直播接口资源站</title>
+      <link>https://www.yszzq.com/ziyuan/web/322.html</link>
+      <guid>https://www.yszzq.com/ziyuan/web/322.html</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><a href="https://www.yszzq.com/ziyuan/web/322.html" target="_blank"><img src="https://www.yszzq.com/d/file/ziyuan/web/2baa239e60b2b52d7fe53892f88a630e.jpg" alt="OKZhibo直播接口资源站" style="max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;"></a><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/web/322.html" target="_blank">OKZhibo直播接口资源站</a></b></p><p style="margin:0 0 6px;color:#555;">OKZhibo（OK直播）是一个提供足球、篮球赛事直播数据的体育直播资源站，主要通过API接口返回实时赛事信息及直播流地址，支持M3U8和FLV格式，可用于获取不同类型的赛事直播数据及接入自建播放器。...</p><div style="clear:both;"></div></div>]]></description>
+    </item>
     <item>
       <title>吉吉资源</title>
       <link>https://www.yszzq.com/ziyuan/web/321.html</link>
@@ -144,12 +150,6 @@
       <link>https://www.yszzq.com/ziyuan/web/300.html</link>
       <guid>https://www.yszzq.com/ziyuan/web/300.html</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><a href="https://www.yszzq.com/ziyuan/web/300.html" target="_blank"><img src="https://www.yszzq.com/d/file/ziyuan/web/15825be595b050c75ce80508c2b42c7a.jpg" alt="山海官方资源站" style="max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;"></a><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/web/300.html" target="_blank">山海官方资源站</a></b></p><p style="margin:0 0 6px;color:#555;">网站标题：影视资源聚合平台网站介绍：该网站是一个影视资源聚合平台，核心展示 “影片列表” 内容，涵盖多种影视类型，包括影片列表、纪录片专区、电影专区、电视剧专区、动漫专区、综艺专区、少儿专区。山海官方资源全网首选...</p><div style="clear:both;"></div></div>]]></description>
-    </item>
-    <item>
-      <title>虎牙资源采集网</title>
-      <link>https://www.yszzq.com/ziyuan/web/299.html</link>
-      <guid>https://www.yszzq.com/ziyuan/web/299.html</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><a href="https://www.yszzq.com/ziyuan/web/299.html" target="_blank"><img src="https://www.yszzq.com/d/file/ziyuan/web/c018aac1c9f6139a1cd1f74660690a70.jpg" alt="虎牙资源采集网" style="max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;"></a><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/web/299.html" target="_blank">虎牙资源采集网</a></b></p><p style="margin:0 0 6px;color:#555;">网站标题：虎牙资源网站介绍：全网首选: 高清画质、热播影片、高峰不卡、国内CDN、秒拖秒播，资源永久免费！欢迎采集。采集内容：电视剧、电影、动漫、综艺、短剧、伦理片、体育赛事注册商：GoDaddy.com,LLC注册商服务器：whois.go...</p><div style="clear:both;"></div></div>]]></description>
     </item>
   </channel>
 </rss>
