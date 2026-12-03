@@ -5,8 +5,14 @@
     <link>https://www.yszzq.com/ziyuan/api/20_0_0_0_newstime_0.html</link>
     <description>影视站长圈（yszzq.com）影视资源采集接口列表，按「最新采集」排序的 RSS 订阅源（本地生成，已自动过滤「失效」接口）。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 14:30:45 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 18:54:30 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>OKZhibo直播API接口</title>
+      <link>https://www.yszzq.com/ziyuan/api/256.html</link>
+      <guid>https://www.yszzq.com/ziyuan/api/256.html</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/api/256.html" target="_blank">OKZhibo直播API接口</a></b><span style="color:#888;font-size:12px;"> </span></p><p style="margin:0 0 6px;color:#555;">支持 CMS：API</p><p style="margin:0;color:#888;">分类：体育 / 直播</p></div>]]></description>
+    </item>
     <item>
       <title>吉吉资源采集接口</title>
       <link>https://www.yszzq.com/ziyuan/api/255.html</link>
