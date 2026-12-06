@@ -5,8 +5,22 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 02:58:04 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 02:30:05 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>FongMi/Release 5.9.2</title>
+      <link>https://github.com/FongMi/Release/releases/tag/5.9.2</link>
+      <guid>https://github.com/FongMi/Release/releases/tag/5.9.2</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 05 Dec 2026 22:25:17 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.2 * 更新模組圖示。 * 新增自訂字幕與翻譯服務。 * 改善播放控制及片源請求處理。 * 支援播放中翻譯 DVB 與 PGS 圖形字幕。使用 MPV 播放時需 MPV 1.1.5。 # 手機版 5.9.2 * 更新模組圖示。 * 新增自訂字幕與翻譯服務。 * 改善播放控制及片源請求處理。 * 支援播放中翻譯 DVB 與 PGS 圖形字幕。使用 MPV 播放時需 MPV 1.1.5。</div></div>]]></description>
+      <pubDate>Sat, 05 Dec 2026 22:25:17 +0800</pubDate>
+    </item>
+    <item>
+      <title>guoyue2010/lxmusic- V261205</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 05 Dec 2026 14:57:40 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期音源更新如下： 1、删除老旧音源 （1）统一音乐源（2）西瓜聚合源（3）聚合API接口 (CF) v3（4）稳定版音源 v1.0.3（5）收集の聚合接口（6）全豆要-聚合音源-V4.1（酷狗挂了） 2、修正：杰翔聚合音源V2.3.0恢复qq音乐的支持，由一般调整到优质 3、修正：Huibq v1.2.0电脑端仅支持320K高品质音乐下载，手机端支持flac无损下载 4、新增：椰子音源 春·清明 超级优质的音源</div></div>]]></description>
+      <pubDate>Sat, 05 Dec 2026 14:57:40 +0800</pubDate>
+    </item>
     <item>
       <title>FongMi/Release 5.9.1</title>
       <link>https://github.com/FongMi/Release/releases/tag/5.9.1</link>
@@ -146,13 +160,6 @@
       <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.13</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 21 Nov 2026 01:34:23 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.13] - 2026-11-20 ### 🚀 Features - *(router-db)* Support Mihomo MMDB records - *(router-db)* Configure geosite cache size - *(router-db)* Support custom domain and IP rule lists - *(router-db)* Configure custom database cache size - *(api)* Manage custom router database rules - *(api)* List all rules in a custom database ### 🐛 Bug Fixes - *(log)* Tun acception event ### 📚 Documentation - Update custom rules ### 🚜 Refactor - Move global allocator to CLI - *(config)* Use default helpers for sniffer settings - *(geosite)* Use typed database rule keys - *(geosite)* Retain regex sources in s</div></div>]]></description>
       <pubDate>Sat, 21 Nov 2026 01:34:23 +0800</pubDate>
-    </item>
-    <item>
-      <title>FongMi/Release 5.8.9</title>
-      <link>https://github.com/FongMi/Release/releases/tag/5.8.9</link>
-      <guid>https://github.com/FongMi/Release/releases/tag/5.8.9</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 18 Nov 2026 15:08:26 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.8.9 * 整理播放輸出設定。 * 修正下一集預載交接。 * 支援播放中調整畫面補幀。 * 改善 Exo 視訊解碼回退。 * 新增 MPV 播放中的 GPU 輸出切換。 * 請至「設定 → 模組」更新 QuickJS 與 MPV。 * 改善 Dolby Vision、音訊直通與切換播放的處理。 # 手機版 5.8.9 * 整理播放輸出設定。 * 修正下一集預載交接。 * 支援播放中調整畫面補幀。 * 改善 Exo 視訊解碼回退。 * 新增 MPV 播放中的 GPU 輸出切換。 * 請至「設定 → 模組」更新 QuickJS 與 MPV。 * 改善 Dolby Vision、音訊直通與切換播放的處理。</div></div>]]></description>
-      <pubDate>Wed, 18 Nov 2026 15:08:26 +0800</pubDate>
     </item>
     <item>
       <title>hiddify/Hiddify-Manager v14.5.0b2</title>
@@ -300,13 +307,6 @@
       <guid>https://github.com/hiddify/Hiddify-Manager/releases/tag/v14.2.0</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 06 Nov 2026 16:10:56 +0800 · 作者：github-actions[bot] · 附件：3</p><div style="margin:0;color:#555;">（该版本未填写发布说明）</div></div>]]></description>
       <pubDate>Fri, 06 Nov 2026 16:10:56 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261106</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261106</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261106</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 06 Nov 2026 10:43:16 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本次更新如下： 1、Hei Music音源更新到2.3.0 fix 优质音源 2、stellarwave音源更新到v4.0.1，已经解决酷狗链接慢的异常</div></div>]]></description>
-      <pubDate>Fri, 06 Nov 2026 10:43:16 +0800</pubDate>
     </item>
     <item>
       <title>hiddify/Hiddify-Manager v14.1.0b6</title>
@@ -522,7 +522,7 @@
       <title>FongMi/Release module · Modules</title>
       <link>https://github.com/FongMi/Release/releases/tag/module</link>
       <guid>https://github.com/FongMi/Release/releases/tag/module</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：17</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.4** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.1** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.1** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.1** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.3** | 執行 Python 片源。 | | **Node.js 1.0.7** | 執行 Node.js 片源。 | | **QuickJS 1.1.3** | 執行 QuickJS 片源。 | | **Thunder 1.0.5** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | ### 本次更新 - **Thunder 1.0.5** 支援串流播放 ISO 映像檔。</div></div>]]></description>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：17</p><div style="margin:0;color:#555;">### 本次更新 - 八個模組全面換上新圖示。 - QuickJS 1.1.4 更新引擎。 - MPV 1.1.5 支援讀取播放中的圖形字幕。 ### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.5** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.2** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.4** | 執行 Python 片源。 | | **Node.js 1.0.8** | 執行 Node.js 片源。 | | **QuickJS 1.1.4** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 |</div></div>]]></description>
       <pubDate>Thu, 08 Oct 2026 15:07:40 +0800</pubDate>
     </item>
     <item>
