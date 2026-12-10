@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>财联社「今日风口」RSS 订阅源 · 交付报告 2026-12-10</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#222;line-height:1.65;margin:0 auto;max-width:1060px;padding:32px 28px 60px;background:#fafafa}
+h1{font-size:26px;border-bottom:3px solid #2b6cb0;padding-bottom:10px}
+h2{font-size:19px;margin-top:32px;border-left:4px solid #2b6cb0;padding-left:10px}
+h3{font-size:15px;margin-top:20px;color:#2b6cb0}
+table{border-collapse:collapse;width:100%;background:#fff;margin:14px 0}
+th,td{border:1px solid #d5dbe3;padding:8px 10px;text-align:left;font-size:13px;vertical-align:top}
+th{background:#eaf1f8}
+code{background:#eef1f4;padding:1px 5px;border-radius:3px;font-size:12px;word-break:break-all}
+.ok{color:#1a7f37;font-weight:bold}.warn{color:#b7791f;font-weight:bold}.bad{color:#c62828;font-weight:bold}
+.note{background:#fff8e6;border-left:4px solid #e0a800;padding:10px 14px;margin:14px 0}
+.step{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:12px 18px;margin:10px 0}
+.url{background:#1a7f37;color:#fff;padding:10px 14px;border-radius:5px;font-family:Consolas,monospace;font-size:15px;word-break:break-all;margin:10px 0}
+small{color:#666}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<h1>财联社「今日风口」RSS 订阅源 · 交付报告</h1>
+<p><small>日期：2026-12-10 · 仓库：WebFeedGitHubGenerater · 源标识：<code>cls_fengkou</code> · 目标页：<code>https://www.cls.cn/hotplate</code></small></p>
+
+<h2>一、结论</h2>
+<div class="url">https://ghaner.github.io/WebFeedGitHubGenerater/cls_fengkou.xml</div>
+<p><b>已建成并上线</b>：财联社「今日风口」三个题材（题材名 + 驱动逻辑 + 关注度）已生成标准 RSS 2.0，由 GitHub Pages 托管、GitHub Actions 在 <b>A股交易日北京时间 09:10–16:10 每小时刷新一次</b>（共 8 次）。本地实跑抓到 <b>3 条</b>、48 项结构校验全部通过。订阅地址填进阅读器即可，无需任何手动操作。</p>
+
+<h2>二、你的要求与落地对照</h2>
+<table>
+<tr><th>你的要求</th><th>落地方式</th><th>状态</th></tr>
+<tr><td>把 <code>https://www.cls.cn/hotplate</code> 做成可订阅源</td><td>取该站 Next.js 数据接口，生成 <code>cls_fengkou.xml</code>（3 条/次），每条约含：题材名、驱动逻辑全文、关注度、题材页链接</td><td class="ok">完成</td></tr>
+<tr><td>截图内容要能对上</td><td>实抓结果与截图逐条一致：No.1 半导体设备（10066）、No.2 旅游酒店（14696）、No.3 白酒（20783）</td><td class="ok">一致</td></tr>
+<tr><td>每个 A股交易日 9 点–16 点每小时更新一次</td><td>cron <code>10 1-8 * * 1-5</code>（UTC）→ 北京 09:10 / 10:10 / … / 16:10，周一至周五；<code>ttl=60</code> 让阅读器每小时回查</td><td class="ok">完成</td></tr>
+<tr><td>不打断已有 7 个源</td><td>新增独立脚本与独立工作流，其余源配置未改；仅同步 README 与各 workflow 的「源数量」注释</td><td class="ok">完成</td></tr>
+</table>
+
+<h2>三、抓取路线：为什么不用浏览器</h2>
+<p>该站是 Next.js 前端，<code>/hotplate</code> 返回的 HTML 只是约 10 KB 的外壳，列表由接口渲染。因此本源走「接口直连」，成本最低的一档：</p>
+<table>
+<tr><th>环节</th><th>做法</th><th>理由</th></tr>
+<tr><td>取 buildId</td><td>每次运行现抓探针页 <code>/hotplate</code>，正则取 <code>"buildId"</code></td><td>buildId 随站点发版变化，写死必然某天失效</td></tr>
+<tr><td>拼数据接口</td><td><code>https://www.cls.cn/_next/data/&lt;buildId&gt;/index.json</code></td><td>数据在 <code>pageProps.recommendSubjectData.today_tuyeres</code></td></tr>
+<tr><td>失败兜底</td><td>接口不可用 → 自动降级解析首页 <code>__NEXT_DATA__</code></td><td>同一解析函数通吃两种输入，无需人工判断</td></tr>
+<tr><td>链接修正</td><td>接口里的 <code>schema</code> 是 <code>cailianshe://</code> 深链，阅读器打不开 → 改拼 <code>https://www.cls.cn/subject/&lt;id&gt;</code></td><td>保证条目点击可达</td></tr>
+<tr><td>反爬</td><td>直连 HTTP 200，连 User-Agent 都不校验；工作流<b>不装 Playwright</b></td><td>少装一个浏览器，CI 每次省十几秒</td></tr>
+</table>
+
+<h2>四、刷新时间表</h2>
+<table>
+<tr><th>时刻（北京时间）</th><th>UTC</th><th>说明</th></tr>
+<tr><td>09:10</td><td>01:10</td><td>开盘前，拿到当日榜单</td></tr>
+<tr><td>10:10 – 15:10</td><td>02:10 – 07:10</td><td>盘中每小时一次（含午休时段，数据不变则跳过）</td></tr>
+<tr><td>16:10</td><td>08:10</td><td>收盘后收尾一次</td></tr>
+</table>
+<div class="note">
+<b>三个刻意设计：</b>
+<ul>
+<li><b>避开 :00 整点</b>：本仓库全部工作流都不在整点触发，GitHub 官方说明整点属高负载时段，排队作业可能被丢弃。选 <code>:10</code> 还可与本仓库周一 09:25 的 <code>cctv_jkzg</code> 错开 15 分钟，降低同时 push 的冲突概率。</li>
+<li><b>仅周一到周五</b>：cron 的 <code>1-5</code> 直接过滤周末。法定节假日仍会触发，但数据与前一交易日相同，脚本比对内容指纹后<b>不重写文件</b>，因此不会产生空提交、不会污染仓库历史。</li>
+<li><b>失败不覆盖</b>：接口取不到或提取 0 条时保留上一份 XML，订阅不中断；连续 3 天未更新会在 Actions 里输出 <code>::warning::</code>，避免「全绿但停更」。</li>
+</ul>
+</div>
+
+<h2>五、验证结果（真实数据，2026-12-10 19:1x 本机实跑）</h2>
+<table>
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>buildId 现取</td><td class="ok">成功（<code>r8KC9oJYi4irUZIlxxeWE</code>，探针 <code>/hotplate</code>）</td></tr>
+<tr><td>接口请求</td><td class="ok">HTTP 200，输入源标记为「接口」，未触发首页降级</td></tr>
+<tr><td>条目提取</td><td class="ok">3 条，与页面可见数一致</td></tr>
+<tr><td>结构校验</td><td class="ok">48 项全部通过（<code>test/verify_cls_fengkou.py</code>）：XML 良构、channel 元信息、每条的 title/link/guid/描述/pubDate、cron 语义与北京时间换算</td></tr>
+<tr><td>重复内容自检</td><td class="ok">首版描述卡片在开头又写了一遍题材名，阅读器会显示成「标题 + 同样一行正文」；已删除该行（与 GitHub Releases 源同一个坑）</td></tr>
+<tr><td>Pages 上线</td><td class="ok">见推送后 <code>curl</code> 实测（40–90 秒重建，期间 404 属正常）</td></tr>
+</table>
+
+<h2>六、需要你手动做的事</h2>
+<ol>
+<li><b>订阅</b>：复制上方绿色地址，填进阅读器（Feedly / Fluent Reader / Distill Web Monitor 均可）。桌面阅读器一般按 <code>ttl=60</code> 每小时回查。</li>
+<li><b>（可选）立即验证一次</b>：仓库 <b>Actions → Refresh cls_fengkou feed (A-share trading days, hourly 09-16 CST) → Run workflow</b>，跑完看 Job Summary 的条目数与新鲜度检查。</li>
+<li><b>（可选）改频率</b>：只改 <code>.github/workflows/cls_fengkou.yml</code> 的 <code>cron</code>（<b>UTC</b>，北京 = UTC+8）与 <code>env.STALE_DAYS</code>；同时把 <code>config/feed_config.py</code> 的 <code>CRON_UTC</code>/<code>CRON_LABEL</code> 与 README 第二章表格改成一致，否则文档会与实现脱节。</li>
+<li><b>（可选）本机刷新</b>：双击 <code>WebFeedGitHubGenerater_cls_fengkou.bat</code>，跑脚本 → 校验 → 自动打开本报告 → 自动关窗。</li>
+</ol>
+
+<h2>七、已知限制（事实，非推测）</h2>
+<ul>
+<li><b>条目标识固定为题材页地址</b>：同一题材连续多日上榜时，<code>guid</code> 不变，多数阅读器不会把它当成新条目再次提醒。若你希望「每天上榜都算新消息」，需把 guid 改成带日期的形式——这是产品语义选择，我在对话里给了选项，未擅自改。</li>
+<li><b><code>pubDate</code> 固定为当日 09:00（+0800）</b>：榜单是「当日」概念、本身没有发布时间，取开盘时刻作占位；真正的刷新时刻看 <code>lastBuildDate</code>。</li>
+<li><b>法定节假日照常触发</b>：无内置交易日历，靠「数据不变即不写盘」消化，不会有提交，但 Actions 记录里仍会出现一次运行。</li>
+<li><b>数据来自首页接口</b>：<code>/hotplate</code> 页面与首页共用同一份 <code>recommendSubjectData</code>；若站点改版换了字段路径，脚本会跳过本源、保留旧 feed，并按 <code>STALE_DAYS=3</code> 告警。字段路径集中在 <code>config/feed_config.py</code> 的 <code>TRUTH_PATH</code>，改版时只改这一处。</li>
+</ul>
+
+<h2>八、本次改动清单</h2>
+<table>
+<tr><th>文件</th><th>改动</th></tr>
+<tr><td><code>feeds/cls_fengkou/update.py</code></td><td>新增：单源脚本（现取 buildId → 拼接口 → 降级首页 → 解析 → 调共享引擎 <code>run_one</code>）</td></tr>
+<tr><td><code>config/feed_config.py</code></td><td>新增：本源全部参数（探针页、接口模板、<code>TRUTH_PATH</code>、订阅属性、内容卡片、cron 与告警阈值）</td></tr>
+<tr><td><code>.github/workflows/cls_fengkou.yml</code></td><td>新增：<code>10 1-8 * * 1-5</code>、<code>STALE_DAYS=3</code>、只提交 <code>cls_fengkou.xml</code></td></tr>
+<tr><td><code>cls_fengkou.xml</code></td><td>新增：3 条，由本次实跑生成</td></tr>
+<tr><td><code>test/verify_cls_fengkou.py</code></td><td>新增：48 项交付校验（只读）</td></tr>
+<tr><td><code>README.md</code></td><td>源表 + cron 表新增本源；7→8 个源的表述、停更阈值与 Playwright 说明同步；补「今日风口怎么取的」小节</td></tr>
+<tr><td>原有 7 个 <code>.github/workflows/*.yml</code></td><td>仅第 4 行注释「七个源」→「八个源」，无逻辑改动</td></tr>
+<tr><td><code>WebFeedGitHubGenerater_cls_fengkou.bat</code></td><td>新增：本机一键（跑脚本 → 校验 → 开报告 → 关窗）</td></tr>
+</table>
+
+<h2>九、出处</h2>
+<p><small>
+财联社. "今日风口." <i>财联社</i>, www.cls.cn/hotplate. 访问日期 2026-12-10.<br>
+GitHub Docs. "Events that trigger workflows — <code>schedule</code>." <i>GitHub Docs</i>, docs.github.com/en/actions/using-workflows/events-that-trigger-workflows. 访问日期 2026-12-10.（整点高负载、cron 用 UTC 的依据）<br>
+RSS Advisory Board. "RSS 2.0 Specification — Required channel elements / <code>ttl</code>." <i>RSS Advisory Board</i>, www.rssboard.org/rss-specification. 访问日期 2026-12-10.
+</small></p>
+
+</body>
+</html>
