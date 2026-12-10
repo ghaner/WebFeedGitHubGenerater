@@ -30,7 +30,10 @@ REPOS = [
     ("simonlin1212", "vibe-astock"),
     ("hiddify", "Hiddify-Manager"),
     ("xifangczy", "cat-catch"),    
-    ("nilaoda", "N_m3u8DL-RE"),    
+    ("nilaoda", "N_m3u8DL-RE"),   
+    ("mediago-dev", "mediago"),       
+    ("KaringX", "clashmi"),
+    ("xiazheteng8", "GitHubDesktop-ZH"),
 ]
 
 CONFIG = {
