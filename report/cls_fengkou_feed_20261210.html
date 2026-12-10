@@ -66,7 +66,7 @@ li{margin:4px 0}
 </ul>
 </div>
 
-<h2>五、验证结果（真实数据，2026-12-10 19:1x 本机实跑）</h2>
+<h2>五、验证结果（真实数据，2026-12-10 19:14 本机实跑）</h2>
 <table>
 <tr><th>项目</th><th>结果</th></tr>
 <tr><td>buildId 现取</td><td class="ok">成功（<code>r8KC9oJYi4irUZIlxxeWE</code>，探针 <code>/hotplate</code>）</td></tr>
@@ -74,7 +74,7 @@ li{margin:4px 0}
 <tr><td>条目提取</td><td class="ok">3 条，与页面可见数一致</td></tr>
 <tr><td>结构校验</td><td class="ok">48 项全部通过（<code>test/verify_cls_fengkou.py</code>）：XML 良构、channel 元信息、每条的 title/link/guid/描述/pubDate、cron 语义与北京时间换算</td></tr>
 <tr><td>重复内容自检</td><td class="ok">首版描述卡片在开头又写了一遍题材名，阅读器会显示成「标题 + 同样一行正文」；已删除该行（与 GitHub Releases 源同一个坑）</td></tr>
-<tr><td>Pages 上线</td><td class="ok">见推送后 <code>curl</code> 实测（40–90 秒重建，期间 404 属正常）</td></tr>
+<tr><td>Pages 上线</td><td class="ok">线上实测 HTTP 200（推送后约 70 秒重建完成），解析得 3 条，标题 / ttl / 链接与本地一致</td></tr>
 </table>
 
 <h2>六、需要你手动做的事</h2>
