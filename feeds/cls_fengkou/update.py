@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -139,6 +140,26 @@ def pick_source(build_id):
     return None, ""
 
 
+def pick_lead_stock(row):
+    """取领涨股（接口 stocks[0]）：返回 (名称, StockID)；无领涨股时返回 ("—", "")"""
+    stocks = row.get("stocks")
+    if not isinstance(stocks, list) or not stocks:
+        return "—", ""
+    head = stocks[0] if isinstance(stocks[0], dict) else {}
+    name = str(head.get("name") or "").strip()
+    code = str(head.get("StockID") or "").strip()
+    return (name, code) if name else ("—", "")
+
+
+def doubao_href(text):
+    """把分析指令拼成豆包 url-action 链接：结构字符照用户模板，只对 text 值做 percent 编码
+
+    必须编码：驱动文本常含 %（如「同比增长23.2%」）与 & ，不编码会截断 query、
+    把 %2 之类当成转义序列。结构部分的 %22 引号编码保持原样、不再二次编码。
+    """
+    return CFG.DOUBAO_URL_PREFIX + urllib.parse.quote(text, safe="") + CFG.DOUBAO_URL_SUFFIX
+
+
 def parse_tuyeres(text, cfg):
     """专解 ...recommendSubjectData.today_tuyeres；同一份逻辑兼容接口 JSON 与首页 HTML"""
     rows = read_rows(text)
@@ -150,21 +171,23 @@ def parse_tuyeres(text, cfg):
     items = []
     for row in rows:
         sid = str(row.get("subject_id") or "")
-        name = str(row.get("subject_name") or "").strip()
-        if not sid or not name:
+        subject = str(row.get("subject_name") or "").strip()
+        if not sid or not subject:
             continue
         driver = str(row.get("driver") or "").strip() or "（本期未提供驱动说明）"
-        attn = row.get("attention_num")
-        attn = str(attn) if attn not in (None, "") else "—"
-        items.append({
-            "title": CFG.ITEM_TITLE_TMPL.format(name=name),
+        stock_name, stock_code = pick_lead_stock(row)
+        item = {
+            "title": CFG.ITEM_TITLE_TMPL.format(name=subject),
             "link": CFG.ITEM_LINK_TMPL.format(sid=sid),
-            "name": name,
             "driver": driver,
-            "attn": attn,
-            "sid": sid,
+            "stock_name": stock_name,
+            "href_stock": CFG.STOCK_URL_TPL % stock_code,
             "pubDate": pub,
-        })
+        }
+        for key, prompt in CFG.DOUBAO_PROMPTS:
+            item["href_" + key] = doubao_href(prompt.format(driver=driver,
+                                                            name=stock_name))
+        items.append(item)
     return items
 
 

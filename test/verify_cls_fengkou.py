@@ -13,12 +13,15 @@
 
 # ============ 参数配置区 ============
 
+import html
+import json
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_NAME = "cls_fengkou"
@@ -34,6 +37,15 @@ EXPECT_TIMES_BJ = ["09:10", "10:10", "11:10", "12:10",
                    "13:10", "14:10", "15:10", "16:10"]
 LINK_RGX = re.compile(r"^https://www\.cls\.cn/subject/\d+$")
 TZ8 = timezone(timedelta(hours=8))
+
+# 卡片结构：8 个豆包分析入口 + 1 个投资分析，共 9 条 url-action
+CARD_ENTRIES = ["概况", "5W1H", "时间轴", "信源", "相关方声音", "评论", "影响", "推演"]
+DOUBAO_HREF_RGX = re.compile(
+    r'href="(https://www\.doubao\.com/chat/url-action\?action=[^"]+)"')
+DOUBAO_PREFIX = ('{%22pluginId%22:%22Send_Message%22,'
+                 '%22payload%22:{%22text%22:%22')
+DOUBAO_SUFFIX = "%22}}"
+STOCK_RGX = re.compile(r'href="https://www\.cls\.cn/stock\?code=([a-z]{2}\d{6})"')
 
 results = []
 
@@ -83,12 +95,13 @@ def check_items(ch):
         check("[%s] title 有【今日风口】前缀" % tag[:14], t.startswith("【今日风口】"), t)
         check("[%s] link 形如 /subject/<id>" % tag[:14], bool(LINK_RGX.match(l)), l)
         check("[%s] guid 与 link 一致" % tag[:14], g == l, g)
-        check("[%s] 描述含驱动逻辑" % tag[:14], "驱动" in d, d[:40])
-        check("[%s] 描述含关注度" % tag[:14], "关注度" in d, d[:40])
+        check("[%s] 描述以「驱动事件：」开头" % tag[:14],
+              "<div>驱动事件：" in d, d[:40])
         # 阅读器把 <title> 渲染成标题，描述里若再出现同名锚点会显示成重复两行
         bare = t.replace("【今日风口】", "")
         check("[%s] 描述未自我重复标题" % tag[:14],
               (">%s<" % bare) not in d and (">%s<" % t) not in d, bare)
+        check_card(d, tag[:14])
         try:
             dt = parsedate_to_datetime(p)
             check("[%s] pubDate 为 +0800 且当日 09:00" % tag[:14],
@@ -98,6 +111,39 @@ def check_items(ch):
             check("[%s] pubDate 可解析" % tag[:14], False, str(e))
         names.append(bare)
     check("三个题材名互不相同", len(set(names)) == len(names), names)
+
+
+def decode_doubao_text(href):
+    """解出 href 里送进豆包的指令文本；结构前缀/后缀不符时返回 None"""
+    raw = href.split("?action=", 1)[1]
+    if not (raw.startswith(DOUBAO_PREFIX) and raw.endswith(DOUBAO_SUFFIX)):
+        return None
+    return unquote(raw[len(DOUBAO_PREFIX):-len(DOUBAO_SUFFIX)])
+
+
+def check_card(d, tag):
+    """核对内容卡片结构：驱动事件 → 8 个豆包入口 → 领涨股 + 投资分析"""
+    div_open, div_close = d.count("<div"), d.count("</div>")
+    check("[%s] div 标签平衡" % tag, div_open == div_close,
+          "%d 开 / %d 闭" % (div_open, div_close))
+    check("[%s] 无 {{ 转义残留" % tag, "{{" not in d)
+    for entry in CARD_ENTRIES:
+        check("[%s] 入口 %s" % (tag, entry), (">%s</a>" % entry) in d)
+    check("[%s] 入口 投资分析" % tag, ">投资分析</a>" in d)
+    check("[%s] 有领涨股行" % tag, "领涨股：" in d)
+    check("[%s] 股票链接形如 /stock?code=<市场+代码>" % tag,
+          bool(STOCK_RGX.search(d)))
+
+    hrefs = DOUBAO_HREF_RGX.findall(d)
+    check("[%s] 豆包链接共 9 条（8 分析 + 投资分析）" % tag, len(hrefs) == 9, len(hrefs))
+    m = re.search(r"<div>驱动事件：(.*?)</div>", d, re.S)
+    driver = html.unescape(m.group(1)) if m else ""
+    # 第一个入口是「概况」，其指令就是驱动原文 —— 借它验证 percent 编码可无损还原
+    text = decode_doubao_text(hrefs[0]) if hrefs else None
+    check("[%s] action JSON 结构可解析" % tag, text is not None,
+          "href 前缀/后缀与模板不符")
+    check("[%s] 概况指令 == 驱动事件原文（编码无损）" % tag,
+          text is not None and text == driver, (text or "")[:40])
 
 
 def check_cron(wf, cfg):

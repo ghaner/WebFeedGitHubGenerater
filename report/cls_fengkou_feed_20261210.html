@@ -33,7 +33,7 @@ li{margin:4px 0}
 <h2>二、你的要求与落地对照</h2>
 <table>
 <tr><th>你的要求</th><th>落地方式</th><th>状态</th></tr>
-<tr><td>把 <code>https://www.cls.cn/hotplate</code> 做成可订阅源</td><td>取该站 Next.js 数据接口，生成 <code>cls_fengkou.xml</code>（3 条/次），每条约含：题材名、驱动逻辑全文、关注度、题材页链接</td><td class="ok">完成</td></tr>
+<tr><td>把 <code>https://www.cls.cn/hotplate</code> 做成可订阅源</td><td>取该站 Next.js 数据接口，生成 <code>cls_fengkou.xml</code>（3 条/次），每条：驱动事件全文 + 8 个豆包分析入口 + 领涨股与个股投资分析入口</td><td class="ok">完成</td></tr>
 <tr><td>截图内容要能对上</td><td>实抓结果与截图逐条一致：No.1 半导体设备（10066）、No.2 旅游酒店（14696）、No.3 白酒（20783）</td><td class="ok">一致</td></tr>
 <tr><td>每个 A股交易日 9 点–16 点每小时更新一次</td><td>cron <code>10 1-8 * * 1-5</code>（UTC）→ 北京 09:10 / 10:10 / … / 16:10，周一至周五；<code>ttl=60</code> 让阅读器每小时回查</td><td class="ok">完成</td></tr>
 <tr><td>不打断已有 7 个源</td><td>新增独立脚本与独立工作流，其余源配置未改；仅同步 README 与各 workflow 的「源数量」注释</td><td class="ok">完成</td></tr>
@@ -49,6 +49,20 @@ li{margin:4px 0}
 <tr><td>链接修正</td><td>接口里的 <code>schema</code> 是 <code>cailianshe://</code> 深链，阅读器打不开 → 改拼 <code>https://www.cls.cn/subject/&lt;id&gt;</code></td><td>保证条目点击可达</td></tr>
 <tr><td>反爬</td><td>直连 HTTP 200，连 User-Agent 都不校验；工作流<b>不装 Playwright</b></td><td>少装一个浏览器，CI 每次省十几秒</td></tr>
 </table>
+
+<h3>内容卡片：按你 2026-12-10 给的模板落地</h3>
+<p>卡片结构照你的模板原样：<code>驱动事件：…</code> → 一行 8 个豆包分析入口 → <code>领涨股：…</code> + <code>投资分析</code>。占位符对应到接口字段：</p>
+<table>
+<tr><th>你的占位符</th><th>接口字段</th><th>实测值（第一条）</th></tr>
+<tr><td><code>{%5}</code> 驱动事件</td><td><code>driver</code></td><td>SEMI预计2026年全球半导体制造设备销售额达1659亿美元…</td></tr>
+<tr><td><code>{%3}</code> 领涨股</td><td><code>stocks[0].name</code></td><td>北方华创</td></tr>
+<tr><td><code>{%4}</code> 股票代码</td><td><code>stocks[0].StockID</code></td><td>sz002371 → 拼接为 <code>cls.cn/stock?code=sz002371</code></td></tr>
+</table>
+<p>三个题材的领涨股与截图一致：半导体设备 = 北方华创（sz002371）、旅游酒店 = 西安饮食（sz000721）、白酒 = 酒鬼酒（sz000799）。</p>
+<div class="note">
+<b>这里有一个必须做的编码处理</b>：驱动文本要作为 <code>payload.text</code> 送进豆包链接，而它常含 <code>%</code>（本期第一条就是「同比增长23.2%」）。不编码的话浏览器会把 <code>%3</code> 之类当成转义序列、把后面的内容吞掉；含 <code>&amp;</code> 时还会截断 query。所以生成的链接对 text 值做了 percent 编码（<code>23.2%</code> → <code>23.2%25</code>），action 的 JSON 结构字符则完全照你的模板保留 <code>%22</code> 形式、不做二次编码。校验脚本会把「概况」入口解回原文，比对是否与驱动事件逐字一致。
+</div>
+<p>另一个实现细节：豆包 href 不写进模板串。模板里若出现 action JSON 的字面 <code>{}</code>，就得全部写成 <code>{{}}</code>（这是本仓库此前记过的坑）；改成由脚本先生成好 href 再作为字段传入，模板里只剩 <code>{href_overview}</code> 这类占位符，彻底不需要转义。</p>
 
 <h2>四、刷新时间表</h2>
 <table>
@@ -72,8 +86,8 @@ li{margin:4px 0}
 <tr><td>buildId 现取</td><td class="ok">成功（<code>r8KC9oJYi4irUZIlxxeWE</code>，探针 <code>/hotplate</code>）</td></tr>
 <tr><td>接口请求</td><td class="ok">HTTP 200，输入源标记为「接口」，未触发首页降级</td></tr>
 <tr><td>条目提取</td><td class="ok">3 条，与页面可见数一致</td></tr>
-<tr><td>结构校验</td><td class="ok">48 项全部通过（<code>test/verify_cls_fengkou.py</code>）：XML 良构、channel 元信息、每条的 title/link/guid/描述/pubDate、cron 语义与北京时间换算</td></tr>
-<tr><td>重复内容自检</td><td class="ok">首版描述卡片在开头又写了一遍题材名，阅读器会显示成「标题 + 同样一行正文」；已删除该行（与 GitHub Releases 源同一个坑）</td></tr>
+<tr><td>结构校验</td><td class="ok">93 项全部通过（<code>test/verify_cls_fengkou.py</code>）：XML 良构、channel 元信息、每条的 title/link/guid/pubDate、卡片结构（驱动事件行、8 个入口文字、9 条豆包链接、领涨股链接、div 平衡、无转义残留）、概况指令编码无损、cron 语义与北京时间换算</td></tr>
+<tr><td>重复内容自检</td><td class="ok">描述卡片不带题材名，不与 <code>&lt;title&gt;</code> 冲突（首版曾重复，已修）</td></tr>
 <tr><td>Pages 上线</td><td class="ok">线上实测 HTTP 200（推送后约 70 秒重建完成），解析得 3 条，标题 / ttl / 链接与本地一致</td></tr>
 </table>
 
@@ -96,11 +110,11 @@ li{margin:4px 0}
 <h2>八、本次改动清单</h2>
 <table>
 <tr><th>文件</th><th>改动</th></tr>
-<tr><td><code>feeds/cls_fengkou/update.py</code></td><td>新增：单源脚本（现取 buildId → 拼接口 → 降级首页 → 解析 → 调共享引擎 <code>run_one</code>）</td></tr>
-<tr><td><code>config/feed_config.py</code></td><td>新增：本源全部参数（探针页、接口模板、<code>TRUTH_PATH</code>、订阅属性、内容卡片、cron 与告警阈值）</td></tr>
+<tr><td><code>feeds/cls_fengkou/update.py</code></td><td>新增：单源脚本（现取 buildId → 拼接口 → 降级首页 → 解析 → 调共享引擎 <code>run_one</code>）；解析 <code>stocks[0]</code> 领涨股、按 <code>DOUBAO_PROMPTS</code> 生成 9 条豆包链接（text 做 percent 编码）</td></tr>
+<tr><td><code>config/feed_config.py</code></td><td>新增：本源全部参数（探针页、接口模板、<code>TRUTH_PATH</code>、订阅属性、9 个豆包入口的指令文案、卡片模板、cron 与告警阈值）</td></tr>
 <tr><td><code>.github/workflows/cls_fengkou.yml</code></td><td>新增：<code>10 1-8 * * 1-5</code>、<code>STALE_DAYS=3</code>、只提交 <code>cls_fengkou.xml</code></td></tr>
 <tr><td><code>cls_fengkou.xml</code></td><td>新增：3 条，由本次实跑生成</td></tr>
-<tr><td><code>test/verify_cls_fengkou.py</code></td><td>新增：48 项交付校验（只读）</td></tr>
+<tr><td><code>test/verify_cls_fengkou.py</code></td><td>新增：93 项交付校验（只读），含卡片结构与豆包链接编码校验</td></tr>
 <tr><td><code>README.md</code></td><td>源表 + cron 表新增本源；7→8 个源的表述、停更阈值与 Playwright 说明同步；补「今日风口怎么取的」小节</td></tr>
 <tr><td>原有 7 个 <code>.github/workflows/*.yml</code></td><td>仅第 4 行注释「七个源」→「八个源」，无逻辑改动</td></tr>
 <tr><td><code>WebFeedGitHubGenerater_cls_fengkou.bat</code></td><td>新增：本机一键（跑脚本 → 校验 → 开报告 → 关窗）</td></tr>
