@@ -5,8 +5,14 @@
     <link>https://www.yszzq.com/ziyuan/web/19_0_0_0_newstime_0.html</link>
     <description>影视站长圈（yszzq.com）影视资源采集官网列表，按「最新采集」排序的 RSS 订阅源（本地生成）。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 01:57:55 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 06:20:07 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>维密资源站</title>
+      <link>https://www.yszzq.com/ziyuan/web/324.html</link>
+      <guid>https://www.yszzq.com/ziyuan/web/324.html</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><a href="https://www.yszzq.com/ziyuan/web/324.html" target="_blank"><img src="https://www.yszzq.com/d/file/ziyuan/web/fcb7a3e406761ef88042f7392eedc500.jpg" alt="维密资源站" style="max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;"></a><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/web/324.html" target="_blank">维密资源站</a></b></p><p style="margin:0 0 6px;color:#555;">维密资源站提供影视资源采集接口，资源总数为69,439条，支持通过JSON和XML格式获取视频列表及详情。不同CMS程序可根据接口格式选择对应地址，播放内容使用M3U8格式，采集前需完成分类绑定和播放器配置。...</p><div style="clear:both;"></div></div>]]></description>
+    </item>
     <item>
       <title>好看资源</title>
       <link>https://www.yszzq.com/ziyuan/web/323.html</link>
@@ -144,12 +150,6 @@
       <link>https://www.yszzq.com/ziyuan/web/302.html</link>
       <guid>https://www.yszzq.com/ziyuan/web/302.html</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><a href="https://www.yszzq.com/ziyuan/web/302.html" target="_blank"><img src="https://www.yszzq.com/d/file/ziyuan/web/ece4ef79c69a0cbc8aa93fa3a61ac733.jpg" alt="黑料资源网" style="max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;"></a><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/web/302.html" target="_blank">黑料资源网</a></b></p><p style="margin:0 0 6px;color:#555;">黑料资源网，高清画质 回国优化CDN 秒拖秒播 高峰期不卡采集提示：在采集的时候如果出现xml出错，建议你更改一下采集插件里的采集时间间隔那一项，调整到10左右，就能基本解决问题了。图片地址说明：本站图片地址每日更换,请勿调...</p><div style="clear:both;"></div></div>]]></description>
-    </item>
-    <item>
-      <title>香蕉资源网</title>
-      <link>https://www.yszzq.com/ziyuan/web/301.html</link>
-      <guid>https://www.yszzq.com/ziyuan/web/301.html</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><a href="https://www.yszzq.com/ziyuan/web/301.html" target="_blank"><img src="https://www.yszzq.com/d/file/ziyuan/web/6b1bd223092e513cd53a34ece344f9c6.jpg" alt="香蕉资源网" style="max-width:120px;float:left;margin:0 12px 8px 0;border-radius:6px;"></a><p style="margin:0 0 6px;"><b><a href="https://www.yszzq.com/ziyuan/web/301.html" target="_blank">香蕉资源网</a></b></p><p style="margin:0 0 6px;color:#555;">网站标题：香蕉资源网注册商：Dominet (HK) Limited创建时间：2025-09-29过期时间：2026-09-29影视站长圈2025-10-22 21:19:16更新收录！截至香蕉资源网共有资源总数：31443条。...</p><div style="clear:both;"></div></div>]]></description>
     </item>
   </channel>
 </rss>
