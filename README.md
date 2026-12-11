@@ -52,9 +52,9 @@ WebFeedGitHubGenerater/
 | `cctv_bjjt` | `feeds/cctv_bjjt/update.py` | `.github/workflows/cctv_bjjt.yml` | `25 20 * * *` | 每天 04:25 | 3 |
 | `cctv_jkzg` | `feeds/cctv_jkzg/update.py` | `.github/workflows/cctv_jkzg.yml` | `25 1 * * 1` | **每周一 09:25** | 10 |
 | `github_releases` | `feeds/github_releases/update.py` | `.github/workflows/github_releases.yml` | `25 21 * * *` | 每天 05:25 | 3 |
-| `cls_fengkou` | `feeds/cls_fengkou/update.py` | `.github/workflows/cls_fengkou.yml` | `10 1-8 * * 1-5` | **A股交易日 09:10–16:10 每小时（8 次）** | 3 |
+| `cls_fengkou` | `feeds/cls_fengkou/update.py` | `.github/workflows/cls_fengkou.yml` | `10 9-16 * * 1-5`（`timezone: Asia/Shanghai`） | **A股交易日 09:10–16:10 每小时（8 次）** | 3 |
 
-> 触发时刻分散：6 个日更源分别落在 UTC 16/17/18/19/20/21 点的 25 分（北京 00:25 / 01:25 / 02:25 / 03:25 / 04:25 / 05:25，最后一个是 `github_releases`）；另有 1 个周更源 `cctv_jkzg` 落在 UTC 周一 01:25（北京周一 09:25）；`cls_fengkou` 因盘中需每小时刷新，独占 UTC 01–08 点的 **10 分**（北京 09:10–16:10 共 8 次，仅周一到周五）。除周一 UTC 01 点同时有 `cls_fengkou`（01:10）与 `cctv_jkzg`（01:25）两点外，其余每小时最多 1 个触发点，两两间隔至少 15 分钟，且都避开 :00 整点——GitHub Actions 整点前后排队最严重，官方建议把定时任务安排在该小时的其他时间。yszzq 三源分到三个不同小时、间隔 1 小时，比原先同小时内挤 5～10 分钟更不容易触发站点限速。
+> 触发时刻分散：6 个日更源分别落在 UTC 16/17/18/19/20/21 点的 25 分（北京 00:25 / 01:25 / 02:25 / 03:25 / 04:25 / 05:25，最后一个是 `github_releases`）；另有 1 个周更源 `cctv_jkzg` 落在 UTC 周一 01:25（北京周一 09:25）；`cls_fengkou` 因盘中需每小时刷新，独占北京 09–16 点的 **10 分**（共 8 次，仅周一到周五，用 `timezone: Asia/Shanghai` 直写北京时间）。除周一 UTC 01 点同时有 `cls_fengkou`（01:10）与 `cctv_jkzg`（01:25）两点外，其余每小时最多 1 个触发点，两两间隔至少 15 分钟，且都避开 :00 整点——GitHub Actions 整点前后排队最严重，官方建议把定时任务安排在该小时的其他时间。yszzq 三源分到三个不同小时、间隔 1 小时，比原先同小时内挤 5～10 分钟更不容易触发站点限速。
 
 > 表中只列仍在运行的 8 个源；`seedog` / `kkys14` / `xuangutong` / `baidu_internation_news` / `baidu_realtime` 的脚本、工作流与 XML 已于 2026-11-29 移除，不再恢复，相关原理见下文的历史存档段落。
 
@@ -87,7 +87,7 @@ cookie 失效时 `cookie_recovery` 会尝试自动刷新并重连，但这是尽
 
 ### 步骤 2：保持更新（★ GitHub Action 自动完成）
 无需任何手动操作：每个源自己的工作流按自己的 cron 跑 `feeds/<name>/update.py` → 抓取 → 只提交该源的 `*.xml`。
-- 6 个日更源分别在北京时间 00:25 / 01:25 / 02:25 / 03:25 / 04:25 / 05:25 执行（UTC 分钟换算北京时间不变）；周更源 `cctv_jkzg` 在**每周一北京时间 09:25**（UTC `25 1 * * 1`）执行；盘中源 `cls_fengkou` 在 **A股交易日北京时间 09:10–16:10 每小时一次**（UTC `10 1-8 * * 1-5`，共 8 次）。具体 cron 见第二章表格。
+- 6 个日更源分别在北京时间 00:25 / 01:25 / 02:25 / 03:25 / 04:25 / 05:25 执行（UTC 分钟换算北京时间不变）；周更源 `cctv_jkzg` 在**每周一北京时间 09:25**（UTC `25 1 * * 1`）执行；盘中源 `cls_fengkou` 在 **A股交易日北京时间 09:10–16:10 每小时一次**（cron `10 9-16 * * 1-5` 配 `timezone: Asia/Shanghai`，共 8 次）。具体 cron 见第二章表格。
 - 当前 8 个工作流均无需安装 Playwright（原 `seedog` 的 browser + Xvfb 与 `kkys14` 的 cookie 自愈已随源移除，原理见下文存档）。
 - 若某次被反爬拦截（命中挑战页或提取 0 条），脚本**不覆盖**该 feed，保留上一次成功结果，订阅不中断；超过本源 `STALE_DAYS` 会在该源 Actions 页告警。
 - 改周期只改对应 `.github/workflows/<name>.yml` 的 `cron`（标准 cron，**UTC**）；改本源停更阈值只改同文件的 `env.STALE_DAYS`。

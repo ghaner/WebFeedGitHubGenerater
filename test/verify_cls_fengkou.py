@@ -32,7 +32,8 @@ CFG_PATH = os.path.join(ROOT, "config", "feed_config.py")
 
 EXPECT_TITLE = "财联社 · 今日风口"
 EXPECT_TTL = "60"
-EXPECT_CRON = "10 1-8 * * 1-5"
+EXPECT_CRON = "10 9-16 * * 1-5"
+EXPECT_TZ = "Asia/Shanghai"
 EXPECT_TIMES_BJ = ["09:10", "10:10", "11:10", "12:10",
                    "13:10", "14:10", "15:10", "16:10"]
 LINK_RGX = re.compile(r"^https://www\.cls\.cn/subject/\d+$")
@@ -150,19 +151,23 @@ def check_cron(wf, cfg):
     m = re.search(r'cron:\s*"([^"]+)"', wf)
     cron = m.group(1) if m else ""
     check("工作流 cron 与预期一致", cron == EXPECT_CRON, cron)
+    check("工作流用 IANA 时区直写北京时间",
+          re.search(r'timezone:\s*%s' % EXPECT_TZ, wf) is not None, EXPECT_TZ)
     parts = cron.split()
     check("cron 为 5 段", len(parts) == 5, cron)
     minute, hours, dom, month, dow = parts
     check("分钟避开 :00 整点", minute not in ("0", "00"), minute)
     lo, hi = hours.split("-")
-    utc_hours = list(range(int(lo), int(hi) + 1))
-    bj = ["%02d:%02d" % ((h + 8) % 24, int(minute)) for h in utc_hours]
-    check("每天 8 次触发", len(utc_hours) == 8, len(utc_hours))
+    bj_hours = list(range(int(lo), int(hi) + 1))
+    bj = ["%02d:%02d" % (h, int(minute)) for h in bj_hours]
+    check("每天 8 次触发", len(bj_hours) == 8, len(bj_hours))
     check("北京时间 09:10-16:10 每小时", bj == EXPECT_TIMES_BJ, bj)
     check("仅周一到周五（A股交易日）", dow == "1-5", dow)
     check("dom/month 为通配符", dom == "*" and month == "*", "%s %s" % (dom, month))
-    check("配置 CRON_UTC 与工作流一致",
-          re.search(r'CRON_UTC\s*=\s*"%s"' % re.escape(EXPECT_CRON), cfg) is not None)
+    check("配置 CRON_EXPR 与工作流一致",
+          re.search(r'CRON_EXPR\s*=\s*"%s"' % re.escape(EXPECT_CRON), cfg) is not None)
+    check("配置 CRON_TZ 与工作流一致",
+          re.search(r'CRON_TZ\s*=\s*"%s"' % re.escape(EXPECT_TZ), cfg) is not None)
     check("STALE_DAYS=3（周五收盘到周一开盘约 2.7 天）",
           re.search(r'STALE_DAYS:\s*3\b', wf) is not None)
     check("工作流不装 Playwright（本源接口直连）",
