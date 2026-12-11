@@ -91,11 +91,24 @@ li{margin:4px 0}
 <tr><td>Pages 上线</td><td class="ok">线上实测 HTTP 200（推送后约 70 秒重建完成），解析得 3 条，标题 / ttl / 链接与本地一致</td></tr>
 </table>
 
+<h2>五之二、定时未触发故障排查（2026-12-11，追加）</h2>
+<table>
+<tr><th>环节</th><th>实测结果</th></tr>
+<tr><td>用户反馈</td><td>12-11 中午发现 <code>cls_fengkou.xml</code> 仍停在 12-10 19:26 的内容，未按「交易日每小时」更新</td></tr>
+<tr><td>脚本本身</td><td class="ok">本机实跑成功：现取 buildId → 接口 200 → 3 条；手动 <code>workflow_dispatch</code> 成功（run #1，04:48Z），线上 XML 恢复到 04:48:32Z</td></tr>
+<tr><td>GitHub 平台</td><td class="ok"><code>githubstatus.com</code> 显示 All Systems Operational；仓库非 fork、未归档、workflow state=<code>active</code>、文件在 main</td></tr>
+<tr><td>根因</td><td>该 workflow 自 12-10 19:15 创建起 <b>0 次 schedule 运行</b>；且全仓库从 12-10 09:50Z 起再无任何 <code>schedule</code> 事件。连临时推上去的 <code>* * * * *</code> 探针 workflow 都未被调度 —— 说明是仓库级「定时任务未被 GitHub 激活」，与脚本、cron 写法、时区均无关</td></tr>
+<tr><td>修复依据</td><td>GitHub 官方文档：<i>"For a deactivated scheduled workflow, if a user with write permissions to the repository makes a commit that changes the cron schedule on the workflow, the workflow will be reactivated..."</i>。即：对停用的定时工作流，一次修改 cron 表达式的提交会重新激活它</td></tr>
+<tr><td>修复动作</td><td>cron 由 UTC 写法 <code>10 1-8 * * 1-5</code> 改为 IANA 时区直写 <code>10 9-16 * * 1-5</code> + <code>timezone: Asia/Shanghai</code>（语义完全等价：北京时间工作日 09:10–16:10），提交 <code>757e662</code> 推送，触发重新激活。README / config / 校验脚本同步</td></tr>
+<tr><td>校验</td><td class="ok"><code>test/verify_cls_fengkou.py</code> 由 93 项扩到 95 项（新增时区直写断言），全部通过</td></tr>
+<tr><td>修复后验证（13:19 判定）</td><td>北京时间 13:10 触发点已过 9 分钟，仍<b>未</b>出现 <code>schedule</code> 事件；cron 变更触发重激活<b>尚未生效</b>。需等待更久或由 GitHub 侧介入，见下方「九、仍待处理」</td></tr>
+</table>
+
 <h2>六、需要你手动做的事</h2>
 <ol>
 <li><b>订阅</b>：复制上方绿色地址，填进阅读器（Feedly / Fluent Reader / Distill Web Monitor 均可）。桌面阅读器一般按 <code>ttl=60</code> 每小时回查。</li>
 <li><b>（可选）立即验证一次</b>：仓库 <b>Actions → Refresh cls_fengkou feed (A-share trading days, hourly 09-16 CST) → Run workflow</b>，跑完看 Job Summary 的条目数与新鲜度检查。</li>
-<li><b>（可选）改频率</b>：只改 <code>.github/workflows/cls_fengkou.yml</code> 的 <code>cron</code>（<b>UTC</b>，北京 = UTC+8）与 <code>env.STALE_DAYS</code>；同时把 <code>config/feed_config.py</code> 的 <code>CRON_UTC</code>/<code>CRON_LABEL</code> 与 README 第二章表格改成一致，否则文档会与实现脱节。</li>
+<li><b>（可选）改频率</b>：只改 <code>.github/workflows/cls_fengkou.yml</code> 的 <code>cron</code> 与 <code>timezone</code>（现为 <code>Asia/Shanghai</code> 直写北京时间，无需 UTC 换算）及 <code>env.STALE_DAYS</code>；同时把 <code>config/feed_config.py</code> 的 <code>CRON_EXPR</code>/<code>CRON_TZ</code>/<code>CRON_LABEL</code> 与 README 第二章表格改成一致。注意：改 cron 表达式本身会重新激活定时任务，改频率时顺带受益。</li>
 <li><b>（可选）本机刷新</b>：双击 <code>WebFeedGitHubGenerater_cls_fengkou.bat</code>，跑脚本 → 校验 → 自动打开本报告 → 自动关窗。</li>
 </ol>
 
@@ -120,10 +133,24 @@ li{margin:4px 0}
 <tr><td><code>WebFeedGitHubGenerater_cls_fengkou.bat</code></td><td>新增：本机一键（跑脚本 → 校验 → 开报告 → 关窗）</td></tr>
 </table>
 
-<h2>九、出处</h2>
+<h2>九、仍待处理（截至 2026-12-11 13:19）</h2>
+<ul>
+<li><b>已恢复的内容</b>：线上 <code>cls_fengkou.xml</code> 已是 04:48:32Z 的最新 3 条，订阅现在可用、不会断更在旧内容上。</li>
+<li><b>未恢复的自动化</b>：GitHub 侧从 12-10 09:51Z 起停止为<b>全部 8 个工作流</b>调度 schedule（其它 7 个源也停在同一时刻）。cron 变更（<code>757e662</code>）是 GitHub 官方给出的重激活手段，但 13:10 触发点尚未见生效——GitHub 文档说明定时事件在高负载下可延迟甚至被丢弃，故需继续观察。</li>
+<li><b>下一步（按优先级）</b>：
+  <ol>
+  <li>等下一个触发点（北京时间 14:10）再看 Actions 是否出现 <code>Scheduled</code> 事件；连续两个整点窗口仍无，则可确认仓库级定时任务已被 GitHub 停用。</li>
+  <li>到仓库 <b>Actions → 左侧任选一个 workflow</b>，看是否有黄色横幅「Scheduled workflows have been suspended due to repository inactivity」——若有，点 <b>Enable workflow</b>。这是 60 天不活动自动停用的官方恢复入口。</li>
+  <li>若以上都无果，可用仓库 <b>Settings → Actions → General → Workflow permissions</b> 确认读写权限，或联系 GitHub Support 说明仓库定时任务停止调度。</li>
+  </ol>
+</li>
+<li><b>不受影响的部分</b>：脚本、卡片格式、校验、订阅地址、Pages 上线均正常；手动 <code>workflow_dispatch</code> 随时可用作应急刷新。</li>
+</ul>
+
+<h2>十、出处</h2>
 <p><small>
 财联社. "今日风口." <i>财联社</i>, www.cls.cn/hotplate. 访问日期 2026-12-10.<br>
-GitHub Docs. "Events that trigger workflows — <code>schedule</code>." <i>GitHub Docs</i>, docs.github.com/en/actions/using-workflows/events-that-trigger-workflows. 访问日期 2026-12-10.（整点高负载、cron 用 UTC 的依据）<br>
+GitHub Docs. "Events that trigger workflows — <code>schedule</code>." <i>GitHub Docs</i>, docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows. 访问日期 2026-12-10、2026-12-11.（整点高负载、cron 默认 UTC、IANA 时区、60 天不活动自动停用、改 cron 重新激活的依据）<br>
 RSS Advisory Board. "RSS 2.0 Specification — Required channel elements / <code>ttl</code>." <i>RSS Advisory Board</i>, www.rssboard.org/rss-specification. 访问日期 2026-12-10.
 </small></p>
 
