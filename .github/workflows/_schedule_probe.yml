@@ -1,0 +1,11 @@
+name: TEMP schedule probe
+on:
+  schedule:
+    - cron: "* * * * *"
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print timestamp
+        run: echo "PROBE $(date -u +%Y-%m-%dT%H:%M:%SZ)"
