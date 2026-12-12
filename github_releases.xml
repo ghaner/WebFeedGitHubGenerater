@@ -5,8 +5,29 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:59:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 11:18:26 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>MetaCubeX/mihomo v1.19.35</title>
+      <link>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35</link>
+      <guid>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 12 Dec 2026 17:47:27 +0800 · 作者：github-actions[bot] · 附件：127</p><div style="margin:0;color:#555;">## What's Changed * 02415211 feat: allow disable redir-host mapping in fake-ip mode (#3496) by @i40e * 72214858 feat: allow configuring XHTTP HTTP/2 stream receive window (#3331) by @塵 * c7af25ce feat: add WebSocket support to GOST relay (#3507) by @ztywyj * d569d9eb feat: support optional userkey for Snell v6 outbound (#3460) by @CatMsg ## BUG &amp; Fix * 0976eb6a fix: PROCESS-NAME/PROCESS-PATH rules miss when any process exits during the /proc search on Linux by @SoulOriginal * 100ff73a fix: correct msftncsi hostname typo in default fake-ip-filter (#3481) by @Livy Yao * 12b81d46 fix: use correct</div></div>]]></description>
+      <pubDate>Sat, 12 Dec 2026 17:47:27 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.15.0-beta.1</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.1</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.1</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Sat, 12 Dec 2026 16:09:07 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Add IKEv2 client and server support **1** * Improve MASQUE client interoperability **2** * Fixes and improvements **1**: The new [IKEv2 Client](https://sing-box.sagernet.org/configuration/endpoint/ikev2-client/) and [IKEv2 Server](https://sing-box.sagernet.org/configuration/endpoint/ikev2-server/) endpoints provide IKEv2/IPsec VPN support. The new [IKEv2 DNS server](https://sing-box.sagernet.org/configuration/dns/server/ikev2/) uses DNS settings provided by the VPN server. **2**: The [MASQUE Client](https://sing-box.sagernet.org/configuration/endpoint/masque-client/) </div></div>]]></description>
+      <pubDate>Sat, 12 Dec 2026 16:09:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>guoyue2010/lxmusic- V261212</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261212</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261212</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 12 Dec 2026 00:01:17 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新如下： 1、独家音源 更新到V9版本 2、anni独家音源 V7.01 3、HYW music音源更新到1.3.2</div></div>]]></description>
+      <pubDate>Sat, 12 Dec 2026 00:01:17 +0800</pubDate>
+    </item>
     <item>
       <title>SagerNet/sing-box v1.15.0-alpha.18</title>
       <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.18</link>
@@ -204,13 +225,6 @@
       <pubDate>Fri, 27 Nov 2026 08:42:37 +0800</pubDate>
     </item>
     <item>
-      <title>SagerNet/sing-box v1.14.5</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.5</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.5</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 27 Nov 2026 08:38:38 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Update NaiveProxy to 154.0.8037.49-2 * Fix Linux desktop client package conflicting with the CLI package **1** * Fixes and improvements **1**: The Linux [desktop client](https://sing-box.sagernet.org/clients/desktop/) (`SFL`) package has been renamed from `sing-box` to `sfl` and no longer installs `/usr/bin/sing-box`. Existing SFL users must remove the old `sing-box` package once before installing the new package (daemon data in `/var/lib/sing-box-daemon` is preserved).</div></div>]]></description>
-      <pubDate>Fri, 27 Nov 2026 08:38:38 +0800</pubDate>
-    </item>
-    <item>
       <title>enfein/mieru v3.40.0</title>
       <link>https://github.com/enfein/mieru/releases/tag/v3.40.0</link>
       <guid>https://github.com/enfein/mieru/releases/tag/v3.40.0</guid>
@@ -391,13 +405,6 @@
       <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.10</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 08 Nov 2026 23:38:55 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.10] - 2026-11-08 ### 🚀 Features - *(logging)* Add structured event names for connection timelines - *(api)* Add log streaming to websocket ### 🐛 Bug Fixes - *(logging)* Align event documentation and test expectations - *(log)* Event category - *(req_id)* Tproxy req_id not propagated - *(log)* Squic event category - *(log)* Dns log not categoried - Repeated inbound span - *(log)* Direct stats not printed - *(sq)* Increase udp channel size for inbound - *(log)* Persist viewer events in IndexedDB with retention limits - *(log)* Initialize viewer storage on plain HTTP - *(tests)* Retry RES</div></div>]]></description>
       <pubDate>Sun, 08 Nov 2026 23:38:55 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261108</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261108</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261108</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 08 Nov 2026 23:35:40 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期音源更新如下： 1、stellarwave-v0.0.14 原先版本4.0.2仍然稳定使用，本次新团队接手，发布第一版本0.0.14，建议目前2个音源都进行使用 2、星海音源更新到v3.2.18，这个顶级音源的稳定性，大家都清楚，推荐指数 5颗星 3、HYW音源 1.20公益版近期服务器异常，暂时无法使用，预计近期恢复</div></div>]]></description>
-      <pubDate>Sun, 08 Nov 2026 23:35:40 +0800</pubDate>
     </item>
     <item>
       <title>spongebob888/shadowquic v0.4.9</title>
@@ -958,13 +965,6 @@
       <guid>https://github.com/XTLS/Xray-core/releases/tag/v26.6.1</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Mon, 01 Jun 2026 10:12:09 +0800 · 作者：RPRX · 附件：64</p><div style="margin:0;color:#555;">See https://github.com/XTLS/Xray-core/releases/tag/v26.6.22</div></div>]]></description>
       <pubDate>Mon, 01 Jun 2026 10:12:09 +0800</pubDate>
-    </item>
-    <item>
-      <title>MetaCubeX/mihomo v1.19.26</title>
-      <link>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.26</link>
-      <guid>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.26</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 01 Jun 2026 00:53:56 +0800 · 作者：github-actions[bot] · 附件：127</p><div style="margin:0;color:#555;">## What's Changed * 52edebd1 feat: add snell version 4/5 outbound and inbound (#2817) by @xream * 7a6a6509 feat: support OpenVPN CBC ciphers (#2818) by @Romanov Caesar * ff98700d feat: support CHACHA20-POLY1305 data cipher for OpenVPN (#2798) by @Lanlan13-14 * fc8c5a24 feat: support comp-lzo for OpenVPN (#2841) by @Zhiqiang Zhang * 2dd7d599 feat: support MD5/SHA384/SHA512 OpenVPN auth methods by @wwqgtxx * f1c36561 feat: support AES-192-GCM/AES-192-CBC OpenVPN data ciphers by @wwqgtxx * f30a64f9 feat: support hysteria2 gecko obfs by @wwqgtxx ## BUG &amp; Fix * 03e1f449 fix: interface structs do no</div></div>]]></description>
-      <pubDate>Mon, 01 Jun 2026 00:53:56 +0800</pubDate>
     </item>
     <item>
       <title>klzgrad/naiveproxy v148.0.7778.96-6</title>
