@@ -5,8 +5,29 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:36:04 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 15:32:40 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>enfein/mieru v3.41.0</title>
+      <link>https://github.com/enfein/mieru/releases/tag/v3.41.0</link>
+      <guid>https://github.com/enfein/mieru/releases/tag/v3.41.0</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 15 Dec 2026 07:09:25 +0800 · 作者：github-actions[bot] · 附件：40</p><div style="margin:0;color:#555;">1. Add new TCP fragment traffic pattern (issue #337). 2. Tune UDP retransmission parameters. 3. Fix possible data loss when a session using UDP transport is closed (bug #332). 4. Fix a goroutine leak when stop and start mita proxy server. **Starting from v3.41.0, user hint is mandatory for mita proxy server to accept requests from mieru proxy client. Existing server configuration "userHintIsMandatory" is deprecated and has no effect. Clients with mieru version &lt;= v3.30.1 or mihomo version &lt;= 1.19.23 won't be able to connect to the new proxy server.** --- 1. 新增 TCP 分片流量模式。 2. 调整 UDP 重传参数。 3. 修复</div></div>]]></description>
+      <pubDate>Tue, 15 Dec 2026 07:09:25 +0800</pubDate>
+    </item>
+    <item>
+      <title>guoyue2010/lxmusic- V261214</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261214</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261214</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 14 Dec 2026 22:31:07 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、三音源融合V9.9.9，融合了市面上优质的3个音源，目前音质很好 2、此链接为一个不错的落雪桌面魔改版本，大家可以试试https://github.com/fssdyql/LX-music-BLive-desktop</div></div>]]></description>
+      <pubDate>Mon, 14 Dec 2026 22:31:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>simonlin1212/vibe-astock v2.2.0</title>
+      <link>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.2.0</link>
+      <guid>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.2.0</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 14 Dec 2026 22:29:07 +0800 · 作者：simonlin1212 · 附件：6</p><div style="margin:0;color:#555;">接入 a-stock-data v3.11.1 和 global-stock-data v2.4.0 的新数据源（与 Vibe Research v2.3.0 同一批），修研究用日 K 主源失效，北交所可以看 K 线图，自选股粘贴更好认，Windows 后台不再弹黑窗口。短线功能和页面用法没有变化。 ### 修复 - **研究用的日 K 主源失效**：腾讯旧的 K 线接口有时返回 HTTP 501（12 月 14 日下午是 `web.ifzq.gtimg.cn` 这个入口），`fetch_kline` 只认这一个入口，碰上就落到东财备源，东财连不上时就没有日 K。现在换到腾讯新接口，三个入口轮流试。 - **后复权最近一个交易日的价格是错的**：`tx_kline` 取后复权、又没给起始日时，腾讯旧接口会把缓存的历史和当天实时价拼在一起（宁德时代 12 月 14 日应为 414.04、给 207.84）。同样换到新接口，并多返回成交额和换手率。个股 K 线图用的是不复权价加新浪复权因子，研究用的是前复权，这两处之前的价格没有错。 - **自选股粘贴识别**：从行情软件复制的「贵州茅台(600519)」「$贵州茅台(SH600519)$」、手机输入法打出的全角数字、带 SH / HK 前后缀的代码，现在都能搜到并加上。「上证指数(000001)」这类指数不会再被加成同号的平安银行；名</div></div>]]></description>
+      <pubDate>Mon, 14 Dec 2026 22:29:07 +0800</pubDate>
+    </item>
     <item>
       <title>mediago-dev/mediago v3.6.0</title>
       <link>https://github.com/mediago-dev/mediago/releases/tag/v3.6.0</link>
@@ -386,13 +407,6 @@
       <pubDate>Thu, 12 Nov 2026 15:15:29 +0800</pubDate>
     </item>
     <item>
-      <title>guoyue2010/lxmusic- V261111</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261111</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261111</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 11 Nov 2026 22:01:42 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期音源更新如下： 1、aya音源v1.0.2整体还不错，但是QQ音乐无下载功能 2、杰翔聚合音源V2.3.0，整体听歌和下载速度都比较快，但是QQ音乐貌似失效了</div></div>]]></description>
-      <pubDate>Wed, 11 Nov 2026 22:01:42 +0800</pubDate>
-    </item>
-    <item>
       <title>MetaCubeX/mihomo v1.19.34</title>
       <link>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34</link>
       <guid>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34</guid>
@@ -624,13 +638,6 @@
       <pubDate>Sun, 11 Oct 2026 17:00:01 +0800</pubDate>
     </item>
     <item>
-      <title>simonlin1212/vibe-astock v2.0.0 · 换到 Vibe Research 底座重做：盯盘、情绪复盘、交易日志，另有 Windows / macOS 免安装包</title>
-      <link>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.0.0</link>
-      <guid>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.0.0</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 11 Oct 2026 14:56:58 +0800 · 作者：simonlin1212 · 附件：6</p><div style="margin:0;color:#555;">Vibe AStock 是 A 股短线复盘与跟踪工作台。本版整个产品换到 [Vibe Research](https://github.com/simonlin1212/Vibe-Research) v2.1.0 的同一套底座上重做，再把短线功能搬过来、补齐： - 盘中在「盯盘」看异动； - 收盘后在「情绪复盘」看情绪、让 AI 写复盘、写下明天要验证的条件； - 自己的每笔交易记进「交易日志」回头自查。 数据端点 182 个（35 层），其中 14 个是短线专用。 ### 盯盘 - **实时动态**：持仓、自选、昨日梯队（封没封）、500 亿以上大票涨幅前十、昨日成交额前十。 - 3 分钟涨跌超 1.5% 记急拉 / 急跌，碰到或离开涨停价记封板 / 开板。 - 当天的异动存在本机，重启后接着显示。 - **竞价与盘中**：昨日涨停股 09:25 的竞价强弱，六个时点（09:25 / 09:35 / 10:00 / 11:30 / 14:00 / 15:00）的情绪路径，昨晚写的验证条件先拿盘中读数对一对。 ### 情绪复盘 - **今日情绪**： - 赚钱效应、晋级率、连板溢价、梯队断层四项读数。 - **连板天梯**：每个高度有谁，昨天下面一层几只接上了，没接上的今天是跌停、炸板还是没涨停。 - 情绪周期、封板质量、题材事件树、首板名单。 - **AI 复盘**： - 按情绪</div></div>]]></description>
-      <pubDate>Sun, 11 Oct 2026 14:56:58 +0800</pubDate>
-    </item>
-    <item>
       <title>enfein/mieru v3.38.1</title>
       <link>https://github.com/enfein/mieru/releases/tag/v3.38.1</link>
       <guid>https://github.com/enfein/mieru/releases/tag/v3.38.1</guid>
@@ -641,7 +648,7 @@
       <title>FongMi/Release module · Modules</title>
       <link>https://github.com/FongMi/Release/releases/tag/module</link>
       <guid>https://github.com/FongMi/Release/releases/tag/module</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：17</p><div style="margin:0;color:#555;">### 本次更新 - Silero 1.0.3 修正部分 32 位元 ARM 裝置啟用音軌翻譯時的閃退。 ### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.6** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.3** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.4** | 執行 Python 片源。 | | **Node.js 1.0.8** | 執行 Node.js 片源。 | | **QuickJS 1.1.4** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 |</div></div>]]></description>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.6** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.3** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.4** | 執行 Python 片源。 | | **Node.js 1.0.8** | 執行 Node.js 片源。 | | **QuickJS 1.1.4** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.0** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - 新增 **NewPipe 1.0.0**，可用 TV 原生播放器播放 YouTube 影片。需搭配模組管理中已列出 NewPipe 的 TV 版本。 - 部分影片在高畫質快轉後仍可能需要 YouTube 驗證。</div></div>]]></description>
       <pubDate>Thu, 08 Oct 2026 15:07:40 +0800</pubDate>
     </item>
     <item>
@@ -944,13 +951,6 @@
       <guid>https://github.com/zbezj/HEU_KMS_Activator/releases/tag/63.4.0</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 16 Jun 2026 23:08:24 +0800 · 作者：zbezj · 附件：2</p><div style="margin:0;color:#555;">更新日志： [2026.6.15] v63.4.0 更新说明： 1.修复在系统部署阶段(Sysprep/OOBE)，激活时间过长的bug。 2.将Windows 10 ESU版本默认采用TSForge(StaticCID)激活。 文件:HEU_KMS_Activator_v63.4.0.exe MD5: 948088EC2AAE5C189A7C11756082E905 SHA1: 66AB65A746FD0308FC8BDFED79E203EBABDC559A SHA256: 663280ECAFEEC1E7EDE1B0B669FD9F640F3836F88620C8225EBD27B1FA16239D 解压密码：HEU168 微信公众号：HEU168 备用公众号：heu168yyds</div></div>]]></description>
       <pubDate>Tue, 16 Jun 2026 23:08:24 +0800</pubDate>
-    </item>
-    <item>
-      <title>enfein/mieru v3.34.0</title>
-      <link>https://github.com/enfein/mieru/releases/tag/v3.34.0</link>
-      <guid>https://github.com/enfein/mieru/releases/tag/v3.34.0</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 15 Jun 2026 14:51:53 +0800 · 作者：enfein · 附件：40</p><div style="margin:0;color:#555;">1. Optimize network traffic back pressure (issue #277). 2. Add padding traffic pattern (issue #282). 3. Other bug fix and improvement. --- 1. 优化了网络流量背压。 2. 增加了填充流量模式。 3. 其他问题的修复和改进。</div></div>]]></description>
-      <pubDate>Mon, 15 Jun 2026 14:51:53 +0800</pubDate>
     </item>
     <item>
       <title>klzgrad/naiveproxy v149.0.7827.114-1</title>
