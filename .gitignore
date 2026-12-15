@@ -16,3 +16,4 @@ test/*.html
 test/*.txt
 test/kkys14_*
 test/cctv/
+__pycache__/

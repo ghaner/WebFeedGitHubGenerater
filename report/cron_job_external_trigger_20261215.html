@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>cls_fengkou 外部定时器配置报告 2026-12-15</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#222;line-height:1.65;margin:0 auto;max-width:1060px;padding:32px 28px 60px;background:#fafafa}
+h1{font-size:26px;border-bottom:3px solid #2b6cb0;padding-bottom:10px}
+h2{font-size:19px;margin-top:32px;border-left:4px solid #2b6cb0;padding-left:10px}
+h3{font-size:15px;margin-top:20px;color:#2b6cb0}
+table{border-collapse:collapse;width:100%;background:#fff;margin:14px 0}
+th,td{border:1px solid #d5dbe3;padding:8px 10px;text-align:left;font-size:13px;vertical-align:top}
+th{background:#eaf1f8}
+code{background:#eef1f4;padding:1px 5px;border-radius:3px;font-size:12px;word-break:break-all}
+pre{background:#1e2430;color:#e8e8e8;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:12px;line-height:1.5}
+.ok{color:#1a7f37;font-weight:bold}.warn{color:#b7791f;font-weight:bold}.bad{color:#c62828;font-weight:bold}
+.note{background:#fff8e6;border-left:4px solid #e0a800;padding:10px 14px;margin:14px 0}
+.crit{background:#fdecea;border-left:4px solid #c62828;padding:10px 14px;margin:14px 0}
+.step{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:12px 18px;margin:10px 0}
+.url{background:#1a7f37;color:#fff;padding:10px 14px;border-radius:5px;font-family:Consolas,monospace;font-size:14px;word-break:break-all;margin:10px 0}
+small{color:#666}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:5px 0}
+.num{display:inline-block;background:#2b6cb0;color:#fff;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;font-size:13px;margin-right:6px}
+</style>
+</head>
+<body>
+
+<h1>cls_fengkou 外部定时器配置报告</h1>
+<p><small>日期：2026-12-15 · 仓库：ghaner/WebFeedGitHubGenerater · 工作流 ID：<code>448290489</code> · 目的：绕开 GitHub Actions 不可靠的原生 schedule</small></p>
+
+<h2>一、背景与结论</h2>
+<div class="crit"><b>问题回顾</b>：12-15 排查确认 GitHub 对该仓库所有定时任务系统性延后 12–15 小时，且密集 cron 作业被大量丢弃——cls_fengkou 5 个交易日仅 2 次 schedule（应约 40 次）。脚本、接口、权限均正常，根因在 GitHub 平台调度侧，代码侧无法控制按时触发。</div>
+<p><b>解决方案</b>：用免费服务 <b>cron-job.org</b> 在外部按时 POST 一个 <code>workflow_dispatch</code> 请求到 GitHub API，绕过失效的 schedule 通道。cron-job.org 只负责"到点敲门"，真正的抓取仍在 GitHub Actions 容器里完成。已实测该服务<b>完全支持 POST + 自定义 headers + body</b>，免费版每分钟一次、不限任务数。</p>
+<p><b>当前进度</b>：创建脚本与配置材料已备好并通过离线校验；<span class="warn">还差你本人生成两个 token 并运行一次脚本</span>（下方手动步骤）。原生 cron 已保留作双保险。</p>
+
+<h2>二、触发计划（已按你的选择确定）</h2>
+<table>
+<tr><th>项</th><th>值</th><th>说明</th></tr>
+<tr><td>频率</td><td>北京时间<b>周一至周五 09:10 / 10:10 / … / 16:10</b>（8 次/交易日）</td><td>恢复原"盘中每小时"设计，贴合「今日风口」时效</td></tr>
+<tr><td>时区</td><td><code>Asia/Shanghai</code></td><td>cron-job.org 用 IANA 时区，无需 UTC 换算</td></tr>
+<tr><td>weekday 编码</td><td><code>wdays=[1,2,3,4,5]</code></td><td>cron-job.org 规定 0=周日…6=周六，故 1–5=周一至周五</td></tr>
+<tr><td>原生 cron</td><td>保留（每交易日 2 次）</td><td>双保险；偶发撞车由脚本 same_content 去重，不写盘、无空提交</td></tr>
+</table>
+
+<h2>三、关键技术参数（脚本已内置，供核对）</h2>
+<table>
+<tr><th>项</th><th>值</th></tr>
+<tr><td>HTTP 方法</td><td><code>POST</code>（cron-job.org requestMethod=1）</td></tr>
+<tr><td>URL</td><td><code>https://api.github.com/repos/ghaner/WebFeedGitHubGenerater/actions/workflows/448290489/dispatches</code></td></tr>
+<tr><td>Body</td><td><code>{"ref":"main"}</code></td></tr>
+<tr><td>Header 1</td><td><code>Authorization: Bearer &lt;GITHUB_PAT&gt;</code></td></tr>
+<tr><td>Header 2</td><td><code>Accept: application/vnd.github+json</code></td></tr>
+<tr><td>Header 3</td><td><code>X-GitHub-Api-Version: 2026-03-10</code></td></tr>
+<tr><td>Header 4</td><td><code>Content-Type: application/json</code></td></tr>
+<tr><td>成功响应</td><td>HTTP 200 + <code>{"workflow_run_id":...,"run_url":...}</code></td></tr>
+</table>
+<div class="note">token 权限：GitHub 官方要求 <b>fine-grained PAT 的 Actions: read and write</b>（或 classic PAT 的 <code>repo</code> scope）。脚本从环境变量读取 token，<b>不写死、不入库</b>。</div>
+
+<h2>四、手动操作步骤清单（★ 必做）</h2>
+
+<div class="step"><p><span class="num">1</span><b>注册并登录 cron-job.org</b>（若已有账号跳过）</p>
+<ul><li>打开 <code>https://cron-job.org/en/</code> → Sign up，用邮箱注册并验证。</li></ul></div>
+
+<div class="step"><p><span class="num">2</span><b>生成 cron-job.org API Key</b></p>
+<ul><li>登录 Console → <code>Settings</code> → 生成 API key，复制备用。</li><li>建议设置 IP 白名单（若你的出口 IP 固定）。</li></ul></div>
+
+<div class="step"><p><span class="num">3</span><b>生成 GitHub fine-grained PAT</b></p>
+<ul><li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token。</li><li>Repository access：选 <b>Only select repositories</b> → 勾选 <code>ghaner/WebFeedGitHubGenerater</code>。</li><li>Permissions → Repository permissions → <b>Actions</b> 设为 <b>Read and write</b>。</li><li>生成后复制 token（<b>只显示一次</b>）。</li></ul></div>
+
+<div class="step"><p><span class="num">4</span><b>运行一键创建脚本</b></p>
+<ul><li>双击 <code>tool\setup_cron_job.bat</code>，按提示依次粘贴 GITHUB_PAT 和 CRONJOB_API_KEY。</li><li>脚本会打印目标 URL、body、频率，并调用 API 创建 job；同名 job 已存在则跳过（幂等）。</li><li>成功后会打印 jobId 和 API 预测的下次执行时间。</li></ul></div>
+
+<div class="step"><p><span class="num">5</span><b>测试触发并验证</b></p>
+<ul><li>在 cron-job.org Console 找到该 job → 点 <b>Run now</b>。</li><li>打开 <code>https://github.com/ghaner/WebFeedGitHubGenerater/actions/workflows/cls_fengkou.yml</code>，确认多出一次 <code>workflow_dispatch</code> 运行且为 success。</li><li>等约 1–2 分钟，用带随机参数的方式核对订阅已刷新：<br><code>curl -s "https://ghaner.github.io/WebFeedGitHubGenerater/cls_fengkou.xml?cb=$(date +%s)" | grep -m1 lastBuildDate</code></li></ul></div>
+
+<div class="note"><b>不用脚本、纯手动建 job 也可以</b>：cron-job.org → Create cronjob → URL 填第三节的 dispatch 地址；Request method 选 POST；Advanced 里加 4 个 header 和 body <code>{"ref":"main"}</code>；Schedule 选自定义，时区 Asia/Shanghai，分钟 10、小时 9–16、星期 周一至周五。效果完全相同。</div>
+
+<h2>五、交付物与校验</h2>
+<table>
+<tr><th>文件</th><th>用途</th><th>状态</th></tr>
+<tr><td><code>tool/setup_cron_job.py</code></td><td>cron-job.org API 一键创建脚本（幂等、token 从环境变量读）</td><td class="ok">语法+离线构造校验通过</td></tr>
+<tr><td><code>tool/setup_cron_job.bat</code></td><td>输入 token 并调用脚本的一键入口（纯 ASCII）</td><td class="ok">已生成</td></tr>
+<tr><td><code>report/cron_job_external_trigger_20261215.html</code></td><td>本报告</td><td class="ok">已生成</td></tr>
+</table>
+<p class="ok">已验证：脚本语法通过；无 token 时正确报错退出；PUT /jobs 的 JSON payload（URL/headers/body/schedule）逐字段核对无误。</p>
+<p class="warn">未验证（需你的 token）：真实创建 job、API 认证、dispatch 实际触发——这三步必须由你本人完成，我无权限代做（token 是账号凭证且只显示一次）。</p>
+
+<h2>六、出处</h2>
+<ul>
+<li>GitHub Docs. "REST API endpoints for workflows — Create a workflow dispatch event." <i>GitHub Docs</i>, docs.github.com/rest/actions/workflows（端点、headers、body、Actions: write 权限）。</li>
+<li>cron-job.org. "REST API / Creating cron jobs / Frequently Asked Questions." <i>cron-job.org Documentation</i>, docs.cron-job.org 与 cron-job.org/en/faq（POST/headers/body 支持、PUT /jobs、wdays 0=Sunday–6=Saturday、免费版每分钟一次）。</li>
+</ul>
+访问日期：2026-12-15。
+
+</body>
+</html>
