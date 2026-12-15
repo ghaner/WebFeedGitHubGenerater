@@ -32,10 +32,8 @@ CFG_PATH = os.path.join(ROOT, "config", "feed_config.py")
 
 EXPECT_TITLE = "财联社 · 今日风口"
 EXPECT_TTL = "60"
-EXPECT_CRON = "10 9-16 * * 1-5"
-EXPECT_TZ = "Asia/Shanghai"
-EXPECT_TIMES_BJ = ["09:10", "10:10", "11:10", "12:10",
-                   "13:10", "14:10", "15:10", "16:10"]
+EXPECT_CRONS = ["10 1 * * 1-5", "10 6 * * 1-5"]
+EXPECT_TIMES_BJ = ["09:10", "14:10"]
 LINK_RGX = re.compile(r"^https://www\.cls\.cn/subject/\d+$")
 TZ8 = timezone(timedelta(hours=8))
 
@@ -72,7 +70,7 @@ def check_channel(ch):
     check("channel/ttl=60（阅读器每小时回查）",
           (ch.findtext("ttl") or "") == EXPECT_TTL, ch.findtext("ttl"))
     desc = ch.findtext("description") or ""
-    check("description 说明频率与内容", "今日风口" in desc and "每小时" in desc, desc[:60])
+    check("description 说明频率与内容", "今日风口" in desc and "09:10" in desc, desc[:60])
     stamp = ch.findtext("lastBuildDate")
     try:
         dt = parsedate_to_datetime(stamp)
@@ -148,26 +146,25 @@ def check_card(d, tag):
 
 
 def check_cron(wf, cfg):
-    m = re.search(r'cron:\s*"([^"]+)"', wf)
-    cron = m.group(1) if m else ""
-    check("工作流 cron 与预期一致", cron == EXPECT_CRON, cron)
-    check("工作流用 IANA 时区直写北京时间",
-          re.search(r'timezone:\s*%s' % EXPECT_TZ, wf) is not None, EXPECT_TZ)
-    parts = cron.split()
-    check("cron 为 5 段", len(parts) == 5, cron)
-    minute, hours, dom, month, dow = parts
-    check("分钟避开 :00 整点", minute not in ("0", "00"), minute)
-    lo, hi = hours.split("-")
-    bj_hours = list(range(int(lo), int(hi) + 1))
-    bj = ["%02d:%02d" % (h, int(minute)) for h in bj_hours]
-    check("每天 8 次触发", len(bj_hours) == 8, len(bj_hours))
-    check("北京时间 09:10-16:10 每小时", bj == EXPECT_TIMES_BJ, bj)
-    check("仅周一到周五（A股交易日）", dow == "1-5", dow)
-    check("dom/month 为通配符", dom == "*" and month == "*", "%s %s" % (dom, month))
-    check("配置 CRON_EXPR 与工作流一致",
-          re.search(r'CRON_EXPR\s*=\s*"%s"' % re.escape(EXPECT_CRON), cfg) is not None)
-    check("配置 CRON_TZ 与工作流一致",
-          re.search(r'CRON_TZ\s*=\s*"%s"' % re.escape(EXPECT_TZ), cfg) is not None)
+    crons = re.findall(r'cron:\s*"([^"]+)"', wf)
+    check("工作流有 2 条 cron（降频后）", crons == EXPECT_CRONS, str(crons))
+    check("工作流不带 timezone 字段（默认 UTC）",
+          re.search(r'timezone:', wf) is None)
+    bj = []
+    for cron in crons:
+        parts = cron.split()
+        check("cron 为 5 段：%s" % cron, len(parts) == 5, cron)
+        minute, hour, dom, month, dow = parts
+        check("分钟避开 :00 整点：%s" % cron, minute not in ("0", "00"), minute)
+        check("仅周一到周五（A股交易日）：%s" % cron, dow == "1-5", dow)
+        check("dom/month 为通配符：%s" % cron, dom == "*" and month == "*",
+              "%s %s" % (dom, month))
+        bj.append("%02d:%02d" % ((int(hour) + 8) % 24, int(minute)))
+    check("UTC 触发点换算为北京时间 09:10 / 14:10", bj == EXPECT_TIMES_BJ, bj)
+    check("配置 CRON_EXPRS 与工作流一致",
+          all(('"%s"' % c) in cfg for c in EXPECT_CRONS))
+    check("配置 CRON_TZ = UTC",
+          re.search(r'CRON_TZ\s*=\s*"UTC"', cfg) is not None)
     check("STALE_DAYS=3（周五收盘到周一开盘约 2.7 天）",
           re.search(r'STALE_DAYS:\s*3\b', wf) is not None)
     check("工作流不装 Playwright（本源接口直连）",

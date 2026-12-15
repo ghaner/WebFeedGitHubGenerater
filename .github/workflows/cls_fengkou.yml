@@ -1,15 +1,16 @@
-name: Refresh cls_fengkou feed (A-share trading days, hourly 09-16 CST)
+name: Refresh cls_fengkou feed (A-share trading days, 2x daily 09:10/14:10 CST)
 
 # 一源一工作流：cron 只服务「财联社 · 今日风口」这一个源。
-# cron 用 IANA 时区 Asia/Shanghai 直写北京时间（2026-12-11 由 UTC 写法改来以重新激活 schedule）；
-# A股交易日 9-16 点每小时 = 北京时间 09:10-16:10，每小时 :10 跑。
-# 刻意不用 :00：本仓库既有工作流全部避开整点，Actions 整点前后排队最严重。
+# 2026-12-15 降频：原「Asia/Shanghai + 每小时 8 次」的高密度 cron 在 GitHub 调度积压时
+# 被大量丢弃（5 个交易日仅 2 次 schedule），改为 UTC 写法、每交易日 2 个触发点，
+# 与其它 6 个稳定日更源写法一致，降低被合并/丢弃的概率。
+# UTC 01:10 / 06:10 = 北京时间 09:10（开盘前）/ 14:10（下午盘）；刻意避开 :00 整点。
 # 周一至周五由 cron 的 1-5 过滤；法定节假日照常触发，但数据无变化时脚本不重写文件，
 # 因此不会产生空提交（这也是为什么不需要内置节假日表）。
 on:
   schedule:
-    - cron: "10 9-16 * * 1-5"
-      timezone: Asia/Shanghai
+    - cron: "10 1 * * 1-5"
+    - cron: "10 6 * * 1-5"
   workflow_dispatch:
 
 permissions:
