@@ -5,8 +5,22 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 15:32:40 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:33:23 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>spongebob888/shadowquic v0.4.16</title>
+      <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.16</link>
+      <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.16</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 16 Dec 2026 15:40:59 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.16] - 2026-12-15 ### 🐛 Bug Fixes - *(ci)* Allow more time for the TPROXY musl build - *(api)* Sample conn stats after the probe round trip - *(ci)* Use lib32gcc-13-dev for i686-freebsd cross builds ### ⚙️ Miscellaneous Tasks - Use AWS-LC as the default crypto provider</div></div>]]></description>
+      <pubDate>Wed, 16 Dec 2026 15:40:59 +0800</pubDate>
+    </item>
+    <item>
+      <title>HyNetworks/hysteria app/v2.14.1</title>
+      <link>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.1</link>
+      <guid>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.1</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 16 Dec 2026 08:46:19 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">- The `direct` outbound now reuses the resolved IP address for consecutive UDP packets to the same destination. Repeated DNS lookups could send packets from the same UDP session to different IP addresses - Fixed unnecessary client reconnects when the QUIC stream limit is reached - Fixed client connection timeouts on IPv4-only interfaces such as Linux GRE tunnels - Fixed handling of bracketed IPv6 addresses without an explicit port (e.g. `[2001:db8::1]`) in server addresses, share links, DNS resolvers and HTTP outbounds. The default port is now applied correctly - Fixed hangs in some applicatio</div></div>]]></description>
+      <pubDate>Wed, 16 Dec 2026 08:46:19 +0800</pubDate>
+    </item>
     <item>
       <title>enfein/mieru v3.41.0</title>
       <link>https://github.com/enfein/mieru/releases/tag/v3.41.0</link>
@@ -547,13 +561,6 @@
       <pubDate>Mon, 26 Oct 2026 05:26:11 +0800</pubDate>
     </item>
     <item>
-      <title>spongebob888/shadowquic v0.4.6</title>
-      <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.6</link>
-      <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.6</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 25 Oct 2026 13:15:27 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.6] - 2026-10-25 ### 🚀 Features - *(api)* Serve and download the dashboard locally ### 🐛 Bug Fixes - *(shadowquic)* Make blackhole threshold configurable - Close completed startup download inbounds - Update dependency to distrust eMudhra CAs - *(sunnyquic)* Unbound read of sq extension - *(sq)* Bind may panic server - *(direct)* Sync dns resolve may block thread. - *(sq)* Hold lock across await - *(lib)* Don't show empty username - *(dns)* Resolving outbound first dst not resolved. ### 🚜 Refactor - *(direct)* Use dns api for legacy direct dns resolve. ### 🧪 Testing - *(direct)* Add dns </div></div>]]></description>
-      <pubDate>Sun, 25 Oct 2026 13:15:27 +0800</pubDate>
-    </item>
-    <item>
       <title>simonlin1212/vibe-astock v2.1.3</title>
       <link>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.1.3</link>
       <guid>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.1.3</guid>
@@ -979,13 +986,6 @@
       <guid>https://github.com/klzgrad/naiveproxy/releases/tag/v148.0.7778.96-6</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Tue, 26 May 2026 19:37:56 +0800 · 作者：klzgrad · 附件：0</p><div style="margin:0;color:#555;">Disable DCHECK which causes crashes on mipsel.</div></div>]]></description>
       <pubDate>Tue, 26 May 2026 19:37:56 +0800</pubDate>
-    </item>
-    <item>
-      <title>HyNetworks/hysteria app/v2.9.2</title>
-      <link>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.9.2</link>
-      <guid>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.9.2</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 23 May 2026 12:42:58 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">&gt; This release contains important security fixes and we strongly encourage everyone to upgrade. - Added [Gecko obfuscation](https://hysteria.network/docs/advanced/Full-Server-Config/#__tabbed_2_2): a new experimental obfuscation layer that fragments QUIC handshake packets - Fixed a security issue where UDP packets could bypass ACL - Fixed a potential server OOM caused by incomplete or oversized HTTP requests during sniff - Fixed an ACL bypass via trailing dots in domain names (e.g. `example.com.`) - Fixed incorrect destination handling in the SOCKS5 UDP outbound - Fixed `https://` prefix detec</div></div>]]></description>
-      <pubDate>Sat, 23 May 2026 12:42:58 +0800</pubDate>
     </item>
   </channel>
 </rss>
