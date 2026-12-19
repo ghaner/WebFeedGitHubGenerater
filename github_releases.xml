@@ -5,8 +5,29 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:46:13 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 23:56:44 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>SagerNet/sing-box v1.15.0-beta.4</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.4</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.4</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Sat, 19 Dec 2026 23:55:27 +0800 · 作者：github-actions[bot] · 附件：166</p><div style="margin:0;color:#555;">## :memo: Release Notes * Add [connection rotation](https://sing-box.sagernet.org/configuration/shared/http-client/#connection_rotation_interval) for HTTP/2 and HTTP/3 clients **1** * Unify HTTP/2 and QUIC receive window settings for the NaiveProxy outbound **2** * Add WireGuard and Tailscale protocol sniffing * Add `route_only` to the `resolve` rule action **3** * Fixes and improvements **1**: For the [NaiveProxy outbound](https://sing-box.sagernet.org/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` defaults to `10m` on Android and `30m` on other pl</div></div>]]></description>
+      <pubDate>Sat, 19 Dec 2026 23:55:27 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.15.0-beta.3</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.3</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.3</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Sat, 19 Dec 2026 12:42:40 +0800 · 作者：github-actions[bot] · 附件：164</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
+      <pubDate>Sat, 19 Dec 2026 12:42:40 +0800</pubDate>
+    </item>
+    <item>
+      <title>FongMi/Release 5.9.7</title>
+      <link>https://github.com/FongMi/Release/releases/tag/5.9.7</link>
+      <guid>https://github.com/FongMi/Release/releases/tag/5.9.7</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 19 Dec 2026 10:29:17 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.7 * 修正背景音訊切換至其他播放頁面時的接續問題。 * 修正 Dolby Vision FEL 在藍光 ISO、M2TS、MKV 與雙軌 fMP4 跳轉後的畫面。使用 MPV 播放時，請更新 MPV 模組至 1.2.0。 # 手機版 5.9.7 * 修正背景音訊切換至其他播放頁面時的接續問題。 * 修正 Dolby Vision FEL 在藍光 ISO、M2TS、MKV 與雙軌 fMP4 跳轉後的畫面。使用 MPV 播放時，請更新 MPV 模組至 1.2.0。</div></div>]]></description>
+      <pubDate>Sat, 19 Dec 2026 10:29:17 +0800</pubDate>
+    </item>
     <item>
       <title>guoyue2010/lxmusic- V261219</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261219</link>
@@ -48,13 +69,6 @@
       <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261217</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 17 Dec 2026 23:17:58 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、宇宙音源 v1.0.3 一个全新的整合音源包，目前很稳定 很优质，值得使用 2、删除不稳定过期音源（1）gdstudio音乐源 v1.0.1（仅支持网易）（2）fish-music1.9.0</div></div>]]></description>
       <pubDate>Thu, 17 Dec 2026 23:17:58 +0800</pubDate>
-    </item>
-    <item>
-      <title>FongMi/Release 5.9.4</title>
-      <link>https://github.com/FongMi/Release/releases/tag/5.9.4</link>
-      <guid>https://github.com/FongMi/Release/releases/tag/5.9.4</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 17 Dec 2026 21:40:37 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.4 * 改善全螢幕投放與 DLNA 裝置搜尋。 * 修正 mpv.conf 設定的方向鍵焦點與對話框按鈕間距。 * 改善 MPV 的下一集預載、播放控制與字幕處理。 * 支援 YouTube 影片、播放清單及 SABR 播放，解析功能需 NewPipe 1.0.4。 # 手機版 5.9.4 * 改善全螢幕投放與 DLNA 裝置搜尋。 * 改善 MPV 的下一集預載、播放控制與字幕處理。 * 支援 YouTube 影片、播放清單及 SABR 播放，解析功能需 NewPipe 1.0.4。</div></div>]]></description>
-      <pubDate>Thu, 17 Dec 2026 21:40:37 +0800</pubDate>
     </item>
     <item>
       <title>KaringX/clashmi v1.0.35.3000</title>
@@ -211,13 +225,6 @@
       <pubDate>Tue, 01 Dec 2026 19:46:56 +0800</pubDate>
     </item>
     <item>
-      <title>SagerNet/sing-box v1.14.7</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.7</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.7</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 01 Dec 2026 19:44:16 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
-      <pubDate>Tue, 01 Dec 2026 19:44:16 +0800</pubDate>
-    </item>
-    <item>
       <title>guoyue2010/lxmusic- V261201</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261201</link>
       <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261201</guid>
@@ -272,13 +279,6 @@
       <guid>https://github.com/baiji6/molanyinyueyuan/releases/tag/%E5%A2%A8%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90v2.3.9</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 28 Nov 2026 12:16:23 +0800 · 作者：baiji6 · 附件：1</p><div style="margin:0;color:#555;">**1. 更换QQ与汽水主接口** **2. 修复咪咕取链**</div></div>]]></description>
       <pubDate>Sat, 28 Nov 2026 12:16:23 +0800</pubDate>
-    </item>
-    <item>
-      <title>SagerNet/sing-box v1.15.0-alpha.15</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.15</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.15</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Sat, 28 Nov 2026 09:01:40 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
-      <pubDate>Sat, 28 Nov 2026 09:01:40 +0800</pubDate>
     </item>
     <item>
       <title>spongebob888/shadowquic v0.4.14</title>
@@ -655,7 +655,7 @@
       <title>FongMi/Release module · Modules</title>
       <link>https://github.com/FongMi/Release/releases/tag/module</link>
       <guid>https://github.com/FongMi/Release/releases/tag/module</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.9** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.4** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.5** | 執行 Python 片源。 | | **Node.js 1.0.9** | 執行 Node.js 片源。 | | **QuickJS 1.1.6** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.5** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - **QuickJS** 更新位元組碼快取。 - **MPV** 更新原生播放核心。</div></div>]]></description>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.2.0** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.4** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.5** | 執行 Python 片源。 | | **Node.js 1.0.9** | 執行 Node.js 片源。 | | **QuickJS 1.1.6** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.5** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - **MPV** 修正 Dolby Vision FEL 影片跳轉後的畫面恢復。</div></div>]]></description>
       <pubDate>Thu, 08 Oct 2026 15:07:40 +0800</pubDate>
     </item>
     <item>
