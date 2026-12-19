@@ -5,8 +5,43 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:51:52 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:46:13 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>guoyue2010/lxmusic- V261219</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261219</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261219</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 19 Dec 2026 00:14:28 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、优质音源墨澜音乐源更新到v2.4.1，</div></div>]]></description>
+      <pubDate>Sat, 19 Dec 2026 00:14:28 +0800</pubDate>
+    </item>
+    <item>
+      <title>FongMi/Release 5.9.6</title>
+      <link>https://github.com/FongMi/Release/releases/tag/5.9.6</link>
+      <guid>https://github.com/FongMi/Release/releases/tag/5.9.6</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 18 Dec 2026 21:44:19 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.6 * 更新 DLNA 通訊元件。 * 新增經系統授權的遠端截圖。 * 統一模組與翻譯服務頁面的工具列。 * 改善 Dolby Vision FEL 在藍光 ISO、M2TS 與 MP4 的播放及跳轉。使用 MPV 播放的使用者請更新 MPV 模組至 1.1.9。 # 手機版 5.9.6 * 更新 DLNA 通訊元件。 * 新增經系統授權的遠端截圖。 * 改善 Dolby Vision FEL 在藍光 ISO、M2TS 與 MP4 的播放及跳轉。使用 MPV 播放的使用者請更新 MPV 模組至 1.1.9。</div></div>]]></description>
+      <pubDate>Fri, 18 Dec 2026 21:44:19 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.15.0-beta.2</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.2</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.2</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Fri, 18 Dec 2026 16:42:44 +0800 · 作者：github-actions[bot] · 附件：164</p><div style="margin:0;color:#555;">## :memo: Release Notes * Introducing our new native Windows client **1** * Add SSTP client and server support **2** * Add per-user address pools for VPN servers **3** * Add `gateway_mac_address` rule item **4** * Add `disorder` TLS fragmentation method **5** * Support CIDR prefixes in bind addresses **6** * Fixes and improvements **1**: Our new native [Windows client](https://sing-box.sagernet.org/clients/desktop/) is developed in its own [repository](https://github.com/SagerNet/sing-box-for-windows) and distributed alongside sing-box on [GitHub Releases](https://github.com/SagerNet/sing-box/</div></div>]]></description>
+      <pubDate>Fri, 18 Dec 2026 16:42:44 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.14.10</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.10</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.10</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 18 Dec 2026 16:28:58 +0800 · 作者：github-actions[bot] · 附件：164</p><div style="margin:0;color:#555;">## :memo: Release Notes * Remove CCM and OCM services **1** * Drop 32-bit builds of the desktop clients **2** * Fixes and improvements **1**: This usage has no value; use ADE instead. Both services have long been unable to work properly and carry risks. See [Deprecated](https://sing-box.sagernet.org/deprecated/#ccm-and-ocm-services). **2**: Desktop client builds for Windows x86 and Linux armv7l are no longer provided because Electron has dropped support for both platforms.</div></div>]]></description>
+      <pubDate>Fri, 18 Dec 2026 16:28:58 +0800</pubDate>
+    </item>
+    <item>
+      <title>FongMi/Release 5.9.5</title>
+      <link>https://github.com/FongMi/Release/releases/tag/5.9.5</link>
+      <guid>https://github.com/FongMi/Release/releases/tag/5.9.5</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 18 Dec 2026 12:39:49 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.5 * 更新 DLNA 通訊元件。 * 更新 Dolby Vision 播放元件。 * 播放設定的頁籤可在窄畫面自動換行。 # 手機版 5.9.5 * 更新 DLNA 通訊元件。 * 更新 Dolby Vision 播放元件。 * 播放設定的頁籤可在窄畫面自動換行。</div></div>]]></description>
+      <pubDate>Fri, 18 Dec 2026 12:39:49 +0800</pubDate>
+    </item>
     <item>
       <title>guoyue2010/lxmusic- V261217</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261217</link>
@@ -134,20 +169,6 @@
       <pubDate>Sun, 06 Dec 2026 13:54:34 +0800</pubDate>
     </item>
     <item>
-      <title>FongMi/Release 5.9.3</title>
-      <link>https://github.com/FongMi/Release/releases/tag/5.9.3</link>
-      <guid>https://github.com/FongMi/Release/releases/tag/5.9.3</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 06 Dec 2026 12:44:52 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.3 * 新增迅雷字幕搜尋。 * 播放時顯示目前使用的翻譯服務。 * 新增 Gemini 音軌即時翻譯與預取支援。 * 改善 OpenAI 音軌預取與即時音軌字幕的繁體中文轉換。 # 手機版 5.9.3 * 新增迅雷字幕搜尋。 * 播放時顯示目前使用的翻譯服務。 * 新增 Gemini 音軌即時翻譯與預取支援。 * 改善 OpenAI 音軌預取與即時音軌字幕的繁體中文轉換。</div></div>]]></description>
-      <pubDate>Sun, 06 Dec 2026 12:44:52 +0800</pubDate>
-    </item>
-    <item>
-      <title>FongMi/Release 5.9.2</title>
-      <link>https://github.com/FongMi/Release/releases/tag/5.9.2</link>
-      <guid>https://github.com/FongMi/Release/releases/tag/5.9.2</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 05 Dec 2026 22:25:17 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.2 * 更新模組圖示。 * 新增自訂字幕與翻譯服務。 * 改善播放控制及片源請求處理。 * 支援播放中翻譯 DVB 與 PGS 圖形字幕。使用 MPV 播放時需 MPV 1.1.5。 # 手機版 5.9.2 * 更新模組圖示。 * 新增自訂字幕與翻譯服務。 * 改善播放控制及片源請求處理。 * 支援播放中翻譯 DVB 與 PGS 圖形字幕。使用 MPV 播放時需 MPV 1.1.5。</div></div>]]></description>
-      <pubDate>Sat, 05 Dec 2026 22:25:17 +0800</pubDate>
-    </item>
-    <item>
       <title>guoyue2010/lxmusic- V261205</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</link>
       <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</guid>
@@ -260,25 +281,11 @@
       <pubDate>Sat, 28 Nov 2026 09:01:40 +0800</pubDate>
     </item>
     <item>
-      <title>SagerNet/sing-box v1.14.6</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.6</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.6</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 28 Nov 2026 08:57:36 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
-      <pubDate>Sat, 28 Nov 2026 08:57:36 +0800</pubDate>
-    </item>
-    <item>
       <title>spongebob888/shadowquic v0.4.14</title>
       <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.14</link>
       <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.14</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 27 Nov 2026 11:20:45 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.14] - 2026-11-27 ### 🚀 Features - *(router-db)* Import binary geosite.dat - *(shadowquic)* Add UDP port hopping - *(router-db)* Import binary geoip.dat ### 🐛 Bug Fixes - *(tproxy)* Nft routing script ipv6 and lan - *(ci)* Minimal build - *(docs)* Handle duration tuple structs - Doc gen - *(log)* Panic format - *(doc)* Port hopping - *(config)* Parse minutes as 60000 milliseconds - *(shadowquic)* Saturate port hopping interval bounds - *(ci)* Download release binaries directly ### 🚜 Refactor - *(router-db)* Rename dat module to v2ray_dat - *(database)* Import GeoIP DAT entries one at a </div></div>]]></description>
       <pubDate>Fri, 27 Nov 2026 11:20:45 +0800</pubDate>
-    </item>
-    <item>
-      <title>SagerNet/sing-box v1.15.0-alpha.14</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.14</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.14</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Fri, 27 Nov 2026 08:42:37 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Drop support for go1.25 **1** * Fix Linux desktop client package conflicting with the CLI package **2** * Update quic-go to v0.66.0 * Update tailscale to v1.106.1 * Fixes and improvements **1**: Due to maintenance difficulties, sing-box 1.15.0 requires at least Go 1.26.11 to compile. **2**: The Linux [desktop client](https://sing-box.sagernet.org/clients/desktop/) (`SFL`) package has been renamed from `sing-box` to `sfl` and no longer installs `/usr/bin/sing-box`. Existing SFL users must remove the old `sing-box` package once before installing the new package (daemon </div></div>]]></description>
-      <pubDate>Fri, 27 Nov 2026 08:42:37 +0800</pubDate>
     </item>
     <item>
       <title>enfein/mieru v3.40.0</title>
@@ -377,13 +384,6 @@
       <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.11</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 15 Nov 2026 22:06:45 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.11] - 2026-11-15 ### 🚀 Features - *(router)* Support udp dst rewrite - *(hotpath)* Add hotpath support - *(dns)* Add per-request DNS strategy overrides ### 🐛 Bug Fixes - *(dns)* Retry ephemeral TCP and UDP port conflicts - *(perf)* Correct UDP throughput measurement - Ci - *(dns)* Skip remembering for ip dst - *(sniffer)* Shrink memory reservation to retained replay bytes - *(perf)* Declare portable atomics dependency for MIPS - *(sniffer)* Distinguish malformed protocols from unmatched traffic - *(log)* Allow unscoped trace req_id - *(ci)* Sniffer test ### 📚 Documentation - Add releas</div></div>]]></description>
       <pubDate>Sun, 15 Nov 2026 22:06:45 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261115</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261115</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261115</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 15 Nov 2026 13:07:23 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、墨澜音乐源更新到v2.3.8 2、Huibq 更新到v1.2.0，播放和下载超级稳定，缺点就是不支持无损flac下载</div></div>]]></description>
-      <pubDate>Sun, 15 Nov 2026 13:07:23 +0800</pubDate>
     </item>
     <item>
       <title>HyNetworks/hysteria app/v2.14.0</title>
@@ -655,7 +655,7 @@
       <title>FongMi/Release module · Modules</title>
       <link>https://github.com/FongMi/Release/releases/tag/module</link>
       <guid>https://github.com/FongMi/Release/releases/tag/module</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.8** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.4** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.5** | 執行 Python 片源。 | | **Node.js 1.0.9** | 執行 Node.js 片源。 | | **QuickJS 1.1.4** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.4** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - **NewPipe** 提供 YouTube 直連影片的實際寬高，讓視訊軌選單顯示完整尺寸。 - 請搭配支援 NewPipe v2 的 TV 主程式使用。</div></div>]]></description>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.1.9** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.4** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.5** | 執行 Python 片源。 | | **Node.js 1.0.9** | 執行 Node.js 片源。 | | **QuickJS 1.1.6** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.5** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - **QuickJS** 更新位元組碼快取。 - **MPV** 更新原生播放核心。</div></div>]]></description>
       <pubDate>Thu, 08 Oct 2026 15:07:40 +0800</pubDate>
     </item>
     <item>
