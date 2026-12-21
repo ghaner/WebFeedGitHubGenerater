@@ -1,48 +1,49 @@
 # -*- coding: utf-8 -*-
 """
 代码块名称: cron-job.org 外部定时器一键创建脚本（cls_fengkou 源）
-主要功能: 用 cron-job.org REST API 创建一个 job，每交易日盘中每小时（北京时间
-          09:10-16:10，周一至周五）POST 一次 GitHub workflow_dispatch，
-          绕开 GitHub Actions 不可靠的原生 schedule。幂等：同名 job 已存在则跳过创建。
-          两个 token 只从环境变量读取，绝不写死在文件里。
+主要功能: 用 cron-job.org REST API 创建一个 job，每交易日北京时间 15:00
+          POST 一次 GitHub workflow_dispatch，绕开 GitHub Actions 不可靠的
+          原生 schedule。GitHub token 从本机 git 凭证自动读取，用户只需提供
+          cron-job.org API Key；token 绝不写死在文件里。幂等：同名 job 已存在则跳过。
 
-代码块入口: 见同目录 setup_cron_job.bat（设置环境变量后调用本脚本）
+代码块入口: 见同目录 setup_cron_job.bat（设置 CRONJOB_API_KEY 后调用本脚本）
 参数配置区: 下方常量（URL / workflow id / schedule / 请求头模板）
 代码块出口: 打印创建结果；退出码 0=成功或已存在，1=失败
 
 环境变量（必填，勿提交）:
   CRONJOB_API_KEY   cron-job.org Console > Settings 生成的 API Key
-  GITHUB_PAT        GitHub fine-grained PAT，需本仓库 Actions: read and write 权限
+GitHub token: 自动从本机 git credential (github.com) 读取，无需手动提供
 """
 
 # ============ 参数配置区 ============
 
 import json
 import os
+import subprocess
 import sys
 import urllib.error
 import urllib.request
 
 CJ_API = "https://api.cron-job.org"
-CJ_JOBS = CJ_API + "/jobs"
 
 OWNER = "ghaner"
 REPO = "WebFeedGitHubGenerater"
 WORKFLOW_ID = "448290489"
 REF = "main"
-JOB_TITLE = "cls_fengkou dispatch (CST trading hours)"
+JOB_TITLE = "cls_fengkou dispatch (CST 15:00 trading days)"
+GH_API_VERSION = "2022-11-28"
 
 # dispatch 接口：POST，body={"ref":"main"}；headers 在 main() 里拼（含 token）
 DISPATCH_URL = ("https://api.github.com/repos/%s/%s/actions/workflows/%s/dispatches"
                 % (OWNER, REPO, WORKFLOW_ID))
 BODY = json.dumps({"ref": REF}, separators=(",", ":"))
 
-# 北京时间周一至周五 09:10-16:10 每小时：分钟固定 10，小时 9-16，
+# 北京时间每交易日 15:00 一次（对齐当前原生 cron 0 7 * * 1-5）
 # wdays 用 cron-job.org 编码 0=Sunday..6=Saturday → 周一至周五 = [1,2,3,4,5]
 SCHEDULE = {
     "timezone": "Asia/Shanghai",
-    "minutes": [10],
-    "hours": [9, 10, 11, 12, 13, 14, 15, 16],
+    "minutes": [0],
+    "hours": [15],
     "mdays": [-1],
     "months": [-1],
     "wdays": [1, 2, 3, 4, 5],
@@ -53,16 +54,20 @@ SCHEDULE = {
 
 def main():
     cj_key = os.environ.get("CRONJOB_API_KEY", "").strip()
-    gh_pat = os.environ.get("GITHUB_PAT", "").strip()
-    if not cj_key or not gh_pat:
-        print("缺少环境变量：CRONJOB_API_KEY 和 GITHUB_PAT 都必须设置")
-        print("（在 .bat 里设置，或本机临时 set；切勿写进脚本或提交）")
+    if not cj_key:
+        print("缺少环境变量：CRONJOB_API_KEY")
+        print("（cron-job.org Console > Settings > API key；在 .bat 里输入，切勿写进脚本）")
+        return 1
+
+    gh_pat = read_github_token()
+    if not gh_pat:
+        print("无法从本机 git 凭证读取 github.com token；请确认本机已用 git 登录过 GitHub")
         return 1
 
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": "Bearer " + gh_pat,
-        "X-GitHub-Api-Version": "2026-03-10",
+        "X-GitHub-Api-Version": GH_API_VERSION,
         "Content-Type": "application/json",
     }
     job = {
@@ -78,8 +83,9 @@ def main():
     print("=== cron-job.org 外部定时器创建 ===")
     print("  目标接口 : %s" % DISPATCH_URL)
     print("  body     : %s" % BODY)
-    print("  频率     : 北京时间周一至周五 09:10-16:10 每小时（8 次/交易日）")
+    print("  频率     : 北京时间周一至周五 15:00 一次（每交易日收盘后）")
     print("  时区     : %s" % SCHEDULE["timezone"])
+    print("  GitHub token: 已从本机 git 凭证读取（长度 %d，不回显）" % len(gh_pat))
 
     existing = api_get_jobs(cj_key)
     if existing is None:
@@ -103,6 +109,23 @@ def main():
 
 
 # ============ 代码区 ============
+
+def read_github_token():
+    """从本机 git credential 读取 github.com 的 token；失败返回空串。token 不落盘、不回显。"""
+    try:
+        p = subprocess.run(
+            ["git", "credential", "fill"],
+            input="protocol=https\nhost=github.com\n\n",
+            capture_output=True, text=True, timeout=15,
+        )
+    except Exception as e:
+        print("  ⚠️  读取本机 git 凭证失败: %s" % e)
+        return ""
+    for line in p.stdout.splitlines():
+        if line.startswith("password="):
+            return line[len("password="):].strip()
+    return ""
+
 
 def cj_request(cj_key, method, path, payload=None):
     """调用 cron-job.org API；返回解析后的 dict，失败返回 None"""
@@ -146,7 +169,7 @@ def show_job(cj_key, jid):
     r = cj_request(cj_key, "GET", "/jobs/%s" % jid)
     if not r:
         return
-    j = r.get("job", {})
+    j = r.get("jobDetails", {})
     nxt = j.get("nextExecution")
     if nxt:
         import datetime
