@@ -5,8 +5,36 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 01:31:04 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:38:27 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>FongMi/Release 5.9.9</title>
+      <link>https://github.com/FongMi/Release/releases/tag/5.9.9</link>
+      <guid>https://github.com/FongMi/Release/releases/tag/5.9.9</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 24 Dec 2026 01:34:19 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.9 * 直播節目表改為逐步載入。 * 支援依名稱選擇音訊與視訊解碼器。 * 改善播放器對話框的返回操作與焦點。 * 修正刷新直播後重試次數被重設的問題。 * 修正部分 Matroska 影片的 TrueHD 音訊時間戳。 * libass 字幕最高支援 4K 渲染，低記憶體裝置維持 1080p。 * 支援將 Dolby Vision 自動轉換為 HDR10+，MPV 使用者需更新至 1.2.2。 # 手機版 5.9.9 * 直播節目表改為逐步載入。 * 改善播放器對話框的返回操作。 * 支援依名稱選擇音訊與視訊解碼器。 * 修正刷新直播後重試次數被重設的問題。 * 修正部分 Matroska 影片的 TrueHD 音訊時間戳。 * libass 字幕最高支援 4K 渲染，低記憶體裝置維持 1080p。 * 支援將 Dolby Vision 自動轉換為 HDR10+，MPV 使用者需更新至 1.2.2。</div></div>]]></description>
+      <pubDate>Thu, 24 Dec 2026 01:34:19 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.15.0-beta.5</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.5</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.5</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Wed, 23 Dec 2026 18:08:42 +0800 · 作者：github-actions[bot] · 附件：166</p><div style="margin:0;color:#555;">## :memo: Release Notes * Support connecting to multiple WireGuard peers and Tailscale exit nodes simultaneously **1** * Add custom DERP and separate dialer options for the Tailscale endpoint **2** * Add per-user route authorization for MASQUE server **3** * Add F5 SAML authentication support for OpenConnect **4** * Update MASQUE client and Tailcat options **5** * Fixes and improvements **1**: Outbound and endpoint references (such as `outbound`, `final`, `detour`, `selector`, and `urltest`) now support [Tag Options](https://sing-box.sagernet.org/configuration/shared/tag-options/), allowing th</div></div>]]></description>
+      <pubDate>Wed, 23 Dec 2026 18:08:42 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.14.11</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.11</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.11</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 23 Dec 2026 18:07:38 +0800 · 作者：github-actions[bot] · 附件：164</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
+      <pubDate>Wed, 23 Dec 2026 18:07:38 +0800</pubDate>
+    </item>
+    <item>
+      <title>KaringX/clashmi v1.0.35.3002</title>
+      <link>https://github.com/KaringX/clashmi/releases/tag/v1.0.35.3002</link>
+      <guid>https://github.com/KaringX/clashmi/releases/tag/v1.0.35.3002</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 23 Dec 2026 12:18:18 +0800 · 作者：GooRingX · 附件：10</p><div style="margin:0;color:#555;">1. Windows: Fixed an issue where opening a window from the tray menu might not respond. 2. macOS: The minimum system version requirement is now 13.0. ios appstore: https://apps.apple.com/us/app/clash-mi/id6744321968</div></div>]]></description>
+      <pubDate>Wed, 23 Dec 2026 12:18:18 +0800</pubDate>
+    </item>
     <item>
       <title>XTLS/Xray-core v26.12.22</title>
       <link>https://github.com/XTLS/Xray-core/releases/tag/v26.12.22</link>
@@ -62,13 +90,6 @@
       <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261219</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 19 Dec 2026 00:14:28 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、优质音源墨澜音乐源更新到v2.4.1，</div></div>]]></description>
       <pubDate>Sat, 19 Dec 2026 00:14:28 +0800</pubDate>
-    </item>
-    <item>
-      <title>FongMi/Release 5.9.6</title>
-      <link>https://github.com/FongMi/Release/releases/tag/5.9.6</link>
-      <guid>https://github.com/FongMi/Release/releases/tag/5.9.6</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 18 Dec 2026 21:44:19 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.6 * 更新 DLNA 通訊元件。 * 新增經系統授權的遠端截圖。 * 統一模組與翻譯服務頁面的工具列。 * 改善 Dolby Vision FEL 在藍光 ISO、M2TS 與 MP4 的播放及跳轉。使用 MPV 播放的使用者請更新 MPV 模組至 1.1.9。 # 手機版 5.9.6 * 更新 DLNA 通訊元件。 * 新增經系統授權的遠端截圖。 * 改善 Dolby Vision FEL 在藍光 ISO、M2TS 與 MP4 的播放及跳轉。使用 MPV 播放的使用者請更新 MPV 模組至 1.1.9。</div></div>]]></description>
-      <pubDate>Fri, 18 Dec 2026 21:44:19 +0800</pubDate>
     </item>
     <item>
       <title>SagerNet/sing-box v1.15.0-beta.2</title>
@@ -197,13 +218,6 @@
       <pubDate>Sun, 06 Dec 2026 13:58:18 +0800</pubDate>
     </item>
     <item>
-      <title>SagerNet/sing-box v1.14.8</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.8</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.8</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 06 Dec 2026 13:54:34 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
-      <pubDate>Sun, 06 Dec 2026 13:54:34 +0800</pubDate>
-    </item>
-    <item>
       <title>guoyue2010/lxmusic- V261205</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</link>
       <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</guid>
@@ -237,13 +251,6 @@
       <guid>https://github.com/mediago-dev/mediago/releases/tag/v3.6.0-beta.2</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Wed, 02 Dec 2026 15:26:30 +0800 · 作者：github-actions[bot] · 附件：15</p><div style="margin:0;color:#555;">## What's Changed * fix(release): retry Apple network failures and recover pending beta by @caorushizi in https://github.com/mediago-dev/mediago/pull/750 * fix(installer): correct setup metadata and copyright years by @caorushizi in https://github.com/mediago-dev/mediago/pull/752 * fix(i18n): include app name in Italian tray quit label by @bovirus in https://github.com/mediago-dev/mediago/pull/751 * fix(core): update Go toolchain and vulnerable backend dependencies by @caorushizi in https://github.com/mediago-dev/mediago/pull/756 * fix(deps): patch Electron and frontend security dependencies b</div></div>]]></description>
       <pubDate>Wed, 02 Dec 2026 15:26:30 +0800</pubDate>
-    </item>
-    <item>
-      <title>SagerNet/sing-box v1.15.0-alpha.16</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.16</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.16</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Tue, 01 Dec 2026 19:46:56 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
-      <pubDate>Tue, 01 Dec 2026 19:46:56 +0800</pubDate>
     </item>
     <item>
       <title>guoyue2010/lxmusic- V261201</title>
@@ -349,13 +356,6 @@
       <guid>https://github.com/KaringX/clashmi/releases/tag/v1.0.33.1903</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Thu, 19 Nov 2026 11:26:40 +0800 · 作者：GooRingX · 附件：10</p><div style="margin:0;color:#555;">1. Fixed #631 (rules are no longer appended if no proxy nodes are available) 2. Updated Zashboard 3. Fixed an issue with incorrect distribution ratios for test channels 4. Improved the update process ios appstore: https://apps.apple.com/us/app/clash-mi/id6744321968</div></div>]]></description>
       <pubDate>Thu, 19 Nov 2026 11:26:40 +0800</pubDate>
-    </item>
-    <item>
-      <title>KaringX/clashmi v1.0.33.1902</title>
-      <link>https://github.com/KaringX/clashmi/releases/tag/v1.0.33.1902</link>
-      <guid>https://github.com/KaringX/clashmi/releases/tag/v1.0.33.1902</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Wed, 18 Nov 2026 11:34:09 +0800 · 作者：GooRingX · 附件：10</p><div style="margin:0;color:#555;">1. Update core ios appstore: https://apps.apple.com/us/app/clash-mi/id6744321968</div></div>]]></description>
-      <pubDate>Wed, 18 Nov 2026 11:34:09 +0800</pubDate>
     </item>
     <item>
       <title>hiddify/Hiddify-Manager v14.5.0b2</title>
@@ -662,7 +662,7 @@
       <title>FongMi/Release module · Modules</title>
       <link>https://github.com/FongMi/Release/releases/tag/module</link>
       <guid>https://github.com/FongMi/Release/releases/tag/module</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.2.1** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.4** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.5** | 執行 Python 片源。 | | **Node.js 1.0.9** | 執行 Node.js 片源。 | | **QuickJS 1.1.6** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.5** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - **MPV** 支援視訊直出，改善 Dolby Vision FEL 影片跳轉後的畫面恢復。</div></div>]]></description>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 08 Oct 2026 15:07:40 +0800 · 作者：FongMi · 附件：19</p><div style="margin:0;color:#555;">### 模組一覽 | 模組 | 用途 | | --- | --- | | **MPV 1.2.2** | 可選為播放核心，支援 mpv.conf 自訂設定與 Lua 腳本。 | | **OCR 1.0.2** | 辨識圖片中的文字，適用於圖形字幕翻譯與文字驗證碼。 | | **BD-J 1.0.2** | 開啟藍光 ISO 的 BD-J 互動選單。 | | **Silero 1.0.4** | 偵測音軌中的語音區段，供音軌翻譯使用。 | | **Python 1.1.5** | 執行 Python 片源。 | | **Node.js 1.0.9** | 執行 Node.js 片源。 | | **QuickJS 1.1.6** | 執行 QuickJS 片源。 | | **Thunder 1.0.6** | 透過磁力連結、種子檔、迅雷、ED2K 或 FTP 播放影片。 | | **NewPipe 1.0.6** | 解析 YouTube 影片、播放清單和字幕。 | ### 本次更新 - **MPV** 支援 Dolby Vision 轉 HDR10+。TV 5.9.8 以上可載入，轉換需搭配 TV 5.9.9。 - **NewPipe** 更新 Protobuf 執行庫。</div></div>]]></description>
       <pubDate>Thu, 08 Oct 2026 15:07:40 +0800</pubDate>
     </item>
     <item>
