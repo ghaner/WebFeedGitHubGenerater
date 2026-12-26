@@ -5,8 +5,15 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 01:30:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 01:26:58 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>guoyue2010/lxmusic- V261225</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261225</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261225</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 25 Dec 2026 20:35:15 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更细如下： 1、fish music更新到1.10.05 2、全新优质音源：六源合一 1.7.3</div></div>]]></description>
+      <pubDate>Fri, 25 Dec 2026 20:35:15 +0800</pubDate>
+    </item>
     <item>
       <title>MetaCubeX/mihomo v1.19.36</title>
       <link>https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36</link>
@@ -265,13 +272,6 @@
       <guid>https://github.com/mediago-dev/mediago/releases/tag/v3.6.0-beta.2</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Wed, 02 Dec 2026 15:26:30 +0800 · 作者：github-actions[bot] · 附件：15</p><div style="margin:0;color:#555;">## What's Changed * fix(release): retry Apple network failures and recover pending beta by @caorushizi in https://github.com/mediago-dev/mediago/pull/750 * fix(installer): correct setup metadata and copyright years by @caorushizi in https://github.com/mediago-dev/mediago/pull/752 * fix(i18n): include app name in Italian tray quit label by @bovirus in https://github.com/mediago-dev/mediago/pull/751 * fix(core): update Go toolchain and vulnerable backend dependencies by @caorushizi in https://github.com/mediago-dev/mediago/pull/756 * fix(deps): patch Electron and frontend security dependencies b</div></div>]]></description>
       <pubDate>Wed, 02 Dec 2026 15:26:30 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261201</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261201</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261201</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 01 Dec 2026 17:43:56 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、星海音源V3.2.22 顶级稳定音源，懂的自然懂 2、墨澜音乐源v2.4.0 优质音源 3、栖弦Dev1.1.2蛊 后期之秀</div></div>]]></description>
-      <pubDate>Tue, 01 Dec 2026 17:43:56 +0800</pubDate>
     </item>
     <item>
       <title>zbezj/HEU_KMS_Activator 65.0.1</title>
