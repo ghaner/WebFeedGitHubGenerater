@@ -5,8 +5,22 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 01:26:58 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:58:11 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>guoyue2010/lxmusic- V261226</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261226</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261226</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 26 Dec 2026 18:55:01 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新: 星澜音源更新到2.5.0,优质音源,懂得都懂</div></div>]]></description>
+      <pubDate>Sat, 26 Dec 2026 18:55:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>simonlin1212/vibe-astock v2.2.1</title>
+      <link>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.2.1</link>
+      <guid>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.2.1</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 26 Dec 2026 11:49:35 +0800 · 作者：simonlin1212 · 附件：6</p><div style="margin:0;color:#555;">台账里的录入、修改时间改成照实记，同一时刻写下的几条靠新加的序号排先后（PR #26 讨论里定的做法），修了台账时间和排序造成的三处错判。页面用法没有变化。 ### 修复 - **09:15 前存的明日验证条件被判成事后**：一次保存好几条条件时，原来每条的修改时间依次往后挪 1 毫秒，09:14:59.999 存的话第二条起就到了 09:15:00.000，被判成在下一交易日 09:15 集合竞价开始时或之后才写、不计战绩。现在同一次保存里新增或改过的条件都记保存那一刻（没改的保留原时间）。 - **旧版导入的条件改过之后，还被当成没改过**：原来看修改时间是否等于录入时间。录入后同一毫秒里改、或电脑时间恰好往回调到录入的那一毫秒再改，两个时间会相等，于是继续用旧版当初的写下时间判事后。现在看修改序号，改过一次就认。 - **一次导入上千笔成交后马上再记一笔，新记的反而排在前面**：原来整批导入每笔往后挪 1 毫秒，一千多笔就挪出去一秒多，紧接着记的一笔时间更早：先导入买入、紧接着补录同一天的卖出时，重放可能把卖出排到买入前面，误判成卖超、那一笔被跳过。现在整批记同一个时刻，先后看序号。 ### 改动 - 新写的台账记录有两个序号：`created_seq`（新增时的序号，之后不变）和 `updated_seq`（最后一次保存的序号）；老记录第一次被修改时只补 `updated_</div></div>]]></description>
+      <pubDate>Sat, 26 Dec 2026 11:49:35 +0800</pubDate>
+    </item>
     <item>
       <title>guoyue2010/lxmusic- V261225</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261225</link>
@@ -258,13 +272,6 @@
       <guid>https://github.com/KaringX/clashmi/releases/tag/v1.0.34.2001</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Fri, 04 Dec 2026 11:37:36 +0800 · 作者：GooRingX · 附件：10</p><div style="margin:0;color:#555;">1. iOS: Added support for iPhone Duo 2. iOS: #638 3. iOS/macOS: Fixed an issue where, if a connection failed due to the same error, subsequent connection attempts would remain stuck in a "loading" state until timing out 4. Other improvements ios appstore: https://apps.apple.com/us/app/clash-mi/id6744321968</div></div>]]></description>
       <pubDate>Fri, 04 Dec 2026 11:37:36 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261202</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261202</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261202</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Wed, 02 Dec 2026 16:10:21 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 裤佬SVIP音源(二改整合版) 更新到v3.1.0</div></div>]]></description>
-      <pubDate>Wed, 02 Dec 2026 16:10:21 +0800</pubDate>
     </item>
     <item>
       <title>mediago-dev/mediago v3.6.0-beta.2</title>
@@ -650,13 +657,6 @@
       <guid>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.1.0</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 11 Oct 2026 19:41:28 +0800 · 作者：simonlin1212 · 附件：6</p><div style="margin:0;color:#555;">合入 [Vibe Research v2.2.1](https://github.com/simonlin1212/Vibe-Research/releases/tag/v2.2.1)（v2.2.0 的三条取舍和审计修复，加上本版审计发现、同步修回 Vibe Research 的 4 个问题），另外把「核对」和短线复盘记录锁在自己的页面里。短线页面的用法没有变化。 ### 三条取舍 - **报告里找不到出处的数字遮掉**：没引证据或计算编号的数字，交付前在本次取到的数据和计算里找出处（数据原文里有，或按写出来的位数和单位能对上，都算有出处；同一行引了本次用到的用户资料的，资料片段里有、按位数和单位对得上也算）。找不到的只把数字换成「〔未核实〕」，报告开头说明有几处，运行状态记为「不完整」。日期、编号、写明「假设 / 如果 / 情景」的行和表格、「数据缺口」一节不查；「31.2-35.8 亿元」这类区间左端按右端的单位查。 - **回测最后一天卖不出去的不再编一笔卖出**：能卖的照旧按收盘价平仓；最后一天没有行情、最后一天才买进的部分（T+1；最后一天加仓的只留加的那部分）、收盘封在跌停的，按收盘价计入期末净值、不扣卖出费用，报告的口径披露里写明是哪几只、为什么，并说明胜率等按平仓记录算的指标不含它们。 - **持仓收益率里没填费用的买卖按 0 算并写明几笔**，提示「费用合计偏少，</div></div>]]></description>
       <pubDate>Sun, 11 Oct 2026 19:41:28 +0800</pubDate>
-    </item>
-    <item>
-      <title>simonlin1212/vibe-astock v2.0.1</title>
-      <link>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.0.1</link>
-      <guid>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.0.1</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 11 Oct 2026 17:00:01 +0800 · 作者：simonlin1212 · 附件：6</p><div style="margin:0;color:#555;">和 [Vibe Research v2.1.1](https://github.com/simonlin1212/Vibe-Research/releases/tag/v2.1.1) 同步修两个启动问题：Windows 上 WorkBuddy 装在别的盘或自定义文件夹时识别不到；默认端口被占用或被系统保留时启动不了。另外修了 Windows 上偶尔有一路东财数据报错的问题。短线功能和页面都没有改动。 ### WorkBuddy 识别 - 原来只看几个常见安装目录。现在这些位置都没有时，Windows 上会再问系统两处： - 「已安装的程序」登记：安装目录、图标所在文件夹、卸载程序所在文件夹。程序放在 `app-&lt;版本&gt;` 子文件夹里的安装方式会取最新版本。登记的名字里没有 WorkBuddy（比如只有中文名）也能认出来。 - 当前用户正在运行的 WorkBuddy。 - 只读这两类信息，不改任何东西；15 秒超时，查不到按没找到处理。 - 设置页的检测和「重新检测」每次都重新查，刚打开或刚装好 WorkBuddy 时马上能认出来。 - 仍显示「未安装」时：先打开 WorkBuddy 再点「重新检测」，或在 WorkBuddy 卡片里填它的安装文件夹（会自动看 `app-&lt;版本&gt;` 子文件夹）。 - 检测失败时说清楚卡在哪（超时、程序起不来、登录状态检测失败），提示里不带 CLI 自</div></div>]]></description>
-      <pubDate>Sun, 11 Oct 2026 17:00:01 +0800</pubDate>
     </item>
     <item>
       <title>enfein/mieru v3.38.1</title>
