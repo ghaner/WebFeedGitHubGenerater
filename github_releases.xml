@@ -5,8 +5,22 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:58:11 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 01:26:35 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>guoyue2010/lxmusic- V261227</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261227</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261227</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 27 Dec 2026 23:02:27 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、六源合一音源更新到1.7.4 2、杰翔聚合音源更新到2.4.9</div></div>]]></description>
+      <pubDate>Sun, 27 Dec 2026 23:02:27 +0800</pubDate>
+    </item>
+    <item>
+      <title>zbezj/HEU_KMS_Activator 65.0.2</title>
+      <link>https://github.com/zbezj/HEU_KMS_Activator/releases/tag/65.0.2</link>
+      <guid>https://github.com/zbezj/HEU_KMS_Activator/releases/tag/65.0.2</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 27 Dec 2026 21:14:39 +0800 · 作者：zbezj · 附件：2</p><div style="margin:0;color:#555;">更新日志： [2026.12.23] v65.0.2 更新说明： 1.修复激活Enterprise LTSC时，0x80090006错误。 HEU_KMS_Activator_v65.0.2.exe MD5: E3F453F8ADEC3527AC45B3F20A866F73 SHA1: 5E8B3CEBC6DE4A05080D568CCAC70D73464DB7F2 SHA256: 7D6C41A9FC6BEC0D78E9DE08ADAAC7A9246AAEE774D21B512492E015946AA299 解压密码：HEU168 微信公众号：HEU168 备用公众号：heu168yyds</div></div>]]></description>
+      <pubDate>Sun, 27 Dec 2026 21:14:39 +0800</pubDate>
+    </item>
     <item>
       <title>guoyue2010/lxmusic- V261226</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261226</link>
@@ -251,13 +265,6 @@
       <guid>https://github.com/KaringX/clashmi/releases/tag/v1.0.34.2003</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 07 Dec 2026 13:34:48 +0800 · 作者：GooRingX · 附件：10</p><div style="margin:0;color:#555;">1. Fixed an issue where JS overrides could cause connection failures #655 2. Improved WireGuard #638 ios appstore: https://apps.apple.com/us/app/clash-mi/id6744321968</div></div>]]></description>
       <pubDate>Mon, 07 Dec 2026 13:34:48 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261205</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261205</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 05 Dec 2026 14:57:40 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期音源更新如下： 1、删除老旧音源 （1）统一音乐源（2）西瓜聚合源（3）聚合API接口 (CF) v3（4）稳定版音源 v1.0.3（5）收集の聚合接口（6）全豆要-聚合音源-V4.1（酷狗挂了） 2、修正：杰翔聚合音源V2.3.0恢复qq音乐的支持，由一般调整到优质 3、修正：Huibq v1.2.0电脑端仅支持320K高品质音乐下载，手机端支持flac无损下载 4、新增：椰子音源 春·清明 超级优质的音源</div></div>]]></description>
-      <pubDate>Sat, 05 Dec 2026 14:57:40 +0800</pubDate>
     </item>
     <item>
       <title>KaringX/clashmi v1.0.34.2002</title>
@@ -979,13 +986,6 @@
       <guid>https://github.com/klzgrad/naiveproxy/releases/tag/v149.0.7827.114-1</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 14 Jun 2026 16:11:29 +0800 · 作者：klzgrad · 附件：0</p><div style="margin:0;color:#555;">Rebased to 149.0.7827.114.</div></div>]]></description>
       <pubDate>Sun, 14 Jun 2026 16:11:29 +0800</pubDate>
-    </item>
-    <item>
-      <title>klzgrad/naiveproxy v148.0.7778.96-6</title>
-      <link>https://github.com/klzgrad/naiveproxy/releases/tag/v148.0.7778.96-6</link>
-      <guid>https://github.com/klzgrad/naiveproxy/releases/tag/v148.0.7778.96-6</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Tue, 26 May 2026 19:37:56 +0800 · 作者：klzgrad · 附件：0</p><div style="margin:0;color:#555;">Disable DCHECK which causes crashes on mipsel.</div></div>]]></description>
-      <pubDate>Tue, 26 May 2026 19:37:56 +0800</pubDate>
     </item>
   </channel>
 </rss>
