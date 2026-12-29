@@ -5,8 +5,29 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 01:26:35 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:49:35 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>SagerNet/sing-box v1.15.0-beta.7</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.7</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.7</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Mon, 28 Dec 2026 23:13:58 +0800 · 作者：github-actions[bot] · 附件：166</p><div style="margin:0;color:#555;">## :memo: Release Notes * Add NetBird endpoint and DNS server **1** * Add `ip_match_ptr` DNS rule item **2** * Fixes and improvements **1**: See [NetBird](https://sing-box.sagernet.org/configuration/endpoint/netbird/) and [NetBird DNS Server](https://sing-box.sagernet.org/configuration/dns/server/netbird/). **2**: [`ip_match_ptr`](https://sing-box.sagernet.org/configuration/dns/rule/#ip_match_ptr) makes IP rule items match the IP in the PTR query name.</div></div>]]></description>
+      <pubDate>Mon, 28 Dec 2026 23:13:58 +0800</pubDate>
+    </item>
+    <item>
+      <title>SagerNet/sing-box v1.14.12</title>
+      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.12</link>
+      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.12</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 28 Dec 2026 23:13:30 +0800 · 作者：github-actions[bot] · 附件：164</p><div style="margin:0;color:#555;">## :memo: Release Notes * Fixes and improvements</div></div>]]></description>
+      <pubDate>Mon, 28 Dec 2026 23:13:30 +0800</pubDate>
+    </item>
+    <item>
+      <title>guoyue2010/lxmusic- V261228</title>
+      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261228</link>
+      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261228</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 28 Dec 2026 21:17:37 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新： 1、fish_music 1.10.07 更新到最新版（最近更新比较频繁） 2、新增全新音源：小Q_lxgateway聚合音源</div></div>]]></description>
+      <pubDate>Mon, 28 Dec 2026 21:17:37 +0800</pubDate>
+    </item>
     <item>
       <title>guoyue2010/lxmusic- V261227</title>
       <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261227</link>
@@ -237,27 +258,6 @@
       <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261212</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 12 Dec 2026 00:01:17 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新如下： 1、独家音源 更新到V9版本 2、anni独家音源 V7.01 3、HYW music音源更新到1.3.2</div></div>]]></description>
       <pubDate>Sat, 12 Dec 2026 00:01:17 +0800</pubDate>
-    </item>
-    <item>
-      <title>SagerNet/sing-box v1.15.0-alpha.18</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.18</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.18</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Fri, 11 Dec 2026 08:57:53 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * Add reauthentication support for Tailscale endpoint **1** * Fixes and improvements **1**: You can now reauthenticate a [Tailscale](https://sing-box.sagernet.org/configuration/endpoint/tailscale/) endpoint without logging out through the graphical clients, the Dashboard, or `sing-box api tailscale reauthenticate`.</div></div>]]></description>
-      <pubDate>Fri, 11 Dec 2026 08:57:53 +0800</pubDate>
-    </item>
-    <item>
-      <title>SagerNet/sing-box v1.14.9</title>
-      <link>https://github.com/SagerNet/sing-box/releases/tag/v1.14.9</link>
-      <guid>https://github.com/SagerNet/sing-box/releases/tag/v1.14.9</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 11 Dec 2026 08:53:01 +0800 · 作者：github-actions[bot] · 附件：168</p><div style="margin:0;color:#555;">## :memo: Release Notes * iOS/tvOS: Reject `tun.loopback_address` in App Store builds * Fixes and improvements</div></div>]]></description>
-      <pubDate>Fri, 11 Dec 2026 08:53:01 +0800</pubDate>
-    </item>
-    <item>
-      <title>guoyue2010/lxmusic- V261208</title>
-      <link>https://github.com/guoyue2010/lxmusic-/releases/tag/V261208</link>
-      <guid>https://github.com/guoyue2010/lxmusic-/releases/tag/V261208</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 08 Dec 2026 13:20:39 +0800 · 作者：amd3600 · 附件：1</p><div style="margin:0;color:#555;">本期更新如下： 1、星海i音源更新到v3.2.23 2、新增优质音源：星尘音源 V1.1.0 3、优质音源Hei Music采用免费注册制，注册后，每个拥有7个key，非常好用，注册网址： https://hm.catxiaolan.top/ 4、优质音源 HYW music更新到1.3.0 不过QQ音乐暂时用不了，修复中</div></div>]]></description>
-      <pubDate>Tue, 08 Dec 2026 13:20:39 +0800</pubDate>
     </item>
     <item>
       <title>KaringX/clashmi v1.0.34.2003</title>
