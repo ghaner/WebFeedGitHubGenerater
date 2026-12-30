@@ -5,8 +5,22 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 03:49:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 02:00:23 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>spongebob888/shadowquic v0.5.1</title>
+      <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.5.1</link>
+      <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.5.1</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 29 Dec 2026 14:32:23 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.5.1] - 2026-12-29 ### ⚙️ Miscellaneous Tasks - Release Shadowquic 0.5.1</div></div>]]></description>
+      <pubDate>Tue, 29 Dec 2026 14:32:23 +0800</pubDate>
+    </item>
+    <item>
+      <title>spongebob888/shadowquic v0.5.0</title>
+      <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.5.0</link>
+      <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.5.0</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 29 Dec 2026 13:34:34 +0800 · 作者：github-actions[bot] · 附件：29</p><div style="margin:0;color:#555;">## What's Changed # Added - QUIC-level FEC for ShadowQUIC: systematic Reed-Solomon coding over QUIC packets to recover lossy paths, which especially helps UDP proxy traffic that the congestion controller does not accelerate. See [PROTOCOL.pdf](https://github.com/spongebob888/shadowquic/blob/main/PROTOCOL.pdf). - Adaptive FEC redundancy: with adaptive: true on both ends of a direction, the sender adapts the repair symbol count to the observed loss, and redundancy becomes the ceiling for a full block. - FEC symbol counters in the GetConnStats extension and the REST API sq_conn_stats (fec_local /</div></div>]]></description>
+      <pubDate>Tue, 29 Dec 2026 13:34:34 +0800</pubDate>
+    </item>
     <item>
       <title>SagerNet/sing-box v1.15.0-beta.7</title>
       <link>https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.7</link>
@@ -498,13 +512,6 @@
       <pubDate>Fri, 06 Nov 2026 02:40:44 +0800</pubDate>
     </item>
     <item>
-      <title>spongebob888/shadowquic v0.4.8</title>
-      <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.8</link>
-      <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.8</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 05 Nov 2026 10:54:36 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.8] - 2026-11-04 ### 🐛 Bug Fixes - *(database)* Compact redb after imports and rebuilds - *(tun)* Batch ingress and amortize session cleanup - *(perf)* Correct UDP measurements and add direct benchmarks - *(squic)* Preserve UDP ordering and sample packet traces - *(squic)* Keep UDP receiver alive after delivery errors ### ⚙️ Miscellaneous Tasks - Add logging - Adding log - Bump shadowquic to 0.4.8</div></div>]]></description>
-      <pubDate>Thu, 05 Nov 2026 10:54:36 +0800</pubDate>
-    </item>
-    <item>
       <title>hiddify/Hiddify-Manager v14.1.0b5</title>
       <link>https://github.com/hiddify/Hiddify-Manager/releases/tag/v14.1.0b5</link>
       <guid>https://github.com/hiddify/Hiddify-Manager/releases/tag/v14.1.0b5</guid>
@@ -538,13 +545,6 @@
       <guid>https://github.com/XTLS/Xray-core/releases/tag/v26.10.31</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 31 Oct 2026 21:37:42 +0800 · 作者：RPRX · 附件：64</p><div style="margin:0;color:#555;">紧急安全更新：[由于 Linux 内核刚被爆出监听 IPv4 MPTCP 极易被远程拿 root，且 Go 1.24+ 默认开了 MPTCP](https://github.com/XTLS/Xray-core/pull/7291#issuecomment-6540309985)，本版本默认关闭了 MPTCP 以显著减小攻击面（v26.10.29 让位，已被撤版），用户应尽快升级到该版本（该漏洞不止影响 Linux 服务端，安卓客户端的 Socks/HTTP 入站若开启了“允许来自局域网的连接”则也有点危险），并尽快更新 Linux 内核以从根源上修复漏洞 2026.11.04 补充对于 IPv4 Options 和真实网络链路的说明：https://github.com/XTLS/Xray-core/pull/7326#issuecomment-6620107556 ## Sponsors [![Remnawave](https://github.com/user-attachments/assets/a22d34ae-01ee-441c-843a-85356748ed1e)](https://docs.rw) [![Happ](https://github.com/user-attachments/assets/14055dab-e8bb-48bd-89e8-962709e40</div></div>]]></description>
       <pubDate>Sat, 31 Oct 2026 21:37:42 +0800</pubDate>
-    </item>
-    <item>
-      <title>spongebob888/shadowquic v0.4.7</title>
-      <link>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.7</link>
-      <guid>https://github.com/spongebob888/shadowquic/releases/tag/v0.4.7</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Thu, 29 Oct 2026 11:00:19 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">## [0.4.7] - 2026-10-29 ### 🚀 Features - *(tun)* Configure TCP and UDP idle timeouts separately - *(direct)* Add optional TCP keepalive - *(geosite)* Support attribute bitmasks in schema 3 ### 🐛 Bug Fixes - Direct udp not closed by stream - *(tproxy)* Udp channel full may block udp dispatching - *(tun)* Remove redundant timeout error conversion - *(udp)* Dropping packet when channel full - Time out outbound connection preparation after 10 seconds - *(tests)* Adapt to blocking outbound handlers - *(dns)* Increase single-slot channel capacity to five - *(ci)* Update Docker for i686 sockets on Ub</div></div>]]></description>
-      <pubDate>Thu, 29 Oct 2026 11:00:19 +0800</pubDate>
     </item>
     <item>
       <title>simonlin1212/vibe-astock v2.1.5</title>
