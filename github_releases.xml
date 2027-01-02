@@ -5,8 +5,29 @@
     <link>https://github.com/</link>
     <description>按发布时间聚合多个 GitHub 仓库的最新 Releases；每个仓库取最新若干条，统一按北京时间排序。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 01 Jan 2027 01:58:16 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:05:24 +0000</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>HyNetworks/hysteria app/v2.14.2</title>
+      <link>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.2</link>
+      <guid>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.2</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 02 Jan 2027 08:23:45 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">- The server now notifies connected clients when it shuts down, so they can reconnect immediately after a server restart instead of waiting for the idle timeout - Fixed slow BBR speed ramp-up when a connection starts sending after mostly receiving, e.g. an upload right after a download - Fixed unnecessary memory allocations for every received packet, introduced in 2.14.0 - Fixed a possible `sendmsg: invalid argument` error on the client after its local IP address changes (e.g. when an IPv6 temporary address rotates), introduced in 2.14.0 - Fixed the client failing to start when [mimic](https:/</div></div>]]></description>
+      <pubDate>Sat, 02 Jan 2027 08:23:45 +0800</pubDate>
+    </item>
+    <item>
+      <title>FongMi/Release 6.0.1</title>
+      <link>https://github.com/FongMi/Release/releases/tag/6.0.1</link>
+      <guid>https://github.com/FongMi/Release/releases/tag/6.0.1</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 01 Jan 2027 23:42:23 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 6.0.1 * 統一集數列表的操作圖示。 * 播放定時側欄改用無邊框選項。 * 開啟模組管理時會自動檢查更新。 * 關閉影像軌後，換集仍會維持設定。 * 改善播放控制與對話框的遙控器焦點。 * 切換主題時保留當前畫面、對話框與播放狀態。 * 點播換源時，可接續最近一次符合的集數與進度。 * WebDAV 支援自動同步播放記錄、收藏及刪除變更。 * 備份新增播放器檔案與軌道選擇，還原可接續中斷的作業。 # 手機版 6.0.1 * 統一集數列表的操作圖示。 * 開啟模組管理時會自動檢查更新。 * 關閉影像軌後，換集仍會維持設定。 * 恢復平板上的首頁、列表與播放版面。 * 切換主題時保留當前畫面、對話框與播放狀態。 * 點播換源時，可接續最近一次符合的集數與進度。 * WebDAV 支援自動同步播放記錄、收藏及刪除變更。 * 備份新增播放器檔案與軌道選擇，還原可接續中斷的作業。</div></div>]]></description>
+      <pubDate>Fri, 01 Jan 2027 23:42:23 +0800</pubDate>
+    </item>
+    <item>
+      <title>lyswhut/lx-music-desktop v2.12.8</title>
+      <link>https://github.com/lyswhut/lx-music-desktop/releases/tag/v2.12.8</link>
+      <guid>https://github.com/lyswhut/lx-music-desktop/releases/tag/v2.12.8</guid>
+      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Fri, 01 Jan 2027 15:35:49 +0800 · 作者：github-actions[bot] · 附件：23</p><div style="margin:0;color:#555;">目前新项目 Any Listen 的桌面版、Web 版、移动版（Android）已实现 LX Music 的大部分功能，并额外支持 WebDAV 歌曲播放、WebDAV 数据同步、独立播放列表等功能。 以后的开发精力将主要集中在新项目上，之前大家在 LX Music 提的功能我们也会考虑在新项目中添加。 对于日常使用 LX Music 的人可以试试迁移到 Any Listen，若遇到任何问题可以发 issue 反馈。 Any Listen 的项目地址为 https://github.com/any-listen/any-listen ### 修复 - 修复解析本地文件歌手名称为空的问题 - 修复 wy 歌曲搜索为空的问题（#3108） - 修复本地歌曲同目录的 lrc 歌词无法读取 ([#3128](https://github.com/lx-music/lx-music-desktop/issues/3128), @Claniel) ### 安装包快捷链接 - Windows x64: [lx-music-desktop-v2.12.8-x64-Setup.exe](https://github.com/lyswhut/lx-music-desktop/releases/download/v2.12.8/lx-music-desktop-v2.12.8-x64-Setup.exe</div></div>]]></description>
+      <pubDate>Fri, 01 Jan 2027 15:35:49 +0800</pubDate>
+    </item>
     <item>
       <title>simonlin1212/vibe-astock v2.2.2</title>
       <link>https://github.com/simonlin1212/vibe-astock/releases/tag/v2.2.2</link>
@@ -195,13 +216,6 @@
       <guid>https://github.com/KaringX/clashmi/releases/tag/v1.0.35.3001</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">预发布 · 发布：Mon, 21 Dec 2026 16:17:16 +0800 · 作者：GooRingX · 附件：10</p><div style="margin:0;color:#555;">1. Linux: Fixed an issue where an application would display a black screen when opened from the system sidebar after its window had been closed. 2. Linux: Fixed an issue where the window size was not restored upon reopening. 3. Linux: Fixed an issue where input fields in certain systems would freeze. 4. Windows/Linux: Fixed an issue that allowed the file selection dialog to be opened multiple times. ios appstore: https://apps.apple.com/us/app/clash-mi/id6744321968</div></div>]]></description>
       <pubDate>Mon, 21 Dec 2026 16:17:16 +0800</pubDate>
-    </item>
-    <item>
-      <title>FongMi/Release 5.9.8</title>
-      <link>https://github.com/FongMi/Release/releases/tag/5.9.8</link>
-      <guid>https://github.com/FongMi/Release/releases/tag/5.9.8</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Mon, 21 Dec 2026 13:28:25 +0800 · 作者：FongMi · 附件：4</p><div style="margin:0;color:#555;"># 電視版 5.9.8 * 改善搜尋結果彙整與分頁。 * 節目表支援跨日與多天瀏覽。 * 修正遙控器播放鍵的按鍵事件。 * 改善背景播放控制、換集接續與 DLNA 投放。 * 支援爬蟲瀏覽 WebDAV，並改善 SMB 播放的帳密處理。 * 改善 Dolby Vision FEL 播放，重新開啟藍光時會保留所選版本。 # 手機版 5.9.8 * 改善搜尋結果彙整與分頁。 * 節目表支援跨日與多天瀏覽。 * 改善背景播放控制、換集接續與 DLNA 投放。 * 支援爬蟲瀏覽 WebDAV，並改善 SMB 播放的帳密處理。 * 改善 Dolby Vision FEL 播放，重新開啟藍光時會保留所選版本。</div></div>]]></description>
-      <pubDate>Mon, 21 Dec 2026 13:28:25 +0800</pubDate>
     </item>
     <item>
       <title>guoyue2010/lxmusic- V261220</title>
@@ -967,25 +981,11 @@
       <pubDate>Sat, 27 Jun 2026 21:20:31 +0800</pubDate>
     </item>
     <item>
-      <title>HyNetworks/hysteria app/v2.9.3</title>
-      <link>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.9.3</link>
-      <guid>https://github.com/HyNetworks/hysteria/releases/tag/app/v2.9.3</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sat, 27 Jun 2026 15:06:08 +0800 · 作者：github-actions[bot] · 附件：28</p><div style="margin:0;color:#555;">- Added [Hysteria Realms](https://hysteria.network/docs/advanced/Realms/) UPnP/NAT-PMP port mapping support for easier NAT traversal - Added a Hysteria Realms `ipMode` option to restrict connections to IPv4 or IPv6 only - Updated quic-go to v0.60.0 - Fixed `+` in the authentication credentials being corrupted to a space when parsing `hysteria2://` sharing links - Fixed the HTTP proxy rejecting valid Basic authentication credentials - Fixed the HTTPS proxy outbound using `host:port` instead of the hostname as the TLS SNI - Fixed a data race in the client's HTTP/SOCKS5 listener multiplexer - Fix</div></div>]]></description>
-      <pubDate>Sat, 27 Jun 2026 15:06:08 +0800</pubDate>
-    </item>
-    <item>
       <title>zbezj/HEU_KMS_Activator 63.4.0</title>
       <link>https://github.com/zbezj/HEU_KMS_Activator/releases/tag/63.4.0</link>
       <guid>https://github.com/zbezj/HEU_KMS_Activator/releases/tag/63.4.0</guid>
       <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Tue, 16 Jun 2026 23:08:24 +0800 · 作者：zbezj · 附件：2</p><div style="margin:0;color:#555;">更新日志： [2026.6.15] v63.4.0 更新说明： 1.修复在系统部署阶段(Sysprep/OOBE)，激活时间过长的bug。 2.将Windows 10 ESU版本默认采用TSForge(StaticCID)激活。 文件:HEU_KMS_Activator_v63.4.0.exe MD5: 948088EC2AAE5C189A7C11756082E905 SHA1: 66AB65A746FD0308FC8BDFED79E203EBABDC559A SHA256: 663280ECAFEEC1E7EDE1B0B669FD9F640F3836F88620C8225EBD27B1FA16239D 解压密码：HEU168 微信公众号：HEU168 备用公众号：heu168yyds</div></div>]]></description>
       <pubDate>Tue, 16 Jun 2026 23:08:24 +0800</pubDate>
-    </item>
-    <item>
-      <title>klzgrad/naiveproxy v149.0.7827.114-1</title>
-      <link>https://github.com/klzgrad/naiveproxy/releases/tag/v149.0.7827.114-1</link>
-      <guid>https://github.com/klzgrad/naiveproxy/releases/tag/v149.0.7827.114-1</guid>
-      <description><![CDATA[<div style="font-family:sans-serif;line-height:1.6;"><p style="margin:0 0 6px;color:#888;">正式发布 · 发布：Sun, 14 Jun 2026 16:11:29 +0800 · 作者：klzgrad · 附件：0</p><div style="margin:0;color:#555;">Rebased to 149.0.7827.114.</div></div>]]></description>
-      <pubDate>Sun, 14 Jun 2026 16:11:29 +0800</pubDate>
     </item>
   </channel>
 </rss>
